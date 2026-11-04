@@ -1,0 +1,54 @@
+@import "tailwindcss";
+
+@theme {
+  --font-sans: -apple-system, BlinkMacSystemFont, "Inter", "Segoe UI", Helvetica, Arial, sans-serif;
+
+  /* Primary — ink teal */
+  --color-brand-50: #f1f8f6;
+  --color-brand-100: #dcece6;
+  --color-brand-200: #b7d8cb;
+  --color-brand-300: #8bbfae;
+  --color-brand-400: #579e86;
+  --color-brand-500: #35816a;
+  --color-brand-600: #266a56;
+  --color-brand-700: #1f5546;
+  --color-brand-800: #1a4438;
+  --color-brand-900: #16372e;
+
+  /* Secondary — baked clay */
+  --color-clay-50: #fdf3ec;
+  --color-clay-100: #f9e2cf;
+  --color-clay-200: #f1c29a;
+  --color-clay-300: #e49f69;
+  --color-clay-400: #d27f41;
+  --color-clay-500: #b86228;
+  --color-clay-600: #964e20;
+  --color-clay-700: #7a401b;
+  --color-clay-800: #60331a;
+  --color-clay-900: #4e2b17;
+}
+
+html,
+body,
+#root {
+  height: 100%;
+}
+
+body {
+  @apply bg-stone-50 text-stone-900 antialiased;
+}
+
+/* Thin, unobtrusive scrollbars for the internal scroll panes */
+.scroll-thin::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+.scroll-thin::-webkit-scrollbar-track {
+  background: transparent;
+}
+.scroll-thin::-webkit-scrollbar-thumb {
+  @apply bg-stone-300 rounded-full;
+}
+.scroll-thin::-webkit-scrollbar-thumb:hover {
+  @apply bg-stone-400;
+}
