@@ -186,6 +186,454 @@
         },
         "database_bytes": 160308247
       }
+    },
+    {
+      "n_docs": 1000,
+      "chunks": 1992,
+      "sentences": 7907,
+      "tokens": 240987,
+      "ingest_seconds_total": 111.8,
+      "ingest_ms_per_doc_window": 117.4,
+      "rss_mb_total": 1058,
+      "rss_mb_delta": 553,
+      "exact": {
+        "p50": 0.029,
+        "p95": 0.079,
+        "mean": 0.193,
+        "matrix_mb": 2.9
+      },
+      "hnsw": {
+        "p50": 0.105,
+        "p95": 0.147,
+        "mean": 0.109,
+        "build_seconds": 0.15,
+        "memory_mb": 0.1,
+        "recall@10": 0.9993
+      },
+      "pgvector": {
+        "p50": 2.134,
+        "p95": 3.053,
+        "mean": 2.254,
+        "recall@10": 0.9933
+      },
+      "bm25": {
+        "p50": 0.804,
+        "p95": 1.723,
+        "mean": 0.899
+      },
+      "e2e_norerank": {
+        "p50": 37.186,
+        "p95": 61.878,
+        "mean": 41.421
+      },
+      "e2e_rerank": {
+        "p50": 352.405,
+        "p95": 391.419,
+        "mean": 352.935
+      },
+      "pg": {
+        "rows": {
+          "documents": 1000,
+          "chunks": 1992,
+          "sentences": 7907
+        },
+        "bytes": {
+          "documents": 12091392,
+          "chunks": 37650432,
+          "sentences": 84590592,
+          "topic_assignments": 25354240,
+          "chunks_hnsw_index": 13606912
+        },
+        "database_bytes": 170146839
+      },
+      "topics": {
+        "refit_seconds": 16.1,
+        "n_topics": 39,
+        "n_themes": 11,
+        "NMI_vs_area": 0.5173,
+        "outlier_rate": 0.015
+      }
+    },
+    {
+      "n_docs": 1500,
+      "chunks": 3018,
+      "sentences": 11907,
+      "tokens": 365694,
+      "ingest_seconds_total": 199.1,
+      "ingest_ms_per_doc_window": 174.7,
+      "rss_mb_total": 1134,
+      "rss_mb_delta": 629,
+      "exact": {
+        "p50": 0.04,
+        "p95": 0.088,
+        "mean": 0.193,
+        "matrix_mb": 4.4
+      },
+      "hnsw": {
+        "p50": 0.117,
+        "p95": 0.148,
+        "mean": 0.119,
+        "build_seconds": 0.2,
+        "memory_mb": 0.1,
+        "recall@10": 0.9993
+      },
+      "pgvector": {
+        "p50": 2.378,
+        "p95": 2.894,
+        "mean": 2.421,
+        "recall@10": 1.0
+      },
+      "bm25": {
+        "p50": 0.72,
+        "p95": 1.581,
+        "mean": 0.804
+      },
+      "e2e_norerank": {
+        "p50": 39.045,
+        "p95": 65.486,
+        "mean": 41.975
+      },
+      "e2e_rerank": {
+        "p50": 259.297,
+        "p95": 298.943,
+        "mean": 260.379
+      },
+      "pg": {
+        "rows": {
+          "documents": 1500,
+          "chunks": 3018,
+          "sentences": 11907
+        },
+        "bytes": {
+          "documents": 15581184,
+          "chunks": 42401792,
+          "sentences": 86966272,
+          "topic_assignments": 33480704,
+          "chunks_hnsw_index": 15589376
+        },
+        "database_bytes": 188619799
+      }
+    },
+    {
+      "n_docs": 2000,
+      "chunks": 4013,
+      "sentences": 15887,
+      "tokens": 488250,
+      "ingest_seconds_total": 297.9,
+      "ingest_ms_per_doc_window": 197.6,
+      "rss_mb_total": 1139,
+      "rss_mb_delta": 633,
+      "exact": {
+        "p50": 0.047,
+        "p95": 0.072,
+        "mean": 0.059,
+        "matrix_mb": 5.9
+      },
+      "hnsw": {
+        "p50": 0.141,
+        "p95": 0.188,
+        "mean": 0.146,
+        "build_seconds": 0.23,
+        "memory_mb": 0.1,
+        "recall@10": 0.998
+      },
+      "pgvector": {
+        "p50": 1.836,
+        "p95": 2.816,
+        "mean": 1.923,
+        "recall@10": 0.9983
+      },
+      "bm25": {
+        "p50": 0.907,
+        "p95": 2.17,
+        "mean": 1.047
+      },
+      "e2e_norerank": {
+        "p50": 38.88,
+        "p95": 48.69,
+        "mean": 40.702
+      },
+      "e2e_rerank": {
+        "p50": 246.333,
+        "p95": 292.567,
+        "mean": 252.065
+      },
+      "pg": {
+        "rows": {
+          "documents": 2000,
+          "chunks": 4013,
+          "sentences": 15887
+        },
+        "bytes": {
+          "documents": 17186816,
+          "chunks": 46129152,
+          "sentences": 88252416,
+          "topic_assignments": 34177024,
+          "chunks_hnsw_index": 17629184
+        },
+        "database_bytes": 196041751
+      },
+      "topics": {
+        "refit_seconds": 19.0,
+        "n_topics": 24,
+        "n_themes": 8,
+        "NMI_vs_area": 0.513,
+        "outlier_rate": 0.015
+      }
+    },
+    {
+      "n_docs": 3000,
+      "chunks": 6052,
+      "sentences": 23901,
+      "tokens": 735395,
+      "ingest_seconds_total": 505.7,
+      "ingest_ms_per_doc_window": 207.9,
+      "rss_mb_total": 1277,
+      "rss_mb_delta": 771,
+      "exact": {
+        "p50": 0.116,
+        "p95": 0.189,
+        "mean": 0.196,
+        "matrix_mb": 8.9
+      },
+      "hnsw": {
+        "p50": 0.146,
+        "p95": 0.196,
+        "mean": 0.149,
+        "build_seconds": 0.35,
+        "memory_mb": 0.1,
+        "recall@10": 0.9967
+      },
+      "pgvector": {
+        "p50": 2.908,
+        "p95": 3.602,
+        "mean": 2.924,
+        "recall@10": 1.0
+      },
+      "bm25": {
+        "p50": 2.046,
+        "p95": 4.769,
+        "mean": 2.397
+      },
+      "e2e_norerank": {
+        "p50": 47.528,
+        "p95": 71.388,
+        "mean": 51.673
+      },
+      "e2e_rerank": {
+        "p50": 291.468,
+        "p95": 346.191,
+        "mean": 296.076
+      },
+      "pg": {
+        "rows": {
+          "documents": 3000,
+          "chunks": 6052,
+          "sentences": 23901
+        },
+        "bytes": {
+          "documents": 22994944,
+          "chunks": 58662912,
+          "sentences": 116981760,
+          "topic_assignments": 43597824,
+          "chunks_hnsw_index": 21807104
+        },
+        "database_bytes": 252615703
+      }
+    },
+    {
+      "n_docs": 4000,
+      "chunks": 8067,
+      "sentences": 31964,
+      "tokens": 980036,
+      "ingest_seconds_total": 709.7,
+      "ingest_ms_per_doc_window": 203.9,
+      "rss_mb_total": 1287,
+      "rss_mb_delta": 782,
+      "exact": {
+        "p50": 0.162,
+        "p95": 0.224,
+        "mean": 0.243,
+        "matrix_mb": 11.8
+      },
+      "hnsw": {
+        "p50": 0.177,
+        "p95": 0.226,
+        "mean": 0.18,
+        "build_seconds": 0.47,
+        "memory_mb": 0.1,
+        "recall@10": 0.994
+      },
+      "pgvector": {
+        "p50": 1.937,
+        "p95": 2.439,
+        "mean": 1.966,
+        "recall@10": 1.0
+      },
+      "bm25": {
+        "p50": 2.074,
+        "p95": 5.338,
+        "mean": 2.515
+      },
+      "e2e_norerank": {
+        "p50": 40.539,
+        "p95": 47.152,
+        "mean": 41.287
+      },
+      "e2e_rerank": {
+        "p50": 251.829,
+        "p95": 282.441,
+        "mean": 253.851
+      },
+      "pg": {
+        "rows": {
+          "documents": 4000,
+          "chunks": 8067,
+          "sentences": 31964
+        },
+        "bytes": {
+          "documents": 26279936,
+          "chunks": 66240512,
+          "sentences": 119193600,
+          "topic_assignments": 44384256,
+          "chunks_hnsw_index": 25927680
+        },
+        "database_bytes": 266476567
+      },
+      "topics": {
+        "refit_seconds": 36.9,
+        "n_topics": 23,
+        "n_themes": 8,
+        "NMI_vs_area": 0.4947,
+        "outlier_rate": 0.015
+      }
+    },
+    {
+      "n_docs": 5000,
+      "chunks": 10106,
+      "sentences": 39961,
+      "tokens": 1225443,
+      "ingest_seconds_total": 916.4,
+      "ingest_ms_per_doc_window": 206.7,
+      "rss_mb_total": 1441,
+      "rss_mb_delta": 935,
+      "exact": {
+        "p50": 0.212,
+        "p95": 0.266,
+        "mean": 0.223,
+        "matrix_mb": 14.8
+      },
+      "hnsw": {
+        "p50": 0.154,
+        "p95": 0.199,
+        "mean": 0.155,
+        "build_seconds": 0.57,
+        "memory_mb": 0.3,
+        "recall@10": 0.9967
+      },
+      "pgvector": {
+        "p50": 1.949,
+        "p95": 2.436,
+        "mean": 2.002,
+        "recall@10": 1.0
+      },
+      "bm25": {
+        "p50": 2.429,
+        "p95": 5.709,
+        "mean": 2.916
+      },
+      "e2e_norerank": {
+        "p50": 39.435,
+        "p95": 46.105,
+        "mean": 40.439
+      },
+      "e2e_rerank": {
+        "p50": 252.118,
+        "p95": 290.241,
+        "mean": 255.731
+      },
+      "pg": {
+        "rows": {
+          "documents": 5000,
+          "chunks": 10106,
+          "sentences": 39961
+        },
+        "bytes": {
+          "documents": 35012608,
+          "chunks": 84049920,
+          "sentences": 177889280,
+          "topic_assignments": 58966016,
+          "chunks_hnsw_index": 30105600
+        },
+        "database_bytes": 366558231
+      }
+    },
+    {
+      "n_docs": 6600,
+      "chunks": 13342,
+      "sentences": 52865,
+      "tokens": 1619716,
+      "ingest_seconds_total": 1248.4,
+      "ingest_ms_per_doc_window": 207.5,
+      "rss_mb_total": 1458,
+      "rss_mb_delta": 952,
+      "exact": {
+        "p50": 0.256,
+        "p95": 0.329,
+        "mean": 0.272,
+        "matrix_mb": 19.5
+      },
+      "hnsw": {
+        "p50": 0.157,
+        "p95": 0.196,
+        "mean": 0.158,
+        "build_seconds": 0.74,
+        "memory_mb": 0.3,
+        "recall@10": 0.998
+      },
+      "pgvector": {
+        "p50": 2.162,
+        "p95": 2.712,
+        "mean": 2.203,
+        "recall@10": 1.0
+      },
+      "bm25": {
+        "p50": 3.617,
+        "p95": 7.596,
+        "mean": 4.081
+      },
+      "e2e_norerank": {
+        "p50": 40.141,
+        "p95": 44.351,
+        "mean": 40.241
+      },
+      "e2e_rerank": {
+        "p50": 239.614,
+        "p95": 277.189,
+        "mean": 245.681
+      },
+      "pg": {
+        "rows": {
+          "documents": 6600,
+          "chunks": 13342,
+          "sentences": 52865
+        },
+        "bytes": {
+          "documents": 40099840,
+          "chunks": 96346112,
+          "sentences": 181518336,
+          "topic_assignments": 60178432,
+          "chunks_hnsw_index": 36732928
+        },
+        "database_bytes": 388807703
+      },
+      "topics": {
+        "refit_seconds": 48.4,
+        "n_topics": 25,
+        "n_themes": 8,
+        "NMI_vs_area": 0.4892,
+        "outlier_rate": 0.015
+      }
     }
   ],
   "config": {

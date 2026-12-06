@@ -1,0 +1,218 @@
+{
+  "base_chunks": 13342,
+  "noise": 0.015,
+  "sizes": [
+    {
+      "size": 10000,
+      "vector_mb": 14.6,
+      "exact": {
+        "p50": 0.203,
+        "p95": 0.262,
+        "mean": 0.214
+      },
+      "hnsw_build_seconds": 0.56,
+      "hnsw_graph_mb": 16.6,
+      "hnsw": {
+        "p50": 0.167,
+        "p95": 0.238,
+        "mean": 0.174,
+        "ef": 128,
+        "recall@10": 0.9987
+      }
+    },
+    {
+      "size": 25000,
+      "vector_mb": 36.6,
+      "exact": {
+        "p50": 0.519,
+        "p95": 0.699,
+        "mean": 0.553
+      },
+      "hnsw_build_seconds": 1.33,
+      "hnsw_graph_mb": 1.0,
+      "hnsw": {
+        "p50": 0.168,
+        "p95": 0.207,
+        "mean": 0.169,
+        "ef": 128,
+        "recall@10": 0.9967
+      }
+    },
+    {
+      "size": 50000,
+      "vector_mb": 73.2,
+      "exact": {
+        "p50": 1.008,
+        "p95": 1.43,
+        "mean": 1.075
+      },
+      "hnsw_build_seconds": 3.04,
+      "hnsw_graph_mb": 81.5,
+      "hnsw": {
+        "p50": 0.193,
+        "p95": 0.24,
+        "mean": 0.195,
+        "ef": 128,
+        "recall@10": 0.9967
+      }
+    },
+    {
+      "size": 100000,
+      "vector_mb": 146.5,
+      "exact": {
+        "p50": 1.957,
+        "p95": 2.621,
+        "mean": 2.08
+      },
+      "hnsw_build_seconds": 6.55,
+      "hnsw_graph_mb": 163.2,
+      "hnsw": {
+        "p50": 0.252,
+        "p95": 0.328,
+        "mean": 0.257,
+        "ef": 128,
+        "recall@10": 0.9787
+      }
+    },
+    {
+      "size": 200000,
+      "vector_mb": 293.0,
+      "exact": {
+        "p50": 6.979,
+        "p95": 11.123,
+        "mean": 7.669
+      },
+      "hnsw_build_seconds": 16.41,
+      "hnsw_graph_mb": 325.5,
+      "hnsw": {
+        "p50": 0.275,
+        "p95": 0.406,
+        "mean": 0.296,
+        "ef": 128,
+        "recall@10": 0.9727
+      }
+    }
+  ],
+  "ef_sweep": {
+    "size": 200000,
+    "points": [
+      {
+        "ef": 16,
+        "p50": 0.053,
+        "recall@10": 0.6487
+      },
+      {
+        "ef": 32,
+        "p50": 0.081,
+        "recall@10": 0.8053
+      },
+      {
+        "ef": 64,
+        "p50": 0.149,
+        "recall@10": 0.928
+      },
+      {
+        "ef": 128,
+        "p50": 0.318,
+        "recall@10": 0.9727
+      },
+      {
+        "ef": 256,
+        "p50": 0.619,
+        "recall@10": 0.9947
+      },
+      {
+        "ef": 512,
+        "p50": 0.938,
+        "recall@10": 1.0
+      }
+    ]
+  },
+  "filter": [
+    {
+      "selectivity": 0.5,
+      "allowed": 50000,
+      "exact_on_allowed": {
+        "p50": 26.125,
+        "p95": 32.811,
+        "mean": 26.747
+      },
+      "in_index_filter": {
+        "p50": 0.823,
+        "p95": 0.964,
+        "mean": 0.834,
+        "recall@10": 0.9983
+      },
+      "post_filter_128": {
+        "p50": 0.321,
+        "p95": 0.382,
+        "mean": 0.317,
+        "recall@10": 0.995
+      }
+    },
+    {
+      "selectivity": 0.1,
+      "allowed": 10000,
+      "exact_on_allowed": {
+        "p50": 2.332,
+        "p95": 3.246,
+        "mean": 2.456
+      },
+      "in_index_filter": {
+        "p50": 2.572,
+        "p95": 3.003,
+        "mean": 2.567,
+        "recall@10": 1.0
+      },
+      "post_filter_128": {
+        "p50": 0.274,
+        "p95": 0.325,
+        "mean": 0.275,
+        "recall@10": 0.9233
+      }
+    },
+    {
+      "selectivity": 0.01,
+      "allowed": 1000,
+      "exact_on_allowed": {
+        "p50": 0.197,
+        "p95": 0.244,
+        "mean": 0.212
+      },
+      "in_index_filter": {
+        "p50": 20.479,
+        "p95": 26.421,
+        "mean": 20.4,
+        "recall@10": 1.0
+      },
+      "post_filter_128": {
+        "p50": 0.288,
+        "p95": 0.361,
+        "mean": 0.296,
+        "recall@10": 0.1
+      }
+    },
+    {
+      "selectivity": 0.001,
+      "allowed": 100,
+      "exact_on_allowed": {
+        "p50": 0.013,
+        "p95": 0.02,
+        "mean": 0.019
+      },
+      "in_index_filter": {
+        "p50": 89.233,
+        "p95": 101.734,
+        "mean": 91.041,
+        "recall@10": 1.0
+      },
+      "post_filter_128": {
+        "p50": 0.292,
+        "p95": 0.363,
+        "mean": 0.297,
+        "recall@10": 0.0033
+      }
+    }
+  ],
+  "pg_synth": []
+}
