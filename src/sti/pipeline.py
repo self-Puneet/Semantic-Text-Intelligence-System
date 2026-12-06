@@ -27,6 +27,7 @@ from .embeddings import Embedder
 from .index import TenantIndex, group_chunks_to_documents, reciprocal_rank_fusion
 from .models import Chunk, Document, IngestError, Sentence
 from .personalization import Interest, TenantUserStore, UserProfile, now_epoch
+from .text_utils import query_looks_foreign
 from .scoring import (
     ScoreVector,
     apply_doc_topic_quota,
@@ -571,7 +572,7 @@ class System:
                 self.store.log_search(tenant_id, user_id, q, name, len(results), timings["total"] * 1000)
             except Exception:  # noqa: BLE001 - logging must never break a search
                 pass
-        conf = self._query_confidence(cands, q_kappa, bool(use_rr))
+        conf = self._query_confidence(q, cands, q_kappa, bool(use_rr))
         out = {"results": results, "confidence": conf, "timings": {k: round(v * 1000, 1) for k, v in timings.items()},
                "query_topics": [{"topic_id": t, "label": tenant.topic_model.label_of(t), "weight": w} for t, w in sorted(qw.items(), key=lambda x: -x[1])],
                "query_confidence": q_kappa, "reranked": bool(use_rr), "profile": name}
@@ -579,7 +580,7 @@ class System:
             out["_candidates"], out["_query_weights"], out["_chunk_document"] = cands, qw, dict(tenant.index.chunk_document)
         return out
 
-    def _query_confidence(self, cands: list[dict], kappa: float, reranked: bool) -> dict:
+    def _query_confidence(self, q: str, cands: list[dict], kappa: float, reranked: bool) -> dict:
         """Does the corpus actually contain something about this query? Off-domain queries (sourdough, symbols,
         stop-words) used to return confident-looking junk (docs/05, issue 'robustness #1'). Signals: best cosine
         of any candidate, best cross-encoder probability, and the query's topic kappa; thresholds are calibrated
@@ -588,7 +589,10 @@ class System:
         top_sem = max((x["semantic"] for x in cands), default=0.0)
         top_rr = max((x.get("rerank", 0.0) for x in cands), default=0.0) if reranked else None
         ok = top_sem >= c.min_top_cosine and (top_rr is None or top_rr >= c.min_top_rerank or top_sem >= c.strong_cosine)
-        return {"level": "ok" if ok else "low", "top_cosine": round(float(top_sem), 3),
+        reason = "no close match in this library" if not ok else ""
+        if query_looks_foreign(q):  # MiniLM is English-only: a Spanish query gets cosine ~0.5 with unrelated text
+            ok, reason = False, "query does not look English; this library is English-only"
+        return {"level": "ok" if ok else "low", "reason": reason, "top_cosine": round(float(top_sem), 3),
                 "top_rerank": None if top_rr is None else round(float(top_rr), 3), "topic_kappa": round(float(kappa), 3)}
 
     def _format_results(self, tenant: TenantState, grouped, sv_by, qe=None) -> list[dict]:

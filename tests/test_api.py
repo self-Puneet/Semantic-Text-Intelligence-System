@@ -92,6 +92,15 @@ def test_ingest_search_event_flow(client):
     assert client.get("/api/feed", headers=h).status_code == 200
 
 
+def test_blank_query_is_422_and_search_reports_confidence(client):
+    h = H(client, "mem")
+    assert client.get("/api/search", params={"q": "   "}, headers=h).status_code == 422
+    ok = client.get("/api/search", params={"q": "qubits surface code stabilizers"}, headers=h).json()
+    assert ok["confidence"]["level"] in ("ok", "low") and "top_cosine" in ok["confidence"]
+    foreign = client.get("/api/search", params={"q": "aprendizaje automático para imágenes médicas"}, headers=h).json()
+    assert foreign["confidence"]["level"] == "low"
+
+
 def test_duplicate_and_bad_input(client):
     h = H(client, "mem")
     d = client.post("/api/documents", json={"title": "copy", "text": DOC_A}, headers=h).json()

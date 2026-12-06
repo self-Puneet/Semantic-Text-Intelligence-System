@@ -1,0 +1,196 @@
+{
+  "checkpoints": [
+    {
+      "n_docs": 100,
+      "chunks": 203,
+      "sentences": 787,
+      "tokens": 23582,
+      "ingest_seconds_total": 10.3,
+      "ingest_ms_per_doc_window": 103.4,
+      "rss_mb_total": 511,
+      "rss_mb_delta": 6,
+      "exact": {
+        "p50": 0.013,
+        "p95": 0.018,
+        "mean": 0.014,
+        "matrix_mb": 0.3
+      },
+      "hnsw": {
+        "p50": 0.039,
+        "p95": 0.054,
+        "mean": 0.041,
+        "build_seconds": 0.01,
+        "memory_mb": 2.6,
+        "recall@10": 1.0
+      },
+      "pgvector": {
+        "p50": 1.343,
+        "p95": 1.609,
+        "mean": 1.38,
+        "recall@10": 1.0
+      },
+      "bm25": {
+        "p50": 0.073,
+        "p95": 0.158,
+        "mean": 0.079
+      },
+      "e2e_norerank": {
+        "p50": 35.489,
+        "p95": 47.701,
+        "mean": 37.232
+      },
+      "e2e_rerank": {
+        "p50": 242.334,
+        "p95": 284.424,
+        "mean": 261.838
+      },
+      "pg": {
+        "rows": {
+          "documents": 100,
+          "chunks": 203,
+          "sentences": 787
+        },
+        "bytes": {
+          "documents": 9125888,
+          "chunks": 30703616,
+          "sentences": 81829888,
+          "topic_assignments": 19587072,
+          "chunks_hnsw_index": 9830400
+        },
+        "database_bytes": 151182359
+      }
+    },
+    {
+      "n_docs": 250,
+      "chunks": 496,
+      "sentences": 1979,
+      "tokens": 59094,
+      "ingest_seconds_total": 25.0,
+      "ingest_ms_per_doc_window": 97.8,
+      "rss_mb_total": 764,
+      "rss_mb_delta": 259,
+      "exact": {
+        "p50": 0.021,
+        "p95": 0.028,
+        "mean": 0.022,
+        "matrix_mb": 0.7
+      },
+      "hnsw": {
+        "p50": 0.061,
+        "p95": 0.096,
+        "mean": 0.072,
+        "build_seconds": 0.02,
+        "memory_mb": 2.6,
+        "recall@10": 1.0
+      },
+      "pgvector": {
+        "p50": 2.968,
+        "p95": 4.233,
+        "mean": 3.474,
+        "recall@10": 1.0
+      },
+      "bm25": {
+        "p50": 0.12,
+        "p95": 0.232,
+        "mean": 0.13
+      },
+      "e2e_norerank": {
+        "p50": 34.675,
+        "p95": 48.971,
+        "mean": 36.897
+      },
+      "e2e_rerank": {
+        "p50": 273.53,
+        "p95": 308.833,
+        "mean": 274.415
+      },
+      "pg": {
+        "rows": {
+          "documents": 250,
+          "chunks": 496,
+          "sentences": 1979
+        },
+        "bytes": {
+          "documents": 9535488,
+          "chunks": 31809536,
+          "sentences": 81985536,
+          "topic_assignments": 19587072,
+          "chunks_hnsw_index": 10428416
+        },
+        "database_bytes": 152853527
+      },
+      "topics": {
+        "refit_seconds": 16.4,
+        "n_topics": 39,
+        "n_themes": 11,
+        "NMI_vs_area": 0.6076,
+        "outlier_rate": 0.016
+      }
+    },
+    {
+      "n_docs": 500,
+      "chunks": 1012,
+      "sentences": 3962,
+      "tokens": 121579,
+      "ingest_seconds_total": 53.1,
+      "ingest_ms_per_doc_window": 112.2,
+      "rss_mb_total": 1054,
+      "rss_mb_delta": 549,
+      "exact": {
+        "p50": 0.037,
+        "p95": 0.066,
+        "mean": 0.041,
+        "matrix_mb": 1.5
+      },
+      "hnsw": {
+        "p50": 0.074,
+        "p95": 0.108,
+        "mean": 0.083,
+        "build_seconds": 0.03,
+        "memory_mb": 0.1,
+        "recall@10": 1.0
+      },
+      "pgvector": {
+        "p50": 1.691,
+        "p95": 2.668,
+        "mean": 1.817,
+        "recall@10": 0.9967
+      },
+      "bm25": {
+        "p50": 0.413,
+        "p95": 0.862,
+        "mean": 0.45
+      },
+      "e2e_norerank": {
+        "p50": 36.507,
+        "p95": 59.831,
+        "mean": 41.019
+      },
+      "e2e_rerank": {
+        "p50": 255.586,
+        "p95": 333.802,
+        "mean": 265.155
+      },
+      "pg": {
+        "rows": {
+          "documents": 500,
+          "chunks": 1012,
+          "sentences": 3962
+        },
+        "bytes": {
+          "documents": 10469376,
+          "chunks": 33931264,
+          "sentences": 83230720,
+          "topic_assignments": 22618112,
+          "chunks_hnsw_index": 11599872
+        },
+        "database_bytes": 160308247
+      }
+    }
+  ],
+  "config": {
+    "max_docs": 6600,
+    "n_queries": 150,
+    "dim": 384
+  }
+}

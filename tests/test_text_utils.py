@@ -28,3 +28,14 @@ def test_language_detection():
 
 def test_analysis_text_ignores_cosmetics():
     assert analysis_text("Hello,  WORLD!!") == analysis_text("hello world")
+
+
+def test_query_looks_foreign():
+    from sti.text_utils import query_looks_foreign
+
+    assert query_looks_foreign("aprendizaje automático para imágenes médicas")
+    assert query_looks_foreign("como hacer una paella tradicional")
+    assert query_looks_foreign("機械学習の論文")
+    assert not query_looks_foreign("machine learning for medical images")
+    assert not query_looks_foreign("RLHF")
+    assert not query_looks_foreign("transformers")

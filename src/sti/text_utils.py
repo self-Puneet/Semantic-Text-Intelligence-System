@@ -177,6 +177,23 @@ def detect_language(text: str) -> tuple[str, float]:
     return "en", min(1.0, max(en, 0.05) / 0.3)
 
 
+def query_looks_foreign(q: str) -> bool:
+    """Short-text variant for search queries (detect_language needs >= 8 words). The encoder is English-only, so a
+    Spanish query still gets cosine ~0.5 against unrelated English text and would pass the similarity check."""
+    letters = [c for c in q if c.isalpha()]
+    if len(letters) < 6:
+        return False
+    if sum(1 for c in letters if c < "ɐ") / len(letters) < 0.7:
+        return True
+    words = [w.lower() for w in re.findall(r"[^\W\d_]+", q)]
+    if len(words) < 3:
+        return False
+    en = sum(1 for w in words if w in _EN_STOP)
+    fo = sum(1 for w in words if w in _FOREIGN_STOP and w not in _EN_STOP)
+    accented = any("À" <= c <= "ɏ" for c in letters)
+    return en == 0 and (fo >= 2 or (fo >= 1 and accented))
+
+
 def analysis_text(text: str) -> str:
     """Canonical form for duplicate detection: lowercase, alphanumerics only,
     single spaces -- so cosmetic edits (case, punctuation, whitespace, markup)

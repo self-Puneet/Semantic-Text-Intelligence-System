@@ -1,14 +1,14 @@
 {
-  "generated_at": "2026-12-06 22:06:02",
+  "generated_at": "2026-12-06 22:36:21",
   "tenant_stats": {
     "documents": 1164,
     "duplicates_linked": 0,
     "chunks": 4497,
     "sentences": 18978,
     "tokens": 526345,
-    "topics": 25,
-    "themes": 6,
-    "topic_version": 2,
+    "topics": 48,
+    "themes": 12,
+    "topic_version": 4,
     "outlier_documents": 18,
     "users_with_profiles": 11,
     "events": 524,
@@ -24,158 +24,194 @@
     "storage": {
       "documents": {
         "rows": 1164,
-        "bytes_total_table": 8478720
+        "bytes_total_table": 8839168
       },
       "chunks": {
         "rows": 4497,
-        "bytes_total_table": 28729344
+        "bytes_total_table": 29925376
       },
       "sentences": {
         "rows": 18978,
-        "bytes_total_table": 81051648
+        "bytes_total_table": 81747968
       },
       "topic_assignments": {
-        "rows": 46519,
-        "bytes_total_table": 14565376
+        "rows": 41064,
+        "bytes_total_table": 19587072
       },
       "events": {
         "rows": 571,
         "bytes_total_table": 245760
       },
-      "database_bytes": 142384151
+      "database_bytes": 149994519
     }
   },
   "E8_latency": {
     "embed_query": {
-      "p50": 9.3,
-      "p95": 18.8,
-      "mean": 9.3
+      "p50": 6.0,
+      "p95": 14.8,
+      "mean": 7.0
     },
     "retrieve": {
-      "p50": 1.6,
-      "p95": 7.0,
-      "mean": 2.7
+      "p50": 1.4,
+      "p95": 6.8,
+      "mean": 2.3
     },
     "rerank": {
-      "p50": 274.5,
-      "p95": 324.8,
-      "mean": 274.3
+      "p50": 281.6,
+      "p95": 364.6,
+      "mean": 289.9
     },
     "total": {
-      "p50": 298.0,
-      "p95": 353.0,
-      "mean": 298.7
+      "p50": 301.3,
+      "p95": 391.2,
+      "mean": 309.9
     },
     "n_queries": 36
   },
   "E3_topics": {
     "documents": 1164,
-    "n_leaf_topics": 25,
-    "n_themes": 6,
+    "n_leaf_topics": 48,
+    "n_themes": 12,
     "leaf": {
-      "NMI": 0.5231,
-      "ARI": 0.372,
-      "purity": 0.6117
+      "NMI": 0.4632,
+      "ARI": 0.2012,
+      "purity": 0.622
     },
     "theme": {
-      "NMI": 0.3731,
-      "ARI": 0.1284,
-      "purity": 0.2792
+      "NMI": 0.4867,
+      "ARI": 0.2698,
+      "purity": 0.5765
     },
     "outlier_docs": 18,
     "outlier_rate": 0.0155,
     "mean_effective_topics": {
-      "all": 5.55,
-      "cross_listed_docs": 6.17,
-      "single_area_docs": 5.29
+      "all": 5.13,
+      "cross_listed_docs": 5.39,
+      "single_area_docs": 5.02
     },
     "n_cross_listed": 350,
     "n_single": 814,
+    "doc_top1_weight": {
+      "median": 0.452,
+      "mean": 0.492,
+      "share_ge_0.5": 0.42
+    },
+    "cross_listed_second_area_recovered@top3": 0.431,
     "topic_sizes": {
-      "min": 76,
-      "median": 271,
-      "max": 2524
+      "min": 72,
+      "median": 123,
+      "max": 506
     },
     "sample_labels": [
       {
-        "topic": "quantum \u00b7 state \u00b7 states",
-        "size": 2524
+        "topic": "bayesian \u00b7 conditional \u00b7 test",
+        "size": 506
       },
       {
-        "topic": "stars \u00b7 universe \u00b7 star",
-        "size": 1345
+        "topic": "sequencing \u00b7 dna \u00b7 genome",
+        "size": 388
       },
       {
-        "topic": "brain \u00b7 neurons \u00b7 eeg",
-        "size": 1010
+        "topic": "layer \u00b7 network \u00b7 neural",
+        "size": 295
       },
       {
-        "topic": "dna \u00b7 sequencing \u00b7 genome",
-        "size": 920
+        "topic": "universe \u00b7 dark \u00b7 matter",
+        "size": 272
       },
       {
-        "topic": "price \u00b7 inflation \u00b7 economic",
-        "size": 875
+        "topic": "robots \u00b7 humanoid \u00b7 robotics",
+        "size": 270
       },
       {
-        "topic": "security \u00b7 attacks \u00b7 key",
-        "size": 789
+        "topic": "language \u00b7 speech \u00b7 translation",
+        "size": 249
+      },
+      {
+        "topic": "star \u00b7 neutron \u00b7 mass",
+        "size": 248
       },
       {
         "topic": "distributed \u00b7 cloud \u00b7 operating",
-        "size": 703
+        "size": 239
       },
       {
-        "topic": "language \u00b7 llms \u00b7 speech",
-        "size": 647
+        "topic": "inflation \u00b7 monetary \u00b7 banks",
+        "size": 216
       },
       {
-        "topic": "bayesian \u00b7 test \u00b7 function",
-        "size": 574
+        "topic": "reinforcement \u00b7 reward \u00b7 policy",
+        "size": 202
       },
       {
-        "topic": "image \u00b7 computer vision \u00b7 images",
-        "size": 460
+        "topic": "vision \u00b7 computer \u00b7 radar",
+        "size": 196
       },
       {
-        "topic": "neural \u00b7 network \u00b7 layer",
-        "size": 287
-      },
-      {
-        "topic": "robots \u00b7 robot \u00b7 humanoid",
-        "size": 275
+        "topic": "gpu \u00b7 execution \u00b7 serving",
+        "size": 187
       }
     ],
     "theme_labels": [
       {
-        "theme": "energy",
-        "size": 3946,
-        "dominant_area": "astro"
+        "theme": "training \u00b7 memory \u00b7 attention visual",
+        "size": 1455,
+        "dominant_area": "ml"
       },
       {
-        "theme": "information \u00b7 memory \u00b7 text",
-        "size": 5322,
+        "theme": "distributed \u00b7 memory \u00b7 gpu gpus",
+        "size": 527,
         "dominant_area": "systems"
       },
       {
-        "theme": "misc",
-        "size": 985,
+        "theme": "auctions auction \u00b7 bidders bid \u00b7 bidding buyers",
+        "size": 576,
         "dominant_area": "econ"
       },
       {
-        "theme": "misc",
-        "size": 1134,
+        "theme": "security \u00b7 attacks \u00b7 intrusion software",
+        "size": 471,
+        "dominant_area": "security"
+      },
+      {
+        "theme": "stars \u00b7 neutron mass \u00b7 core stellar",
+        "size": 592,
+        "dominant_area": "astro"
+      },
+      {
+        "theme": "materials \u00b7 atoms \u00b7 electronic",
+        "size": 649,
+        "dominant_area": "condmat"
+      },
+      {
+        "theme": "brain \u00b7 cell \u00b7 bci activity",
+        "size": 578,
+        "dominant_area": "neuro"
+      },
+      {
+        "theme": "language \u00b7 text \u00b7 natural",
+        "size": 692,
+        "dominant_area": "nlp"
+      },
+      {
+        "theme": "dna \u00b7 clinical cancer \u00b7 prediction longitudinal",
+        "size": 667,
         "dominant_area": "genomics"
       },
       {
-        "theme": "robot \u00b7 robots",
-        "size": 513,
+        "theme": "detection \u00b7 image \u00b7 vision computer",
+        "size": 370,
+        "dominant_area": "cv"
+      },
+      {
+        "theme": "robot \u00b7 manipulation touch \u00b7 force robotic",
+        "size": 506,
         "dominant_area": "robotics"
       },
       {
-        "theme": "misc",
-        "size": 117,
-        "dominant_area": "econ"
+        "theme": "quantum \u00b7 state \u00b7 classical computer",
+        "size": 377,
+        "dominant_area": "quantum"
       }
     ]
   },
@@ -253,17 +289,17 @@
       "hybrid+rerank": {
         "title": {
           "n": 200,
-          "recall@1": 0.995,
+          "recall@1": 0.985,
           "recall@5": 1.0,
           "recall@10": 1.0,
-          "mrr@10": 0.9975
+          "mrr@10": 0.9925
         },
         "abstract_sentence": {
           "n": 199,
-          "recall@1": 0.995,
+          "recall@1": 0.9899,
           "recall@5": 1.0,
           "recall@10": 1.0,
-          "mrr@10": 0.9966
+          "mrr@10": 0.9941
         },
         "wiki_passage": {
           "n": 140,
@@ -292,10 +328,10 @@
         },
         "wiki_passage": {
           "n": 80,
-          "recall@1": 0.9875,
+          "recall@1": 0.975,
           "recall@5": 1.0,
           "recall@10": 1.0,
-          "mrr@10": 0.9938
+          "mrr@10": 0.9875
         }
       },
       "normalisation = min-max (first version)": {
@@ -315,10 +351,10 @@
         },
         "wiki_passage": {
           "n": 80,
-          "recall@1": 0.9875,
+          "recall@1": 0.975,
           "recall@5": 1.0,
           "recall@10": 1.0,
-          "mrr@10": 0.9938
+          "mrr@10": 0.9875
         }
       },
       "normalisation = spec (literal architecture formula)": {
@@ -338,10 +374,10 @@
         },
         "wiki_passage": {
           "n": 80,
-          "recall@1": 1.0,
+          "recall@1": 0.975,
           "recall@5": 1.0,
           "recall@10": 1.0,
-          "mrr@10": 1.0
+          "mrr@10": 0.9875
         }
       },
       "blend = first-version weights (pre-tuning)": {
@@ -384,10 +420,10 @@
         },
         "wiki_passage": {
           "n": 80,
-          "recall@1": 0.9875,
+          "recall@1": 0.975,
           "recall@5": 1.0,
           "recall@10": 1.0,
-          "mrr@10": 0.9938
+          "mrr@10": 0.9875
         }
       },
       "strong MMR (diversity weight 0.6)": {
@@ -407,10 +443,10 @@
         },
         "wiki_passage": {
           "n": 80,
-          "recall@1": 0.9875,
+          "recall@1": 0.975,
           "recall@5": 1.0,
           "recall@10": 1.0,
-          "mrr@10": 0.9938
+          "mrr@10": 0.9875
         }
       },
       "rerank top-15": {
@@ -430,10 +466,10 @@
         },
         "wiki_passage": {
           "n": 80,
-          "recall@1": 0.9875,
+          "recall@1": 0.975,
           "recall@5": 1.0,
           "recall@10": 1.0,
-          "mrr@10": 0.9938
+          "mrr@10": 0.9875
         }
       },
       "rerank top-60": {
@@ -453,10 +489,10 @@
         },
         "wiki_passage": {
           "n": 80,
-          "recall@1": 0.9875,
+          "recall@1": 0.975,
           "recall@5": 1.0,
           "recall@10": 1.0,
-          "mrr@10": 0.9938
+          "mrr@10": 0.9875
         }
       }
     },
@@ -470,8 +506,8 @@
     "per_mode": {
       "dense": 0.8611,
       "lexical": 0.8111,
-      "hybrid": 0.8667,
-      "hybrid+rerank": 0.8745
+      "hybrid": 0.8639,
+      "hybrid+rerank": 0.88
     },
     "per_area": {
       "nlp": 0.705,
@@ -479,13 +515,13 @@
       "ml": 0.667,
       "robotics": 0.896,
       "security": 0.926,
-      "systems": 0.867,
+      "systems": 0.9,
       "quantum": 1.0,
-      "condmat": 0.933,
-      "astro": 1.0,
+      "condmat": 0.967,
+      "astro": 0.967,
       "genomics": 1.0,
       "neuro": 0.9,
-      "econ": 0.767
+      "econ": 0.8
     },
     "cross": {
       "queries": [
@@ -609,19 +645,19 @@
   "E2b_heldout_papers": {
     "dense": {
       "precision@10_same_arxiv_category": 0.484,
-      "precision@10_same_area": 0.6065
+      "precision@10_same_area": 0.606
     },
     "lexical": {
       "precision@10_same_arxiv_category": 0.351,
       "precision@10_same_area": 0.4155
     },
     "hybrid": {
-      "precision@10_same_arxiv_category": 0.4645,
-      "precision@10_same_area": 0.563
+      "precision@10_same_arxiv_category": 0.468,
+      "precision@10_same_area": 0.5755
     },
     "hybrid+rerank": {
-      "precision@10_same_arxiv_category": 0.4858,
-      "precision@10_same_area": 0.6088
+      "precision@10_same_arxiv_category": 0.4793,
+      "precision@10_same_area": 0.5998
     },
     "n_queries": 200
   },
@@ -634,12 +670,12 @@
             "nlp",
             "ml"
           ],
-          "feed_precision@10": 0.5,
-          "random_baseline": 0.37,
+          "feed_precision@10": 0.4,
+          "random_baseline": 0.38,
           "popularity_baseline": 0.5,
           "feed_contains_hidden": false,
           "feed_contains_saved": false,
-          "max_topic_share": 0.6,
+          "max_topic_share": 0.2,
           "n_distinct_areas": 5
         },
         {
@@ -649,12 +685,12 @@
             "robotics"
           ],
           "feed_precision@10": 0.7,
-          "random_baseline": 0.243,
+          "random_baseline": 0.24,
           "popularity_baseline": 0.2,
           "feed_contains_hidden": false,
           "feed_contains_saved": false,
-          "max_topic_share": 0.4,
-          "n_distinct_areas": 6
+          "max_topic_share": 0.3,
+          "n_distinct_areas": 7
         },
         {
           "user": "chen",
@@ -662,12 +698,12 @@
             "robotics",
             "ml"
           ],
-          "feed_precision@10": 0.6,
-          "random_baseline": 0.357,
+          "feed_precision@10": 0.8,
+          "random_baseline": 0.373,
           "popularity_baseline": 0.5,
           "feed_contains_hidden": false,
           "feed_contains_saved": false,
-          "max_topic_share": 0.5,
+          "max_topic_share": 0.4,
           "n_distinct_areas": 6
         },
         {
@@ -677,11 +713,11 @@
             "systems"
           ],
           "feed_precision@10": 0.7,
-          "random_baseline": 0.163,
+          "random_baseline": 0.193,
           "popularity_baseline": 0.3,
           "feed_contains_hidden": false,
           "feed_contains_saved": false,
-          "max_topic_share": 0.5,
+          "max_topic_share": 0.4,
           "n_distinct_areas": 6
         },
         {
@@ -690,13 +726,13 @@
             "systems",
             "security"
           ],
-          "feed_precision@10": 0.7,
-          "random_baseline": 0.207,
+          "feed_precision@10": 0.6,
+          "random_baseline": 0.19,
           "popularity_baseline": 0.3,
           "feed_contains_hidden": false,
           "feed_contains_saved": false,
-          "max_topic_share": 0.9,
-          "n_distinct_areas": 6
+          "max_topic_share": 0.4,
+          "n_distinct_areas": 5
         },
         {
           "user": "farah",
@@ -705,12 +741,12 @@
             "condmat"
           ],
           "feed_precision@10": 0.9,
-          "random_baseline": 0.187,
+          "random_baseline": 0.197,
           "popularity_baseline": 0.2,
           "feed_contains_hidden": false,
           "feed_contains_saved": false,
-          "max_topic_share": 0.9,
-          "n_distinct_areas": 4
+          "max_topic_share": 0.3,
+          "n_distinct_areas": 3
         },
         {
           "user": "gita",
@@ -718,13 +754,13 @@
             "astro",
             "condmat"
           ],
-          "feed_precision@10": 0.9,
-          "random_baseline": 0.197,
+          "feed_precision@10": 0.6,
+          "random_baseline": 0.22,
           "popularity_baseline": 0.2,
           "feed_contains_hidden": false,
           "feed_contains_saved": false,
-          "max_topic_share": 0.9,
-          "n_distinct_areas": 2
+          "max_topic_share": 0.4,
+          "n_distinct_areas": 3
         },
         {
           "user": "hiro",
@@ -732,13 +768,13 @@
             "genomics",
             "neuro"
           ],
-          "feed_precision@10": 0.8,
-          "random_baseline": 0.187,
+          "feed_precision@10": 0.7,
+          "random_baseline": 0.183,
           "popularity_baseline": 0.3,
           "feed_contains_hidden": false,
           "feed_contains_saved": false,
-          "max_topic_share": 0.3,
-          "n_distinct_areas": 5
+          "max_topic_share": 0.4,
+          "n_distinct_areas": 4
         },
         {
           "user": "ines",
@@ -747,12 +783,12 @@
             "ml"
           ],
           "feed_precision@10": 0.8,
-          "random_baseline": 0.357,
+          "random_baseline": 0.373,
           "popularity_baseline": 0.4,
           "feed_contains_hidden": false,
           "feed_contains_saved": false,
-          "max_topic_share": 0.6,
-          "n_distinct_areas": 3
+          "max_topic_share": 0.2,
+          "n_distinct_areas": 4
         },
         {
           "user": "jonas",
@@ -760,13 +796,13 @@
             "econ",
             "ml"
           ],
-          "feed_precision@10": 0.9,
-          "random_baseline": 0.283,
+          "feed_precision@10": 0.7,
+          "random_baseline": 0.293,
           "popularity_baseline": 0.5,
           "feed_contains_hidden": false,
           "feed_contains_saved": false,
-          "max_topic_share": 0.7,
-          "n_distinct_areas": 5
+          "max_topic_share": 0.5,
+          "n_distinct_areas": 4
         },
         {
           "user": "kira",
@@ -775,24 +811,24 @@
             "nlp",
             "cv"
           ],
-          "feed_precision@10": 0.4,
-          "random_baseline": 0.45,
+          "feed_precision@10": 0.6,
+          "random_baseline": 0.44,
           "popularity_baseline": 0.6,
           "feed_contains_hidden": false,
           "feed_contains_saved": false,
-          "max_topic_share": 0.3,
+          "max_topic_share": 0.5,
           "n_distinct_areas": 5
         }
       ],
-      "mean_precision": 0.718,
-      "mean_random": 0.273,
+      "mean_precision": 0.682,
+      "mean_random": 0.28,
       "mean_popularity": 0.364,
       "violations_hidden_or_saved": 0
     },
     "search_shift": {
-      "mean_persona_share_base": 0.357,
-      "mean_persona_share_personalized": 0.434,
-      "mean_result_overlap@10": 0.809,
+      "mean_persona_share_base": 0.364,
+      "mean_persona_share_personalized": 0.423,
+      "mean_result_overlap@10": 0.793,
       "n": 88
     },
     "cold_start": {
@@ -800,12 +836,13 @@
       "n_results": 10,
       "areas": {
         "cv": 2,
-        "nlp": 1,
-        "condmat": 3,
+        "nlp": 2,
+        "condmat": 1,
         "robotics": 1,
         "quantum": 1,
-        "astro": 1,
-        "ml": 1
+        "ml": 1,
+        "econ": 1,
+        "astro": 1
       }
     },
     "rules": {}
@@ -817,8 +854,10 @@
       "ok": true,
       "n_results": 4,
       "top": "Superconducting quantum computing",
-      "query_confidence": 0.411,
-      "ms": 241
+      "query_confidence": 0.54,
+      "confidence": "ok",
+      "top_cosine": 0.614,
+      "ms": 265
     },
     {
       "case": "question",
@@ -826,8 +865,10 @@
       "ok": true,
       "n_results": 5,
       "top": "Deep learning",
-      "query_confidence": 0.601,
-      "ms": 276
+      "query_confidence": 0.59,
+      "confidence": "ok",
+      "top_cosine": 0.527,
+      "ms": 268
     },
     {
       "case": "one word",
@@ -835,8 +876,10 @@
       "ok": true,
       "n_results": 5,
       "top": "Transformer (deep learning)",
-      "query_confidence": 0.355,
-      "ms": 304
+      "query_confidence": 0.373,
+      "confidence": "ok",
+      "top_cosine": 0.519,
+      "ms": 280
     },
     {
       "case": "acronym",
@@ -844,35 +887,43 @@
       "ok": true,
       "n_results": 5,
       "top": "Large language model",
-      "query_confidence": 0.228,
-      "ms": 335
+      "query_confidence": 0.16,
+      "confidence": "low",
+      "top_cosine": 0.275,
+      "ms": 288
     },
     {
       "case": "stopwords",
       "query": "the of and to in",
       "ok": true,
       "n_results": 5,
-      "top": "SCB: SpeechConversationBench for Evaluating Multi-Turn Reaso",
-      "query_confidence": 0.202,
-      "ms": 291
+      "top": "LLM Probe: Evaluating LLMs for Low-Resource Languages",
+      "query_confidence": 0.162,
+      "confidence": "low",
+      "top_cosine": 0.213,
+      "ms": 318
     },
     {
       "case": "other language",
       "query": "aprendizaje autom\u00e1tico para im\u00e1genes m\u00e9dicas",
       "ok": true,
       "n_results": 5,
-      "top": "Computer vision",
-      "query_confidence": 0.427,
-      "ms": 291
+      "top": "Digital image processing",
+      "query_confidence": 0.437,
+      "confidence": "ok",
+      "top_cosine": 0.523,
+      "ms": 301
     },
     {
       "case": "very long",
       "query": "We study the problem of learning representations of text and",
       "ok": true,
       "n_results": 5,
-      "top": "Reformulation-Contrastive Learning for Mixed Integer Program",
-      "query_confidence": 0.41,
-      "ms": 233
+      "top": "It's Not Too Late to Boost Your Latents: Semantic-Aware Deco",
+      "query_confidence": 0.422,
+      "confidence": "ok",
+      "top_cosine": 0.515,
+      "ms": 300
     },
     {
       "case": "numbers",
@@ -880,8 +931,10 @@
       "ok": true,
       "n_results": 5,
       "top": "Forecasting Economically Significant Bitcoin Moves: A Multi-",
-      "query_confidence": 0.157,
-      "ms": 235
+      "query_confidence": 0.16,
+      "confidence": "low",
+      "top_cosine": 0.351,
+      "ms": 306
     },
     {
       "case": "symbols",
@@ -889,8 +942,10 @@
       "ok": true,
       "n_results": 5,
       "top": "Dream4ACT: A Shared Visual Action Interface for Multi-Embodi",
-      "query_confidence": 0.124,
-      "ms": 255
+      "query_confidence": 0.128,
+      "confidence": "low",
+      "top_cosine": 0.181,
+      "ms": 294
     },
     {
       "case": "whitespace",
@@ -904,17 +959,21 @@
       "ok": true,
       "n_results": 5,
       "top": "Database",
-      "query_confidence": 0.311,
-      "ms": 271
+      "query_confidence": 0.295,
+      "confidence": "low",
+      "top_cosine": 0.288,
+      "ms": 333
     },
     {
       "case": "off-domain",
       "query": "best sourdough bread recipe",
       "ok": true,
       "n_results": 5,
-      "top": "Stabilized Best-of-$K$ Training for Neural Combinatorial Opt",
-      "query_confidence": 0.117,
-      "ms": 296
+      "top": "StruggleTab: A Challenging Benchmark for Tabular Synthesis M",
+      "query_confidence": 0.108,
+      "confidence": "low",
+      "top_cosine": 0.187,
+      "ms": 307
     }
   ],
   "E5_reingest_ablations": {
@@ -927,11 +986,12 @@
         "recall@5": 1.0,
         "recall@10": 1.0,
         "mrr@10": 0.998,
+        "heldout_P@10": 0.3547,
         "label": "default (header on, b_max=180, MiniLM)",
         "chunks": 1310,
         "median_chunk_tokens": 134,
         "p95_chunk_tokens": 205,
-        "build_seconds": 73.3
+        "build_seconds": 89.5
       },
       {
         "n": 250,
@@ -939,11 +999,12 @@
         "recall@5": 1.0,
         "recall@10": 1.0,
         "mrr@10": 0.998,
+        "heldout_P@10": 0.3487,
         "label": "contextual header OFF",
         "chunks": 1310,
         "median_chunk_tokens": 134,
         "p95_chunk_tokens": 205,
-        "build_seconds": 67.2
+        "build_seconds": 70.8
       },
       {
         "n": 250,
@@ -951,11 +1012,12 @@
         "recall@5": 1.0,
         "recall@10": 1.0,
         "mrr@10": 0.998,
+        "heldout_P@10": 0.346,
         "label": "b_max=96",
         "chunks": 2012,
         "median_chunk_tokens": 96,
         "p95_chunk_tokens": 146,
-        "build_seconds": 69.8
+        "build_seconds": 74.2
       },
       {
         "n": 250,
@@ -963,11 +1025,12 @@
         "recall@5": 1.0,
         "recall@10": 1.0,
         "mrr@10": 0.998,
+        "heldout_P@10": 0.3627,
         "label": "b_max=256",
         "chunks": 1145,
         "median_chunk_tokens": 139,
         "p95_chunk_tokens": 256,
-        "build_seconds": 62.3
+        "build_seconds": 70.8
       },
       {
         "n": 250,
@@ -975,11 +1038,12 @@
         "recall@5": 1.0,
         "recall@10": 1.0,
         "mrr@10": 0.996,
+        "heldout_P@10": 0.314,
         "label": "encoder: bge-small-en-v1.5",
         "chunks": 1307,
         "median_chunk_tokens": 136,
         "p95_chunk_tokens": 202,
-        "build_seconds": 148.9
+        "build_seconds": 1063.5
       }
     ]
   }
