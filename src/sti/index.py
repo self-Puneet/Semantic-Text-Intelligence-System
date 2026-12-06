@@ -1,13 +1,23 @@
-"""Tab 4: dense HNSW index + sparse BM25 index, RRF fusion, reranking.
+"""Tab 4: dense index + sparse BM25 index, RRF fusion, document grouping.
 
-One `TenantIndex` per tenant (never shared, tab 8). Dense search prefers
-`hnswlib` when available; falls back to brute-force cosine, which is exact
-and fine at the small scale this project tests against -- the spec's HNSW
-choice is about scaling past ~10^4 vectors, not correctness.
+One `TenantIndex` per tenant (never shared, tab 8). Three dense backends behind one
+interface (`STI_DENSE_BACKEND` / IndexConfig.dense_backend):
+
+  hnsw      hnswlib graph in RAM (default). Filters are applied INSIDE the graph
+            traversal (hnswlib `filter=` callback), not after it. When a filter is so
+            selective that graph traversal could dead-end, the search falls back to an
+            exact scan of just the allowed rows ("adaptive probing" from the PoC).
+  brute     exact cosine over a contiguous float32 matrix (ground truth + small tenants).
+  pgvector  the HNSW index inside PostgreSQL (`chunks.embedding`); used for the in-DB
+            benchmarks and as a zero-RAM deployment option.
+
+Fixes versus the first version (docs/05_core_ai_findings.md): O(N^2) `np.vstack` on every
+insert -> amortised doubling; O(N) `list.index` removal -> swap-remove; per-query O(N)
+scan of every chunk's topics to build a filter -> inverted topic/metadata postings.
 """
 from __future__ import annotations
 
-from dataclasses import dataclass, field
+from collections import defaultdict
 
 import numpy as np
 
@@ -15,177 +25,314 @@ from .config import IndexConfig
 from .sparse import BM25Index
 
 
-@dataclass
-class _BruteForceDense:
-    dimension: int
-    ids: list[str] = field(default_factory=list)
-    vectors: np.ndarray | None = None
+class ExactDense:
+    """Contiguous matrix + id table. Amortised O(1) add, O(1) swap-remove."""
+
+    def __init__(self, dimension: int, capacity: int = 1024):
+        self.dimension = dimension
+        self._m = np.zeros((capacity, dimension), dtype=np.float32)
+        self.ids: list[str] = []
+        self.row_of: dict[str, int] = {}
+
+    def __len__(self) -> int:
+        return len(self.ids)
+
+    @property
+    def matrix(self) -> np.ndarray:
+        return self._m[: len(self.ids)]
 
     def add(self, chunk_id: str, vector: np.ndarray) -> None:
+        if chunk_id in self.row_of:
+            self.remove(chunk_id)
+        n = len(self.ids)
+        if n >= self._m.shape[0]:
+            grown = np.zeros((self._m.shape[0] * 2, self.dimension), dtype=np.float32)
+            grown[:n] = self._m[:n]
+            self._m = grown
+        self._m[n] = vector
         self.ids.append(chunk_id)
-        row = vector.reshape(1, -1)
-        self.vectors = row if self.vectors is None else np.vstack([self.vectors, row])
+        self.row_of[chunk_id] = n
 
     def remove(self, chunk_id: str) -> None:
-        if chunk_id not in self.ids:
+        row = self.row_of.pop(chunk_id, None)
+        if row is None:
             return
-        idx = self.ids.index(chunk_id)
-        self.ids.pop(idx)
-        self.vectors = np.delete(self.vectors, idx, axis=0) if self.vectors is not None else None
+        last = len(self.ids) - 1
+        if row != last:
+            self._m[row] = self._m[last]
+            moved = self.ids[last]
+            self.ids[row] = moved
+            self.row_of[moved] = row
+        self.ids.pop()
+
+    def vector(self, chunk_id: str) -> np.ndarray | None:
+        row = self.row_of.get(chunk_id)
+        return None if row is None else self._m[row]
 
     def search(self, query: np.ndarray, top_k: int, allowed_ids: set[str] | None = None):
-        if self.vectors is None or len(self.ids) == 0:
+        n = len(self.ids)
+        if n == 0:
             return []
-        sims = self.vectors @ query
-        order = np.argsort(-sims)
-        results = []
-        for idx in order:
-            cid = self.ids[idx]
-            if allowed_ids is not None and cid not in allowed_ids:
-                continue
-            results.append((cid, float(sims[idx])))
-            if len(results) >= top_k:
-                break
-        return results
+        if allowed_ids is None:
+            sims = self._m[:n] @ query
+            rows = np.arange(n)
+        else:
+            rows = np.fromiter((self.row_of[c] for c in allowed_ids if c in self.row_of), dtype=np.int64)
+            if rows.size == 0:
+                return []
+            sims = self._m[rows] @ query
+        k = min(top_k, sims.shape[0])
+        part = np.argpartition(-sims, k - 1)[:k]
+        order = part[np.argsort(-sims[part])]
+        return [(self.ids[int(rows[i])], float(sims[i])) for i in order]
 
 
-class _HNSWDense:
-    """Thin wrapper around hnswlib with the same interface as `_BruteForceDense`,
-    including the "widen search until it has k matches" in-search filtering
-    the spec prefers over post-filtering (tab 4)."""
+class HNSWDense:
+    """hnswlib graph + an ExactDense mirror (used for exact fallback + MMR/related)."""
 
     def __init__(self, dimension: int, cfg: IndexConfig):
         import hnswlib
 
         self.dimension = dimension
         self.cfg = cfg
-        self._index = hnswlib.Index(space="cosine", dim=dimension)
-        self._index.init_index(max_elements=1000, ef_construction=cfg.hnsw_ef_construction, M=cfg.hnsw_m)
-        self._index.set_ef(cfg.hnsw_ef_search)
-        self._label_to_id: dict[int, str] = {}
-        self._id_to_label: dict[str, int] = {}
-        self._deleted: set[str] = set()
-        self._next_label = 0
+        self._hnswlib = hnswlib
+        self.exact = ExactDense(dimension)
+        self._new_graph(1024)
+        self._label_of: dict[str, int] = {}
+        self._id_of: dict[int, str] = {}
+        self._next = 0
+        self._deleted = 0
 
-    def _ensure_capacity(self):
-        if self._next_label >= self._index.get_max_elements():
-            self._index.resize_index(self._index.get_max_elements() * 2)
+    def _new_graph(self, capacity: int) -> None:
+        self._g = self._hnswlib.Index(space="cosine", dim=self.dimension)
+        self._g.init_index(max_elements=capacity, ef_construction=self.cfg.hnsw_ef_construction, M=self.cfg.hnsw_m)
+        self._g.set_ef(self.cfg.hnsw_ef_search)
+
+    def __len__(self) -> int:
+        return len(self.exact)
 
     def add(self, chunk_id: str, vector: np.ndarray) -> None:
-        self._ensure_capacity()
-        label = self._next_label
-        self._next_label += 1
-        self._label_to_id[label] = chunk_id
-        self._id_to_label[chunk_id] = label
-        self._index.add_items(vector.reshape(1, -1), np.array([label]))
+        if chunk_id in self._label_of:
+            self.remove(chunk_id)
+        if self._next >= self._g.get_max_elements():
+            self._g.resize_index(self._g.get_max_elements() * 2)
+        label = self._next
+        self._next += 1
+        self._label_of[chunk_id] = label
+        self._id_of[label] = chunk_id
+        self._g.add_items(vector.reshape(1, -1), np.array([label]))
+        self.exact.add(chunk_id, vector)
+
+    def add_batch(self, ids: list[str], vectors: np.ndarray) -> None:
+        if not ids:
+            return
+        need = self._next + len(ids)
+        if need > self._g.get_max_elements():
+            self._g.resize_index(max(need, self._g.get_max_elements() * 2))
+        labels = np.arange(self._next, self._next + len(ids))
+        for cid, lab in zip(ids, labels):
+            self._label_of[cid] = int(lab)
+            self._id_of[int(lab)] = cid
+        self._next += len(ids)
+        self._g.add_items(vectors, labels)
+        for cid, v in zip(ids, vectors):
+            self.exact.add(cid, v)
 
     def remove(self, chunk_id: str) -> None:
-        label = self._id_to_label.get(chunk_id)
-        if label is not None:
-            self._deleted.add(chunk_id)
-            try:
-                self._index.mark_deleted(label)
-            except RuntimeError:
-                pass
+        label = self._label_of.pop(chunk_id, None)
+        if label is None:
+            return
+        self._id_of.pop(label, None)
+        try:
+            self._g.mark_deleted(label)
+        except RuntimeError:
+            pass
+        self.exact.remove(chunk_id)
+        self._deleted += 1
+
+    def vector(self, chunk_id: str):
+        return self.exact.vector(chunk_id)
+
+    @property
+    def needs_compaction(self) -> bool:
+        return self._next > 0 and self._deleted / self._next > 0.2
+
+    def compact(self) -> None:
+        """Rebuild the graph without tombstones (tab 4: rebuild when deletes > 20%)."""
+        ids = list(self.exact.ids)
+        vecs = self.exact.matrix.copy()
+        self._new_graph(max(1024, len(ids) * 2))
+        self._label_of, self._id_of, self._next, self._deleted = {}, {}, 0, 0
+        for i, cid in enumerate(ids):
+            self._label_of[cid] = i
+            self._id_of[i] = cid
+        self._next = len(ids)
+        if ids:
+            self._g.add_items(vecs, np.arange(len(ids)))
 
     def search(self, query: np.ndarray, top_k: int, allowed_ids: set[str] | None = None):
-        if self._next_label == 0:
+        n = len(self.exact)
+        if n == 0:
             return []
-        ef = self.cfg.hnsw_ef_search
-        attempts = 0
-        results: list[tuple[str, float]] = []
-        while attempts < 5:
-            k = min(ef, self._next_label)
-            try:
-                labels, distances = self._index.knn_query(query.reshape(1, -1), k=k)
-            except RuntimeError:
-                k = min(k, self._next_label - len(self._deleted)) or 1
-                labels, distances = self._index.knn_query(query.reshape(1, -1), k=k)
-            results = []
-            for label, dist in zip(labels[0], distances[0]):
-                cid = self._label_to_id.get(int(label))
-                if cid is None or cid in self._deleted:
-                    continue
-                if allowed_ids is not None and cid not in allowed_ids:
-                    continue
-                results.append((cid, 1.0 - float(dist)))  # cosine distance -> similarity
-            if len(results) >= top_k or ef >= self._next_label:
-                break
-            ef = min(ef * 2, self._next_label)
-            attempts += 1
-        return results[:top_k]
+        # very selective filter or tiny index: exact scan of just the allowed rows is both
+        # faster and perfectly recalled; graph traversal under a filter can dead-end.
+        if n <= 2000 or (allowed_ids is not None and len(allowed_ids) <= max(1500, 0.05 * n)):
+            return self.exact.search(query, top_k, allowed_ids)
+        self._g.set_ef(max(self.cfg.hnsw_ef_search, top_k))
+        k = min(top_k, n - self._deleted if self._deleted < n else 1)
+        flt = None
+        if allowed_ids is not None:
+            id_of = self._id_of
+            flt = lambda label: id_of.get(label) in allowed_ids  # noqa: E731
+        try:
+            labels, dists = self._g.knn_query(query.reshape(1, -1), k=k, filter=flt)
+        except RuntimeError:
+            return self.exact.search(query, top_k, allowed_ids)
+        out = [(self._id_of[int(l)], 1.0 - float(d)) for l, d in zip(labels[0], dists[0]) if int(l) in self._id_of]
+        if len(out) < min(top_k, len(allowed_ids) if allowed_ids is not None else top_k):
+            return self.exact.search(query, top_k, allowed_ids)
+        return out
+
+
+class PgVectorDense:
+    """Dense search executed inside PostgreSQL with the pgvector HNSW index."""
+
+    def __init__(self, store, tenant_id: str, dimension: int, cfg: IndexConfig):
+        self.store, self.tenant_id, self.cfg = store, tenant_id, cfg
+        self.exact = ExactDense(dimension)  # RAM mirror only for MMR / related lookups
+
+    def __len__(self) -> int:
+        return len(self.exact)
+
+    def add(self, chunk_id: str, vector: np.ndarray) -> None:
+        self.exact.add(chunk_id, vector)  # the row itself is written by the ingest transaction
+
+    def add_batch(self, ids, vectors) -> None:
+        for cid, v in zip(ids, vectors):
+            self.exact.add(cid, v)
+
+    def remove(self, chunk_id: str) -> None:
+        self.exact.remove(chunk_id)
+
+    def vector(self, chunk_id: str):
+        return self.exact.vector(chunk_id)
+
+    needs_compaction = False
+
+    def search(self, query, top_k, allowed_ids=None):
+        return self.store.dense_search(self.tenant_id, query, top_k, allowed_ids, ef_search=self.cfg.hnsw_ef_search)
+
+
+def make_dense(dimension: int, cfg: IndexConfig, store=None, tenant_id: str = ""):
+    backend = cfg.dense_backend
+    if backend == "pgvector" and store is not None:
+        return PgVectorDense(store, tenant_id, dimension, cfg)
+    if backend == "brute":
+        return ExactDense(dimension)
+    try:
+        return HNSWDense(dimension, cfg)
+    except ImportError:
+        return ExactDense(dimension)
 
 
 class TenantIndex:
-    """Dense + lexical index pair for one tenant, plus tenant-local chunk
-    metadata needed for filtering and for grouping chunks back into documents."""
+    """Dense + lexical index pair for one tenant, plus tenant-local chunk metadata for
+    filtering (inverted topic / metadata postings) and for grouping chunks into documents."""
 
-    def __init__(self, tenant_id: str, dimension: int, cfg: IndexConfig | None = None):
+    TOPIC_POSTING_MIN_WEIGHT = 0.05
+
+    def __init__(self, tenant_id: str, dimension: int, cfg: IndexConfig | None = None, store=None):
         self.tenant_id = tenant_id
         self.cfg = cfg or IndexConfig()
-        try:
-            self.dense = _HNSWDense(dimension, self.cfg)
-        except ImportError:
-            self.dense = _BruteForceDense(dimension=dimension)
+        self.dense = make_dense(dimension, self.cfg, store, tenant_id)
         self.lexical = BM25Index.from_config(self.cfg)
         self.chunk_topics: dict[str, dict[str, float]] = {}
         self.chunk_document: dict[str, str] = {}
         self.chunk_metadata: dict[str, dict] = {}
+        self._topic_postings: dict[str, set[str]] = defaultdict(set)
+        self._meta_postings: dict[tuple, set[str]] = defaultdict(set)
         self._n_inserted = 0
         self._n_deleted = 0
 
-    def add_chunk(
-        self,
-        chunk_id: str,
-        document_id: str,
-        text: str,
-        embedding: np.ndarray,
-        topic_weights: dict[str, float] | None = None,
-        metadata: dict | None = None,
-    ) -> None:
-        self.dense.add(chunk_id, embedding)
+    # -- postings maintenance -------------------------------------------
+    def _post_topics(self, chunk_id: str, weights: dict[str, float]) -> None:
+        for t, w in weights.items():
+            if w >= self.TOPIC_POSTING_MIN_WEIGHT:
+                self._topic_postings[t].add(chunk_id)
+
+    def _unpost_topics(self, chunk_id: str) -> None:
+        for t in self.chunk_topics.get(chunk_id, {}):
+            s = self._topic_postings.get(t)
+            if s:
+                s.discard(chunk_id)
+
+    def set_topics(self, chunk_id: str, weights: dict[str, float]) -> None:
+        self._unpost_topics(chunk_id)
+        self.chunk_topics[chunk_id] = weights
+        self._post_topics(chunk_id, weights)
+
+    def reset_topic_postings(self) -> None:
+        self._topic_postings = defaultdict(set)
+        for cid, w in self.chunk_topics.items():
+            self._post_topics(cid, w)
+
+    def add_chunk(self, chunk_id, document_id, text, embedding, topic_weights=None, metadata=None, defer_dense=False):
+        if not defer_dense:
+            self.dense.add(chunk_id, embedding)
         self.lexical.add(chunk_id, text)
         self.chunk_document[chunk_id] = document_id
         self.chunk_topics[chunk_id] = topic_weights or {}
-        self.chunk_metadata[chunk_id] = metadata or {}
+        self._post_topics(chunk_id, self.chunk_topics[chunk_id])
+        meta = metadata or {}
+        self.chunk_metadata[chunk_id] = meta
+        for k, v in meta.items():
+            if isinstance(v, (str, int, bool)):
+                self._meta_postings[(k, v)].add(chunk_id)
         self._n_inserted += 1
 
     def remove_chunk(self, chunk_id: str) -> None:
         self.dense.remove(chunk_id)
         self.lexical.remove(chunk_id)
+        self._unpost_topics(chunk_id)
+        for k, v in self.chunk_metadata.get(chunk_id, {}).items():
+            if isinstance(v, (str, int, bool)):
+                s = self._meta_postings.get((k, v))
+                if s:
+                    s.discard(chunk_id)
         self.chunk_document.pop(chunk_id, None)
         self.chunk_topics.pop(chunk_id, None)
         self.chunk_metadata.pop(chunk_id, None)
         self._n_deleted += 1
+        if getattr(self.dense, "needs_compaction", False):
+            self.dense.compact()
+            self._n_deleted = 0
+            self._n_inserted = len(self.chunk_document)
 
     @property
     def needs_compaction(self) -> bool:
         return self._n_inserted > 0 and (self._n_deleted / self._n_inserted) > 0.2
 
-    def _filter_ids(self, topic_filter: set[str] | None, metadata_filter: dict | None) -> set[str] | None:
-        if topic_filter is None and metadata_filter is None:
+    def allowed_ids(self, topic_filter: set[str] | None, metadata_filter: dict | None) -> set[str] | None:
+        if not topic_filter and not metadata_filter:
             return None
-        allowed = set(self.chunk_document.keys())
+        allowed: set[str] | None = None
         if topic_filter:
-            allowed &= {
-                cid for cid, weights in self.chunk_topics.items() if topic_filter & set(weights.keys())
-            }
-        if metadata_filter:
-            def matches(cid):
-                meta = self.chunk_metadata.get(cid, {})
-                return all(meta.get(k) == v for k, v in metadata_filter.items())
+            union: set[str] = set()
+            for t in topic_filter:
+                union |= self._topic_postings.get(t, set())
+            allowed = union
+        for k, v in (metadata_filter or {}).items():
+            vals = v if isinstance(v, (list, tuple, set)) else [v]
+            ids: set[str] = set()
+            for one in vals:
+                ids |= self._meta_postings.get((k, one), set())
+            allowed = ids if allowed is None else allowed & ids
+        return allowed if allowed is not None else None
 
-            allowed &= {cid for cid in allowed if matches(cid)}
-        return allowed
-
-    def search(
-        self,
-        query_text: str,
-        query_embedding: np.ndarray,
-        topic_filter: set[str] | None = None,
-        metadata_filter: dict | None = None,
-    ) -> dict[str, list[tuple[str, float]]]:
-        allowed = self._filter_ids(topic_filter, metadata_filter)
+    def search(self, query_text, query_embedding, topic_filter=None, metadata_filter=None):
+        allowed = self.allowed_ids(topic_filter, metadata_filter)
+        if allowed is not None and not allowed:
+            return {"dense": [], "lexical": []}
         dense_hits = self.dense.search(query_embedding, self.cfg.dense_top_k, allowed)
         lexical_hits = self.lexical.search(query_text, self.cfg.lexical_top_k, allowed)
         return {"dense": dense_hits, "lexical": lexical_hits}
@@ -194,7 +341,7 @@ class TenantIndex:
 def reciprocal_rank_fusion(
     ranked_lists: list[list[tuple[str, float]]], k: int = 60, weights: list[float] | None = None
 ) -> list[tuple[str, float]]:
-    """RRF over any number of ranked lists (tab 4 math)."""
+    """RRF over any number of ranked lists (tab 4 math): score(d) = sum_r w_r / (k + rank_r(d))."""
     weights = weights or [1.0] * len(ranked_lists)
     scores: dict[str, float] = {}
     for ranked, weight in zip(ranked_lists, weights):

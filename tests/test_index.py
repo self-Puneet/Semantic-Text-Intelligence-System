@@ -86,9 +86,11 @@ def test_needs_compaction_flag():
     for i in range(10):
         idx.add_chunk(f"c{i}", f"doc{i}", "text", np.ones(8) / np.sqrt(8))
     assert not idx.needs_compaction
-    for i in range(3):  # 3/10 = 30% > 20% threshold
+    for i in range(3):  # 3/10 = 30% > 20% threshold -> the index compacts itself
         idx.remove_chunk(f"c{i}")
-    assert idx.needs_compaction
+    assert not idx.needs_compaction          # tombstones were purged automatically
+    assert len(idx.dense) == 7
+    assert {cid for cid, _ in idx.dense.search(np.ones(8) / np.sqrt(8), 20)} == {f"c{i}" for i in range(3, 10)}
 
 
 def test_rrf_rewards_agreement_over_single_strong_vote():

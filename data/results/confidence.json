@@ -1,0 +1,9 @@
+{
+  "min_top_cosine": 0.39,
+  "min_top_rerank": 0.0,
+  "strong_cosine": 0.5,
+  "in_domain_kept": 0.99,
+  "off_domain_flagged": 1.0,
+  "n_in": 104,
+  "n_off": 22
+}

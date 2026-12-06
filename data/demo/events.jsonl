@@ -1,0 +1,570 @@
+{"user": "kira", "external_id": "arxiv:2601.13770", "event_type": "quick_bounce", "ts": 1792683385.2240481}
+{"user": "bruno", "external_id": "arxiv:2611.40801", "event_type": "view", "ts": 1792684208.9083333}
+{"user": "dana", "external_id": "arxiv:2606.00801", "event_type": "view", "ts": 1792688868.4315534}
+{"user": "gita", "external_id": "arxiv:2602.00314", "event_type": "hide", "ts": 1792691708.7550633}
+{"user": "chen", "external_id": "arxiv:2601.22445", "event_type": "long_dwell", "ts": 1792692326.6992192}
+{"user": "bruno", "external_id": "wiki:Side-channel attack", "event_type": "quick_bounce", "ts": 1792697444.086687}
+{"user": "emre", "external_id": "arxiv:2605.22824", "event_type": "view", "ts": 1792709280.4045172}
+{"user": "emre", "external_id": "arxiv:2609.39960", "event_type": "quick_bounce", "ts": 1792715550.7424371}
+{"user": "hiro", "external_id": "arxiv:2611.17532", "event_type": "long_dwell", "ts": 1792732066.8809352}
+{"user": "emre", "external_id": "arxiv:2609.39715", "event_type": "long_dwell", "ts": 1792733122.1155376}
+{"user": "alice", "external_id": "arxiv:2607.29285", "event_type": "view", "ts": 1792750534.7214746}
+{"user": "hiro", "external_id": "arxiv:2601.14314", "event_type": "click", "ts": 1792750964.9093008}
+{"user": "hiro", "external_id": "wiki:Action potential", "event_type": "save", "ts": 1792758445.9047985}
+{"user": "kira", "external_id": "arxiv:2603.21435", "event_type": "view", "ts": 1792767882.7818844}
+{"user": "jonas", "external_id": "arxiv:2603.29405", "event_type": "view", "ts": 1792768428.6031933}
+{"user": "alice", "external_id": "arxiv:2604.00073", "event_type": "view", "ts": 1792775074.3376036}
+{"user": "farah", "external_id": "arxiv:2612.00212", "event_type": "view", "ts": 1792784630.0052254}
+{"user": "farah", "external_id": "arxiv:2603.28983", "event_type": "like", "ts": 1792827165.1781795}
+{"user": "alice", "external_id": "arxiv:2606.07629", "event_type": "like", "ts": 1792834041.4690638}
+{"user": "gita", "external_id": "arxiv:2601.22658", "event_type": "view", "ts": 1792838150.7947474}
+{"user": "chen", "external_id": "arxiv:2611.41771", "event_type": "click", "ts": 1792838506.6830647}
+{"user": "farah", "external_id": "arxiv:2609.38437", "event_type": "click", "ts": 1792840222.4500186}
+{"user": "gita", "external_id": "wiki:Information security", "event_type": "view", "ts": 1792840348.256392}
+{"user": "emre", "external_id": "wiki:NoSQL", "event_type": "click", "ts": 1792843330.4741082}
+{"user": "chen", "external_id": "arxiv:2609.38697", "event_type": "like", "ts": 1792848463.4405167}
+{"user": "dana", "external_id": "arxiv:2611.40712", "event_type": "not_interested", "ts": 1792861719.5989347}
+{"user": "hiro", "external_id": "arxiv:2609.21038", "event_type": "click", "ts": 1792867305.7980466}
+{"user": "gita", "external_id": "wiki:Ferromagnetism", "event_type": "click", "ts": 1792867456.7887266}
+{"user": "ines", "external_id": "arxiv:2601.02010", "event_type": "view", "ts": 1792874305.465044}
+{"user": "kira", "external_id": null, "event_type": "search_query", "query": "About the Influence of", "ts": 1792883737.4056854}
+{"user": "bruno", "external_id": "arxiv:2612.00344", "event_type": "quick_bounce", "ts": 1792886288.6375303}
+{"user": "farah", "external_id": "arxiv:2607.27947", "event_type": "save", "ts": 1792890589.8529224}
+{"user": "jonas", "external_id": "arxiv:2603.21004", "event_type": "click", "ts": 1792892094.7055936}
+{"user": "kira", "external_id": "arxiv:2607.29371", "event_type": "click", "ts": 1792892562.116676}
+{"user": "gita", "external_id": "arxiv:2602.00736", "event_type": "quick_bounce", "ts": 1792893115.5395565}
+{"user": "hiro", "external_id": "arxiv:2609.25123", "event_type": "click", "ts": 1792912847.1647475}
+{"user": "alice", "external_id": "wiki:Information retrieval", "event_type": "view", "ts": 1792914756.6485307}
+{"user": "jonas", "external_id": "arxiv:2603.23024", "event_type": "view", "ts": 1792915807.523593}
+{"user": "dana", "external_id": "arxiv:2607.29602", "event_type": "click", "ts": 1792915848.9051902}
+{"user": "farah", "external_id": null, "event_type": "search_query", "query": "First-quantized quantum simulation", "ts": 1792927586.8823595}
+{"user": "jonas", "external_id": "arxiv:2611.36086", "event_type": "quick_bounce", "ts": 1792940475.1047363}
+{"user": "kira", "external_id": "arxiv:2609.34002", "event_type": "share", "ts": 1792945952.052247}
+{"user": "bruno", "external_id": "arxiv:2601.21449", "event_type": "click", "ts": 1792950099.6131346}
+{"user": "hiro", "external_id": "arxiv:2601.07863", "event_type": "quick_bounce", "ts": 1792959760.9594402}
+{"user": "farah", "external_id": "arxiv:2609.34376", "event_type": "not_interested", "ts": 1792962753.3883052}
+{"user": "bruno", "external_id": "arxiv:2607.29367", "event_type": "view", "ts": 1792992847.8217974}
+{"user": "ines", "external_id": "arxiv:2603.11248", "event_type": "save", "ts": 1793012839.7938282}
+{"user": "jonas", "external_id": "arxiv:2602.00769", "event_type": "view", "ts": 1793012994.3213112}
+{"user": "hiro", "external_id": "arxiv:2607.20307", "event_type": "view", "ts": 1793013043.3049283}
+{"user": "hiro", "external_id": "arxiv:2609.23828", "event_type": "like", "ts": 1793013147.7786674}
+{"user": "bruno", "external_id": "wiki:Optical character recognition", "event_type": "quick_bounce", "ts": 1793014161.3747375}
+{"user": "chen", "external_id": "arxiv:2611.41757", "event_type": "save", "ts": 1793025222.7064052}
+{"user": "gita", "external_id": "arxiv:2603.29138", "event_type": "like", "ts": 1793032777.268549}
+{"user": "jonas", "external_id": "wiki:Inflation", "event_type": "view", "ts": 1793032874.4449942}
+{"user": "hiro", "external_id": "arxiv:2607.11950", "event_type": "save", "ts": 1793042121.6427479}
+{"user": "alice", "external_id": "arxiv:2610.20634", "event_type": "view", "ts": 1793046558.7073698}
+{"user": "bruno", "external_id": "wiki:Edge detection", "event_type": "click", "ts": 1793069654.5704942}
+{"user": "kira", "external_id": "wiki:Image segmentation", "event_type": "view", "ts": 1793071162.2718656}
+{"user": "gita", "external_id": "arxiv:2604.00213", "event_type": "click", "ts": 1793071384.3417275}
+{"user": "hiro", "external_id": "arxiv:2606.00642", "event_type": "quick_bounce", "ts": 1793094786.016972}
+{"user": "hiro", "external_id": "arxiv:2606.02591", "event_type": "view", "ts": 1793107903.449624}
+{"user": "alice", "external_id": "arxiv:2603.29042", "event_type": "save", "ts": 1793113331.3268743}
+{"user": "alice", "external_id": "arxiv:2607.29250", "event_type": "quick_bounce", "ts": 1793115138.4045172}
+{"user": "jonas", "external_id": "arxiv:2607.06629", "event_type": "long_dwell", "ts": 1793116739.9150605}
+{"user": "dana", "external_id": "arxiv:2607.27776", "event_type": "click", "ts": 1793122744.359522}
+{"user": "ines", "external_id": "arxiv:2611.23755", "event_type": "view", "ts": 1793125075.1112542}
+{"user": "chen", "external_id": "wiki:Mobile robot", "event_type": "view", "ts": 1793125298.0324285}
+{"user": "hiro", "external_id": "arxiv:2609.38590", "event_type": "click", "ts": 1793139536.5222306}
+{"user": "bruno", "external_id": "arxiv:2612.00125", "event_type": "click", "ts": 1793141658.9047198}
+{"user": "gita", "external_id": "arxiv:2607.29289", "event_type": "save", "ts": 1793145047.1655822}
+{"user": "farah", "external_id": "arxiv:2605.22523", "event_type": "hide", "ts": 1793147088.2940369}
+{"user": "emre", "external_id": "arxiv:2607.25517", "event_type": "long_dwell", "ts": 1793147359.4867227}
+{"user": "ines", "external_id": "arxiv:2601.03478", "event_type": "view", "ts": 1793148187.5900474}
+{"user": "bruno", "external_id": "wiki:Self-driving car", "event_type": "view", "ts": 1793148926.463939}
+{"user": "chen", "external_id": null, "event_type": "search_query", "query": "ReWAM: Reciprocal World", "ts": 1793157598.6786828}
+{"user": "alice", "external_id": "arxiv:2605.19646", "event_type": "view", "ts": 1793160969.002915}
+{"user": "emre", "external_id": "wiki:Concurrency control", "event_type": "save", "ts": 1793167356.5747538}
+{"user": "jonas", "external_id": "arxiv:2603.29530", "event_type": "long_dwell", "ts": 1793167485.200701}
+{"user": "bruno", "external_id": "arxiv:2606.01432", "event_type": "like", "ts": 1793186572.9350495}
+{"user": "jonas", "external_id": "arxiv:2601.23286", "event_type": "view", "ts": 1793196272.3244345}
+{"user": "ines", "external_id": null, "event_type": "search_query", "query": "A 1000-hour EEG-EMG-audio", "ts": 1793199687.9028559}
+{"user": "gita", "external_id": "arxiv:2603.29484", "event_type": "click", "ts": 1793208674.1785626}
+{"user": "ines", "external_id": "arxiv:2610.00287", "event_type": "click", "ts": 1793216927.9154932}
+{"user": "jonas", "external_id": "arxiv:2611.39895", "event_type": "save", "ts": 1793226393.8693104}
+{"user": "hiro", "external_id": "arxiv:2605.15839", "event_type": "long_dwell", "ts": 1793236539.242431}
+{"user": "emre", "external_id": "arxiv:2609.39715", "event_type": "long_dwell", "ts": 1793248953.4237955}
+{"user": "jonas", "external_id": "arxiv:2605.21409", "event_type": "save", "ts": 1793258682.5258384}
+{"user": "emre", "external_id": "arxiv:2607.20163", "event_type": "view", "ts": 1793277774.4554107}
+{"user": "ines", "external_id": "arxiv:2607.10439", "event_type": "view", "ts": 1793281062.5858684}
+{"user": "gita", "external_id": null, "event_type": "search_query", "query": "QSOFEED: Investigating warm molecular, low-", "ts": 1793283420.0574832}
+{"user": "gita", "external_id": "arxiv:2611.41301", "event_type": "view", "ts": 1793295251.891057}
+{"user": "bruno", "external_id": "arxiv:2612.00479", "event_type": "like", "ts": 1793297062.7235186}
+{"user": "emre", "external_id": "arxiv:2601.21162", "event_type": "view", "ts": 1793299336.435546}
+{"user": "chen", "external_id": "arxiv:2606.00252", "event_type": "like", "ts": 1793300643.6865752}
+{"user": "emre", "external_id": "arxiv:2601.22472", "event_type": "like", "ts": 1793301545.4810455}
+{"user": "emre", "external_id": "arxiv:2605.29006", "event_type": "like", "ts": 1793332498.3703995}
+{"user": "chen", "external_id": null, "event_type": "search_query", "query": "Training-Free Imitation Learning with", "ts": 1793347048.5312636}
+{"user": "chen", "external_id": "wiki:Bayesian network", "event_type": "view", "ts": 1793364854.8089027}
+{"user": "farah", "external_id": "arxiv:2603.29402", "event_type": "click", "ts": 1793365762.2120192}
+{"user": "chen", "external_id": "arxiv:2610.00592", "event_type": "save", "ts": 1793380060.3249505}
+{"user": "gita", "external_id": "arxiv:2607.29427", "event_type": "click", "ts": 1793382815.1207387}
+{"user": "jonas", "external_id": "arxiv:2607.29572", "event_type": "click", "ts": 1793384822.524347}
+{"user": "kira", "external_id": null, "event_type": "search_query", "query": "DCFold: Efficient Protein Structure", "ts": 1793385179.0148244}
+{"user": "gita", "external_id": "arxiv:2605.28749", "event_type": "quick_bounce", "ts": 1793385741.7590404}
+{"user": "kira", "external_id": "arxiv:2612.00235", "event_type": "like", "ts": 1793389251.9146838}
+{"user": "emre", "external_id": "arxiv:2609.38626", "event_type": "save", "ts": 1793394442.5051475}
+{"user": "ines", "external_id": "arxiv:2607.26179", "event_type": "click", "ts": 1793399509.1949873}
+{"user": "chen", "external_id": null, "event_type": "search_query", "query": "SKIP: Sparse Keyframe Interpolation", "ts": 1793411538.2471755}
+{"user": "ines", "external_id": "arxiv:2602.00640", "event_type": "long_dwell", "ts": 1793415879.9126105}
+{"user": "ines", "external_id": "arxiv:2605.22523", "event_type": "click", "ts": 1793418152.051629}
+{"user": "alice", "external_id": "arxiv:2610.00523", "event_type": "view", "ts": 1793420417.597042}
+{"user": "chen", "external_id": "arxiv:2606.01313", "event_type": "view", "ts": 1793426288.61734}
+{"user": "kira", "external_id": "arxiv:2606.01367", "event_type": "long_dwell", "ts": 1793464397.8798916}
+{"user": "emre", "external_id": "arxiv:2611.37166", "event_type": "view", "ts": 1793467329.9358578}
+{"user": "ines", "external_id": "arxiv:2603.28334", "event_type": "long_dwell", "ts": 1793468017.818928}
+{"user": "hiro", "external_id": "arxiv:2607.20163", "event_type": "view", "ts": 1793472785.310568}
+{"user": "jonas", "external_id": null, "event_type": "search_query", "query": "Robust estimation of the autocorrelation", "ts": 1793474073.712307}
+{"user": "emre", "external_id": "arxiv:2605.27265", "event_type": "quick_bounce", "ts": 1793475923.3425467}
+{"user": "farah", "external_id": "wiki:Condensed matter physics", "event_type": "click", "ts": 1793482999.5127635}
+{"user": "jonas", "external_id": "arxiv:2607.06629", "event_type": "click", "ts": 1793485445.641566}
+{"user": "chen", "external_id": "wiki:Haptic technology", "event_type": "long_dwell", "ts": 1793490347.4809105}
+{"user": "alice", "external_id": "arxiv:2609.39838", "event_type": "view", "ts": 1793493430.454233}
+{"user": "dana", "external_id": "arxiv:2607.27401", "event_type": "view", "ts": 1793500615.7236907}
+{"user": "bruno", "external_id": "arxiv:2609.39960", "event_type": "long_dwell", "ts": 1793510305.0196211}
+{"user": "kira", "external_id": "arxiv:2601.15326", "event_type": "save", "ts": 1793511159.2065017}
+{"user": "chen", "external_id": "arxiv:2603.11296", "event_type": "view", "ts": 1793532170.2329035}
+{"user": "dana", "external_id": "arxiv:2609.38415", "event_type": "click", "ts": 1793535334.3416092}
+{"user": "gita", "external_id": "arxiv:2611.36086", "event_type": "view", "ts": 1793553227.3229508}
+{"user": "bruno", "external_id": "arxiv:2609.38954", "event_type": "quick_bounce", "ts": 1793554475.2783802}
+{"user": "chen", "external_id": "arxiv:2609.29108", "event_type": "view", "ts": 1793559818.7556682}
+{"user": "chen", "external_id": "arxiv:2603.28691", "event_type": "like", "ts": 1793560222.5321302}
+{"user": "alice", "external_id": "arxiv:2609.39838", "event_type": "long_dwell", "ts": 1793566508.1362169}
+{"user": "chen", "external_id": "arxiv:2611.41127", "event_type": "click", "ts": 1793567836.138757}
+{"user": "ines", "external_id": "arxiv:2603.29790", "event_type": "click", "ts": 1793573391.736891}
+{"user": "emre", "external_id": "arxiv:2605.20359", "event_type": "not_interested", "ts": 1793590983.0529864}
+{"user": "alice", "external_id": "arxiv:2609.39984", "event_type": "quick_bounce", "ts": 1793591267.618777}
+{"user": "farah", "external_id": "arxiv:2604.00118", "event_type": "view", "ts": 1793592115.4944098}
+{"user": "gita", "external_id": null, "event_type": "search_query", "query": "Dark radiation from Kerr", "ts": 1793603274.79107}
+{"user": "emre", "external_id": "arxiv:2607.27288", "event_type": "save", "ts": 1793606476.085307}
+{"user": "gita", "external_id": "arxiv:2602.00382", "event_type": "like", "ts": 1793621198.590447}
+{"user": "hiro", "external_id": "arxiv:2609.36950", "event_type": "view", "ts": 1793627083.8479943}
+{"user": "gita", "external_id": "arxiv:2605.31523", "event_type": "view", "ts": 1793638087.4238038}
+{"user": "jonas", "external_id": "arxiv:2602.00133", "event_type": "view", "ts": 1793638930.2755473}
+{"user": "chen", "external_id": "arxiv:2602.00254", "event_type": "not_interested", "ts": 1793646043.1576023}
+{"user": "ines", "external_id": "arxiv:2601.12837", "event_type": "quick_bounce", "ts": 1793694340.427704}
+{"user": "hiro", "external_id": "arxiv:2601.14183", "event_type": "click", "ts": 1793701778.8590562}
+{"user": "jonas", "external_id": "arxiv:2603.21004", "event_type": "quick_bounce", "ts": 1793726402.9026222}
+{"user": "alice", "external_id": "wiki:Overfitting", "event_type": "save", "ts": 1793731415.9491608}
+{"user": "dana", "external_id": "arxiv:2609.39918", "event_type": "like", "ts": 1793745447.4805741}
+{"user": "chen", "external_id": "arxiv:2606.01444", "event_type": "view", "ts": 1793754156.885988}
+{"user": "farah", "external_id": "arxiv:2605.31495", "event_type": "view", "ts": 1793761279.1072886}
+{"user": "kira", "external_id": "arxiv:2607.29250", "event_type": "click", "ts": 1793776557.1810102}
+{"user": "hiro", "external_id": "arxiv:2611.27422", "event_type": "long_dwell", "ts": 1793779076.7675562}
+{"user": "alice", "external_id": "arxiv:2609.39765", "event_type": "view", "ts": 1793779183.9226942}
+{"user": "kira", "external_id": "arxiv:2608.14658", "event_type": "click", "ts": 1793780614.8755217}
+{"user": "dana", "external_id": "arxiv:2607.29050", "event_type": "not_interested", "ts": 1793784478.9523566}
+{"user": "emre", "external_id": "arxiv:2606.00919", "event_type": "quick_bounce", "ts": 1793790541.6002352}
+{"user": "gita", "external_id": "arxiv:2609.39977", "event_type": "long_dwell", "ts": 1793795039.3416827}
+{"user": "bruno", "external_id": "arxiv:2603.17765", "event_type": "click", "ts": 1793797781.103085}
+{"user": "jonas", "external_id": "arxiv:2608.00127", "event_type": "long_dwell", "ts": 1793805422.4887946}
+{"user": "hiro", "external_id": null, "event_type": "search_query", "query": "Genome-wide association study", "ts": 1793805442.6694407}
+{"user": "hiro", "external_id": "arxiv:2601.12928", "event_type": "view", "ts": 1793819726.1525083}
+{"user": "jonas", "external_id": "arxiv:2609.37062", "event_type": "click", "ts": 1793830271.0277548}
+{"user": "bruno", "external_id": "arxiv:2603.29732", "event_type": "view", "ts": 1793831287.7803452}
+{"user": "dana", "external_id": "arxiv:2603.27918", "event_type": "click", "ts": 1793834035.2443855}
+{"user": "farah", "external_id": null, "event_type": "search_query", "query": "Liouvillian gap closing--bound states in", "ts": 1793844821.9585211}
+{"user": "dana", "external_id": null, "event_type": "search_query", "query": "WiFiPenTester: Advancing Wireless", "ts": 1793857039.6474307}
+{"user": "jonas", "external_id": "arxiv:2602.00542", "event_type": "click", "ts": 1793862021.6497273}
+{"user": "farah", "external_id": "wiki:Schrödinger equation", "event_type": "view", "ts": 1793865048.468019}
+{"user": "emre", "external_id": "arxiv:2603.26469", "event_type": "view", "ts": 1793865679.667897}
+{"user": "chen", "external_id": "arxiv:2610.00818", "event_type": "click", "ts": 1793867167.3244278}
+{"user": "gita", "external_id": "arxiv:2607.29452", "event_type": "save", "ts": 1793873140.4729848}
+{"user": "hiro", "external_id": "arxiv:2605.12485", "event_type": "click", "ts": 1793882857.6782956}
+{"user": "bruno", "external_id": "wiki:Unmanned aerial vehicle", "event_type": "like", "ts": 1793889080.5470798}
+{"user": "farah", "external_id": "arxiv:2601.22291", "event_type": "share", "ts": 1793898723.8428197}
+{"user": "bruno", "external_id": "arxiv:2611.41753", "event_type": "view", "ts": 1793904568.0004995}
+{"user": "jonas", "external_id": "arxiv:2604.00076", "event_type": "view", "ts": 1793906188.5863256}
+{"user": "dana", "external_id": "arxiv:2607.27776", "event_type": "long_dwell", "ts": 1793917779.874034}
+{"user": "alice", "external_id": "arxiv:2606.01091", "event_type": "like", "ts": 1793948017.7508008}
+{"user": "alice", "external_id": "arxiv:2608.14658", "event_type": "save", "ts": 1793971552.0872638}
+{"user": "chen", "external_id": "arxiv:2607.29289", "event_type": "view", "ts": 1793982120.7374656}
+{"user": "emre", "external_id": "wiki:Ransomware", "event_type": "long_dwell", "ts": 1793982783.5853207}
+{"user": "jonas", "external_id": "arxiv:2607.26034", "event_type": "quick_bounce", "ts": 1793987630.2112195}
+{"user": "jonas", "external_id": "arxiv:2609.17892", "event_type": "not_interested", "ts": 1794000793.0796413}
+{"user": "ines", "external_id": null, "event_type": "search_query", "query": "Assembling the Mind's", "ts": 1794010728.4735801}
+{"user": "dana", "external_id": "arxiv:2605.29093", "event_type": "like", "ts": 1794020109.397796}
+{"user": "jonas", "external_id": "arxiv:2602.00769", "event_type": "click", "ts": 1794027301.606816}
+{"user": "chen", "external_id": "arxiv:2605.19050", "event_type": "view", "ts": 1794031449.7111714}
+{"user": "ines", "external_id": "arxiv:2609.39481", "event_type": "like", "ts": 1794043813.8449862}
+{"user": "emre", "external_id": "arxiv:2605.29006", "event_type": "share", "ts": 1794044073.16766}
+{"user": "bruno", "external_id": "wiki:Self-driving car", "event_type": "save", "ts": 1794045470.993632}
+{"user": "hiro", "external_id": "arxiv:2603.25713", "event_type": "click", "ts": 1794059904.3855064}
+{"user": "dana", "external_id": null, "event_type": "search_query", "query": "FASR: Automated Identification of", "ts": 1794065761.3892634}
+{"user": "jonas", "external_id": "arxiv:2611.41683", "event_type": "quick_bounce", "ts": 1794068059.5702991}
+{"user": "chen", "external_id": "arxiv:2609.39235", "event_type": "click", "ts": 1794093626.4001977}
+{"user": "farah", "external_id": "arxiv:2609.38451", "event_type": "long_dwell", "ts": 1794094004.9771454}
+{"user": "gita", "external_id": "wiki:Hubble's law", "event_type": "click", "ts": 1794095148.1039689}
+{"user": "chen", "external_id": "arxiv:2601.22128", "event_type": "click", "ts": 1794095161.3290987}
+{"user": "alice", "external_id": "arxiv:2603.16741", "event_type": "view", "ts": 1794098371.6600797}
+{"user": "hiro", "external_id": "arxiv:2605.17899", "event_type": "view", "ts": 1794104304.2818081}
+{"user": "hiro", "external_id": "arxiv:2611.38367", "event_type": "view", "ts": 1794105283.9047995}
+{"user": "hiro", "external_id": "arxiv:2605.15364", "event_type": "long_dwell", "ts": 1794108796.1863658}
+{"user": "alice", "external_id": "arxiv:2606.01292", "event_type": "view", "ts": 1794116161.1874413}
+{"user": "kira", "external_id": "arxiv:2611.37759", "event_type": "view", "ts": 1794122837.432141}
+{"user": "chen", "external_id": "arxiv:2607.26034", "event_type": "quick_bounce", "ts": 1794124122.8401055}
+{"user": "kira", "external_id": "arxiv:2605.22968", "event_type": "click", "ts": 1794128819.0955532}
+{"user": "chen", "external_id": "arxiv:2611.39297", "event_type": "view", "ts": 1794133127.0773215}
+{"user": "gita", "external_id": null, "event_type": "search_query", "query": "The accretion-ejection connection in", "ts": 1794134036.0858219}
+{"user": "hiro", "external_id": "wiki:Edge detection", "event_type": "quick_bounce", "ts": 1794134147.5936975}
+{"user": "bruno", "external_id": "arxiv:2601.22445", "event_type": "view", "ts": 1794146138.748856}
+{"user": "alice", "external_id": "arxiv:2609.39920", "event_type": "view", "ts": 1794150199.6306567}
+{"user": "farah", "external_id": "arxiv:2607.29565", "event_type": "long_dwell", "ts": 1794158114.2250986}
+{"user": "ines", "external_id": "arxiv:2602.00699", "event_type": "share", "ts": 1794173633.775686}
+{"user": "emre", "external_id": "arxiv:2605.28426", "event_type": "quick_bounce", "ts": 1794177275.0205567}
+{"user": "chen", "external_id": null, "event_type": "search_query", "query": "Tactile Curiosity Drives", "ts": 1794180259.593689}
+{"user": "farah", "external_id": "arxiv:2611.41531", "event_type": "view", "ts": 1794186576.5639303}
+{"user": "alice", "external_id": "arxiv:2607.29185", "event_type": "view", "ts": 1794188073.844768}
+{"user": "chen", "external_id": "arxiv:2601.22445", "event_type": "long_dwell", "ts": 1794190769.99725}
+{"user": "alice", "external_id": "arxiv:2603.29042", "event_type": "quick_bounce", "ts": 1794228923.6261888}
+{"user": "kira", "external_id": "arxiv:2609.38645", "event_type": "long_dwell", "ts": 1794235400.2259035}
+{"user": "bruno", "external_id": "arxiv:2609.40341", "event_type": "view", "ts": 1794237012.3224256}
+{"user": "ines", "external_id": null, "event_type": "search_query", "query": "Cognitive Convergence: Deep", "ts": 1794246193.808956}
+{"user": "alice", "external_id": "arxiv:2607.26998", "event_type": "long_dwell", "ts": 1794250839.4161947}
+{"user": "emre", "external_id": "arxiv:2611.40782", "event_type": "like", "ts": 1794254784.9844878}
+{"user": "bruno", "external_id": "arxiv:2601.22778", "event_type": "view", "ts": 1794257972.671584}
+{"user": "ines", "external_id": "arxiv:2601.03478", "event_type": "view", "ts": 1794259331.286934}
+{"user": "farah", "external_id": null, "event_type": "search_query", "query": "First-Principles Optical Descriptors and", "ts": 1794260982.061309}
+{"user": "jonas", "external_id": "arxiv:2603.29467", "event_type": "view", "ts": 1794261957.574083}
+{"user": "ines", "external_id": "arxiv:2611.30788", "event_type": "long_dwell", "ts": 1794264074.851076}
+{"user": "jonas", "external_id": "arxiv:2603.21895", "event_type": "view", "ts": 1794297504.6279967}
+{"user": "hiro", "external_id": "arxiv:2603.26630", "event_type": "click", "ts": 1794299284.3295367}
+{"user": "dana", "external_id": "arxiv:2607.28897", "event_type": "save", "ts": 1794306194.6780193}
+{"user": "chen", "external_id": "arxiv:2609.39526", "event_type": "long_dwell", "ts": 1794310144.6221232}
+{"user": "kira", "external_id": "arxiv:2611.41127", "event_type": "view", "ts": 1794314423.9469864}
+{"user": "gita", "external_id": "arxiv:2604.00102", "event_type": "view", "ts": 1794322984.0322433}
+{"user": "ines", "external_id": "arxiv:2603.28600", "event_type": "click", "ts": 1794334724.1903949}
+{"user": "gita", "external_id": null, "event_type": "search_query", "query": "Radial and Rotational Velocities of", "ts": 1794334813.1876366}
+{"user": "chen", "external_id": "arxiv:2602.00675", "event_type": "click", "ts": 1794340314.6780453}
+{"user": "chen", "external_id": "arxiv:2611.41683", "event_type": "long_dwell", "ts": 1794358300.7241628}
+{"user": "kira", "external_id": "arxiv:2610.00621", "event_type": "click", "ts": 1794360500.8966813}
+{"user": "hiro", "external_id": "arxiv:2601.13926", "event_type": "click", "ts": 1794363270.0183146}
+{"user": "farah", "external_id": "arxiv:2610.00506", "event_type": "quick_bounce", "ts": 1794376206.6223197}
+{"user": "hiro", "external_id": null, "event_type": "search_query", "query": "Proteomics", "ts": 1794384111.778028}
+{"user": "chen", "external_id": "arxiv:2608.07547", "event_type": "click", "ts": 1794396540.5072496}
+{"user": "bruno", "external_id": "arxiv:2606.00313", "event_type": "click", "ts": 1794397413.7405083}
+{"user": "chen", "external_id": "arxiv:2609.40341", "event_type": "long_dwell", "ts": 1794398709.6693714}
+{"user": "chen", "external_id": "wiki:Mobile robot", "event_type": "click", "ts": 1794408108.9886084}
+{"user": "jonas", "external_id": "arxiv:2609.37477", "event_type": "long_dwell", "ts": 1794416050.427458}
+{"user": "hiro", "external_id": "arxiv:2611.40243", "event_type": "view", "ts": 1794426357.9931178}
+{"user": "dana", "external_id": "arxiv:2609.35882", "event_type": "long_dwell", "ts": 1794438782.1706896}
+{"user": "bruno", "external_id": "arxiv:2606.01213", "event_type": "click", "ts": 1794441133.7335427}
+{"user": "hiro", "external_id": "arxiv:2605.31242", "event_type": "view", "ts": 1794441664.0885031}
+{"user": "chen", "external_id": "arxiv:2609.25123", "event_type": "click", "ts": 1794451664.780849}
+{"user": "jonas", "external_id": null, "event_type": "search_query", "query": "Industry Aware Firm Level Network", "ts": 1794458746.9651148}
+{"user": "jonas", "external_id": "arxiv:2601.17712", "event_type": "quick_bounce", "ts": 1794476042.50114}
+{"user": "chen", "external_id": "arxiv:2603.29512", "event_type": "long_dwell", "ts": 1794482073.1458516}
+{"user": "gita", "external_id": "arxiv:2609.38590", "event_type": "save", "ts": 1794486649.573196}
+{"user": "alice", "external_id": "arxiv:2611.41874", "event_type": "quick_bounce", "ts": 1794490616.2413006}
+{"user": "hiro", "external_id": "arxiv:2601.14183", "event_type": "like", "ts": 1794492317.740157}
+{"user": "bruno", "external_id": "arxiv:2607.29203", "event_type": "view", "ts": 1794494083.0472536}
+{"user": "chen", "external_id": "arxiv:2610.00753", "event_type": "quick_bounce", "ts": 1794494228.5656393}
+{"user": "jonas", "external_id": null, "event_type": "search_query", "query": "Pricing Catastrophe: How Extreme", "ts": 1794495079.3843884}
+{"user": "kira", "external_id": "wiki:Homomorphic encryption", "event_type": "quick_bounce", "ts": 1794495373.1170766}
+{"user": "farah", "external_id": "arxiv:2603.29669", "event_type": "click", "ts": 1794505390.9844756}
+{"user": "gita", "external_id": "arxiv:2612.00466", "event_type": "quick_bounce", "ts": 1794510911.7444324}
+{"user": "farah", "external_id": "wiki:Quantum cryptography", "event_type": "click", "ts": 1794515419.783391}
+{"user": "dana", "external_id": "arxiv:2609.38954", "event_type": "view", "ts": 1794532359.9309242}
+{"user": "alice", "external_id": "wiki:Electroencephalography", "event_type": "hide", "ts": 1794534219.6948133}
+{"user": "alice", "external_id": "arxiv:2606.07629", "event_type": "long_dwell", "ts": 1794536297.9579725}
+{"user": "farah", "external_id": "arxiv:2607.28613", "event_type": "view", "ts": 1794536910.30623}
+{"user": "hiro", "external_id": "arxiv:2607.20823", "event_type": "quick_bounce", "ts": 1794541742.0924428}
+{"user": "alice", "external_id": null, "event_type": "search_query", "query": "CogLLM: Predicting Human Reading Behavior", "ts": 1794546696.2445745}
+{"user": "jonas", "external_id": "arxiv:2611.36154", "event_type": "view", "ts": 1794547512.2657957}
+{"user": "farah", "external_id": "arxiv:2609.38451", "event_type": "click", "ts": 1794548670.8833969}
+{"user": "hiro", "external_id": "arxiv:2607.25043", "event_type": "share", "ts": 1794548744.5739067}
+{"user": "gita", "external_id": "arxiv:2608.21392", "event_type": "click", "ts": 1794560733.8611612}
+{"user": "kira", "external_id": "arxiv:2612.00144", "event_type": "view", "ts": 1794563691.98688}
+{"user": "chen", "external_id": "arxiv:2602.00792", "event_type": "quick_bounce", "ts": 1794569821.12344}
+{"user": "hiro", "external_id": "arxiv:2601.14314", "event_type": "view", "ts": 1794570256.816621}
+{"user": "dana", "external_id": "wiki:Graphene", "event_type": "view", "ts": 1794584365.571473}
+{"user": "emre", "external_id": "arxiv:2603.19577", "event_type": "hide", "ts": 1794588452.78605}
+{"user": "ines", "external_id": "arxiv:2607.29537", "event_type": "view", "ts": 1794605340.4976106}
+{"user": "chen", "external_id": "arxiv:2602.00767", "event_type": "quick_bounce", "ts": 1794607315.191225}
+{"user": "chen", "external_id": "arxiv:2609.40134", "event_type": "view", "ts": 1794612260.5518966}
+{"user": "farah", "external_id": "arxiv:2607.28731", "event_type": "long_dwell", "ts": 1794612947.47507}
+{"user": "farah", "external_id": "arxiv:2603.29797", "event_type": "long_dwell", "ts": 1794619404.7584612}
+{"user": "dana", "external_id": "arxiv:2606.00342", "event_type": "long_dwell", "ts": 1794620598.9837246}
+{"user": "alice", "external_id": "arxiv:2607.29496", "event_type": "view", "ts": 1794622718.5660481}
+{"user": "alice", "external_id": "arxiv:2606.00279", "event_type": "share", "ts": 1794626889.9923842}
+{"user": "farah", "external_id": "arxiv:2612.00143", "event_type": "like", "ts": 1794638522.1249259}
+{"user": "ines", "external_id": "arxiv:2609.32476", "event_type": "view", "ts": 1794652738.3212934}
+{"user": "chen", "external_id": "wiki:Haptic technology", "event_type": "like", "ts": 1794658046.4014096}
+{"user": "bruno", "external_id": "arxiv:2603.29627", "event_type": "long_dwell", "ts": 1794668782.0067103}
+{"user": "hiro", "external_id": "arxiv:2609.24064", "event_type": "quick_bounce", "ts": 1794669210.3304498}
+{"user": "jonas", "external_id": "arxiv:2603.29738", "event_type": "quick_bounce", "ts": 1794669365.1710455}
+{"user": "dana", "external_id": "arxiv:2603.28772", "event_type": "long_dwell", "ts": 1794682395.2890506}
+{"user": "hiro", "external_id": "arxiv:2604.14178", "event_type": "like", "ts": 1794682852.8813531}
+{"user": "bruno", "external_id": "arxiv:2608.07547", "event_type": "quick_bounce", "ts": 1794699326.2941918}
+{"user": "ines", "external_id": "arxiv:2609.23828", "event_type": "save", "ts": 1794700691.8555925}
+{"user": "jonas", "external_id": "arxiv:2601.12928", "event_type": "view", "ts": 1794703901.5180576}
+{"user": "ines", "external_id": "arxiv:2607.08561", "event_type": "long_dwell", "ts": 1794706307.2799134}
+{"user": "gita", "external_id": "arxiv:2603.29462", "event_type": "click", "ts": 1794709423.845536}
+{"user": "kira", "external_id": "arxiv:2612.00325", "event_type": "view", "ts": 1794715143.9011767}
+{"user": "farah", "external_id": "arxiv:2608.00157", "event_type": "quick_bounce", "ts": 1794718336.7675753}
+{"user": "bruno", "external_id": "wiki:Digital image processing", "event_type": "view", "ts": 1794719234.083383}
+{"user": "ines", "external_id": "arxiv:2607.10439", "event_type": "view", "ts": 1794738692.7791646}
+{"user": "gita", "external_id": "arxiv:2610.00477", "event_type": "like", "ts": 1794743574.0659287}
+{"user": "farah", "external_id": "arxiv:2611.41052", "event_type": "save", "ts": 1794746004.2657213}
+{"user": "gita", "external_id": "arxiv:2606.00553", "event_type": "view", "ts": 1794750593.337944}
+{"user": "emre", "external_id": "arxiv:2605.30308", "event_type": "save", "ts": 1794754793.0150023}
+{"user": "bruno", "external_id": "arxiv:2601.21449", "event_type": "view", "ts": 1794758934.023316}
+{"user": "chen", "external_id": "arxiv:2607.29289", "event_type": "view", "ts": 1794785145.306981}
+{"user": "jonas", "external_id": "arxiv:2606.00587", "event_type": "like", "ts": 1794789404.5973666}
+{"user": "gita", "external_id": "arxiv:2607.28859", "event_type": "click", "ts": 1794799695.6849613}
+{"user": "ines", "external_id": "arxiv:2606.00625", "event_type": "view", "ts": 1794811581.4293556}
+{"user": "alice", "external_id": null, "event_type": "search_query", "query": "Beyond Idealized Patients: Evaluating LLMs", "ts": 1794811880.269117}
+{"user": "ines", "external_id": "arxiv:2603.16741", "event_type": "click", "ts": 1794816545.0279813}
+{"user": "alice", "external_id": null, "event_type": "search_query", "query": "SuffiCE: Densifying Supervision for", "ts": 1794818632.2008839}
+{"user": "kira", "external_id": "arxiv:2605.22968", "event_type": "long_dwell", "ts": 1794824437.6056147}
+{"user": "jonas", "external_id": "arxiv:2608.00282", "event_type": "view", "ts": 1794827383.7482364}
+{"user": "dana", "external_id": "arxiv:2607.29371", "event_type": "click", "ts": 1794838192.9767137}
+{"user": "dana", "external_id": "arxiv:2611.41884", "event_type": "quick_bounce", "ts": 1794838734.6887128}
+{"user": "farah", "external_id": "arxiv:2603.28482", "event_type": "click", "ts": 1794841895.1294997}
+{"user": "hiro", "external_id": "arxiv:2607.22080", "event_type": "save", "ts": 1794842716.4404507}
+{"user": "ines", "external_id": "wiki:Synapse", "event_type": "quick_bounce", "ts": 1794844859.8527956}
+{"user": "farah", "external_id": "arxiv:2607.28613", "event_type": "view", "ts": 1794848541.9741197}
+{"user": "ines", "external_id": "wiki:Dimensionality reduction", "event_type": "view", "ts": 1794861966.208714}
+{"user": "farah", "external_id": "arxiv:2607.29135", "event_type": "quick_bounce", "ts": 1794862125.0805023}
+{"user": "gita", "external_id": "wiki:Gravitational wave", "event_type": "like", "ts": 1794869514.2584364}
+{"user": "hiro", "external_id": "arxiv:2603.26630", "event_type": "long_dwell", "ts": 1794872377.9340358}
+{"user": "jonas", "external_id": "arxiv:2601.22128", "event_type": "like", "ts": 1794876725.0000036}
+{"user": "jonas", "external_id": "wiki:Distributed computing", "event_type": "view", "ts": 1794877311.2600963}
+{"user": "bruno", "external_id": "arxiv:2609.40356", "event_type": "save", "ts": 1794878507.1853411}
+{"user": "ines", "external_id": "arxiv:2611.22386", "event_type": "view", "ts": 1794905620.9617548}
+{"user": "gita", "external_id": "arxiv:2611.41254", "event_type": "view", "ts": 1794927220.1479127}
+{"user": "bruno", "external_id": null, "event_type": "search_query", "query": "Where or Who? Photographer Leakage", "ts": 1794929131.8571324}
+{"user": "gita", "external_id": "arxiv:2603.12349", "event_type": "view", "ts": 1794932970.20555}
+{"user": "hiro", "external_id": "arxiv:2607.05822", "event_type": "share", "ts": 1794937727.238589}
+{"user": "gita", "external_id": "arxiv:2609.39415", "event_type": "long_dwell", "ts": 1794944144.1966176}
+{"user": "emre", "external_id": "arxiv:2607.29617", "event_type": "quick_bounce", "ts": 1794944477.8541746}
+{"user": "chen", "external_id": "arxiv:2609.40341", "event_type": "click", "ts": 1794948493.9233148}
+{"user": "dana", "external_id": "arxiv:2601.23092", "event_type": "click", "ts": 1794953949.2775965}
+{"user": "hiro", "external_id": "arxiv:2609.17906", "event_type": "like", "ts": 1794960022.066515}
+{"user": "jonas", "external_id": "arxiv:2603.29530", "event_type": "view", "ts": 1794960451.774494}
+{"user": "alice", "external_id": "arxiv:2611.26794", "event_type": "long_dwell", "ts": 1794967780.3936932}
+{"user": "jonas", "external_id": "arxiv:2607.29371", "event_type": "view", "ts": 1794967913.2456954}
+{"user": "gita", "external_id": "arxiv:2604.00091", "event_type": "quick_bounce", "ts": 1794970310.0743153}
+{"user": "chen", "external_id": "arxiv:2603.16741", "event_type": "quick_bounce", "ts": 1794970410.7118628}
+{"user": "farah", "external_id": "arxiv:2606.01110", "event_type": "long_dwell", "ts": 1794978199.4848611}
+{"user": "dana", "external_id": null, "event_type": "search_query", "query": "Fault-Tolerant Budget Conservation", "ts": 1794984202.016611}
+{"user": "emre", "external_id": "arxiv:2607.24093", "event_type": "save", "ts": 1795012980.6589758}
+{"user": "chen", "external_id": null, "event_type": "search_query", "query": "Unmanned aerial vehicle", "ts": 1795043279.5228238}
+{"user": "alice", "external_id": "arxiv:2603.27439", "event_type": "quick_bounce", "ts": 1795044695.105129}
+{"user": "kira", "external_id": "arxiv:2603.28925", "event_type": "click", "ts": 1795054253.3167114}
+{"user": "farah", "external_id": "arxiv:2602.00254", "event_type": "like", "ts": 1795054546.6831725}
+{"user": "emre", "external_id": "arxiv:2608.14648", "event_type": "quick_bounce", "ts": 1795064154.7444189}
+{"user": "farah", "external_id": "arxiv:2603.29462", "event_type": "click", "ts": 1795068303.391883}
+{"user": "hiro", "external_id": "arxiv:2605.24520", "event_type": "click", "ts": 1795082553.918128}
+{"user": "hiro", "external_id": "arxiv:2601.20447", "event_type": "share", "ts": 1795083773.83878}
+{"user": "kira", "external_id": "arxiv:2605.30831", "event_type": "click", "ts": 1795096949.152148}
+{"user": "ines", "external_id": "arxiv:2601.20447", "event_type": "click", "ts": 1795102690.1218762}
+{"user": "chen", "external_id": "arxiv:2607.20382", "event_type": "quick_bounce", "ts": 1795104291.549314}
+{"user": "kira", "external_id": "arxiv:2609.20008", "event_type": "view", "ts": 1795108115.2495956}
+{"user": "ines", "external_id": "arxiv:2603.25713", "event_type": "click", "ts": 1795109508.6099815}
+{"user": "bruno", "external_id": "arxiv:2601.21286", "event_type": "not_interested", "ts": 1795117429.7023735}
+{"user": "bruno", "external_id": "arxiv:2612.00333", "event_type": "like", "ts": 1795118921.3004823}
+{"user": "bruno", "external_id": "arxiv:2601.11614", "event_type": "long_dwell", "ts": 1795123278.4976923}
+{"user": "emre", "external_id": "arxiv:2605.31467", "event_type": "view", "ts": 1795123470.5029817}
+{"user": "farah", "external_id": "arxiv:2602.00633", "event_type": "long_dwell", "ts": 1795129407.0482705}
+{"user": "dana", "external_id": "wiki:Load balancing (computing)", "event_type": "quick_bounce", "ts": 1795148354.3330498}
+{"user": "dana", "external_id": null, "event_type": "search_query", "query": "Strategy Phasing of Cyber", "ts": 1795150562.3777597}
+{"user": "hiro", "external_id": "arxiv:2605.17559", "event_type": "quick_bounce", "ts": 1795154350.528487}
+{"user": "hiro", "external_id": "arxiv:2611.29978", "event_type": "view", "ts": 1795154635.894812}
+{"user": "chen", "external_id": "wiki:Model predictive control", "event_type": "click", "ts": 1795155002.933869}
+{"user": "chen", "external_id": "arxiv:2602.00923", "event_type": "quick_bounce", "ts": 1795157008.1642306}
+{"user": "jonas", "external_id": "arxiv:2611.41765", "event_type": "view", "ts": 1795160876.6613626}
+{"user": "farah", "external_id": "arxiv:2603.29894", "event_type": "view", "ts": 1795172130.902128}
+{"user": "alice", "external_id": "arxiv:2602.21220", "event_type": "view", "ts": 1795177850.9097226}
+{"user": "gita", "external_id": "arxiv:2605.19050", "event_type": "quick_bounce", "ts": 1795180400.5396612}
+{"user": "farah", "external_id": "arxiv:2611.41431", "event_type": "view", "ts": 1795194082.9675825}
+{"user": "gita", "external_id": "arxiv:2602.00792", "event_type": "view", "ts": 1795204175.2925637}
+{"user": "dana", "external_id": "wiki:Computer security", "event_type": "view", "ts": 1795206594.002179}
+{"user": "jonas", "external_id": "arxiv:2604.14178", "event_type": "quick_bounce", "ts": 1795224289.2987223}
+{"user": "bruno", "external_id": "arxiv:2604.00172", "event_type": "quick_bounce", "ts": 1795230745.6034384}
+{"user": "hiro", "external_id": "wiki:Connectome", "event_type": "click", "ts": 1795236055.3485022}
+{"user": "kira", "external_id": "arxiv:2602.00491", "event_type": "save", "ts": 1795242705.144488}
+{"user": "gita", "external_id": null, "event_type": "search_query", "query": "Mind the Companion ", "ts": 1795244863.9100695}
+{"user": "hiro", "external_id": "arxiv:2603.17765", "event_type": "like", "ts": 1795255222.1541672}
+{"user": "alice", "external_id": "arxiv:2611.36740", "event_type": "click", "ts": 1795278203.750311}
+{"user": "dana", "external_id": "arxiv:2601.22938", "event_type": "view", "ts": 1795280387.7642715}
+{"user": "emre", "external_id": "arxiv:2609.34376", "event_type": "click", "ts": 1795282297.709368}
+{"user": "gita", "external_id": "wiki:Cosmic microwave background", "event_type": "like", "ts": 1795298595.7740886}
+{"user": "chen", "external_id": "arxiv:2610.00489", "event_type": "view", "ts": 1795304243.7306828}
+{"user": "farah", "external_id": "arxiv:2609.40345", "event_type": "view", "ts": 1795307552.6554434}
+{"user": "dana", "external_id": "arxiv:2611.40628", "event_type": "view", "ts": 1795312396.4799094}
+{"user": "ines", "external_id": "arxiv:2602.21220", "event_type": "view", "ts": 1795320708.525773}
+{"user": "alice", "external_id": "arxiv:2608.11236", "event_type": "long_dwell", "ts": 1795335748.4570851}
+{"user": "hiro", "external_id": null, "event_type": "search_query", "query": "Beyond AUC: Do", "ts": 1795345820.1119046}
+{"user": "ines", "external_id": "arxiv:2603.29079", "event_type": "view", "ts": 1795356995.8941233}
+{"user": "emre", "external_id": "arxiv:2601.22124", "event_type": "view", "ts": 1795359561.2460775}
+{"user": "bruno", "external_id": "arxiv:2603.27880", "event_type": "click", "ts": 1795372218.966065}
+{"user": "chen", "external_id": "arxiv:2610.00801", "event_type": "like", "ts": 1795377471.6178606}
+{"user": "dana", "external_id": "arxiv:2609.39549", "event_type": "save", "ts": 1795387453.4609165}
+{"user": "bruno", "external_id": "arxiv:2607.27180", "event_type": "long_dwell", "ts": 1795389966.3099566}
+{"user": "kira", "external_id": "arxiv:2601.21162", "event_type": "click", "ts": 1795399175.9312062}
+{"user": "jonas", "external_id": "arxiv:2604.00307", "event_type": "quick_bounce", "ts": 1795400516.210632}
+{"user": "ines", "external_id": "arxiv:2604.00200", "event_type": "view", "ts": 1795402380.665727}
+{"user": "kira", "external_id": "arxiv:2607.29185", "event_type": "view", "ts": 1795404635.6598322}
+{"user": "gita", "external_id": "arxiv:2603.28824", "event_type": "hide", "ts": 1795414526.4217803}
+{"user": "gita", "external_id": "arxiv:2610.00632", "event_type": "save", "ts": 1795416791.3018358}
+{"user": "hiro", "external_id": "arxiv:2607.28712", "event_type": "hide", "ts": 1795420641.849377}
+{"user": "dana", "external_id": "wiki:Blockchain", "event_type": "view", "ts": 1795423548.4776256}
+{"user": "bruno", "external_id": "arxiv:2601.11614", "event_type": "long_dwell", "ts": 1795435986.5055625}
+{"user": "gita", "external_id": "arxiv:2608.21392", "event_type": "view", "ts": 1795440040.400627}
+{"user": "gita", "external_id": "arxiv:2603.29079", "event_type": "click", "ts": 1795442819.2734025}
+{"user": "farah", "external_id": null, "event_type": "search_query", "query": "Learning non-Abelian symmetries: from", "ts": 1795450365.236059}
+{"user": "farah", "external_id": "arxiv:2612.00139", "event_type": "view", "ts": 1795451455.4664922}
+{"user": "kira", "external_id": "arxiv:2611.40041", "event_type": "click", "ts": 1795454991.5931668}
+{"user": "gita", "external_id": "arxiv:2603.29467", "event_type": "view", "ts": 1795459292.8091152}
+{"user": "farah", "external_id": "arxiv:2602.00352", "event_type": "quick_bounce", "ts": 1795463464.6688733}
+{"user": "kira", "external_id": "arxiv:2603.29259", "event_type": "click", "ts": 1795465600.5749092}
+{"user": "gita", "external_id": "arxiv:2603.29790", "event_type": "quick_bounce", "ts": 1795468974.2143145}
+{"user": "chen", "external_id": "arxiv:2605.28904", "event_type": "quick_bounce", "ts": 1795481058.3701081}
+{"user": "gita", "external_id": "arxiv:2609.40168", "event_type": "save", "ts": 1795482485.964096}
+{"user": "farah", "external_id": "arxiv:2607.29165", "event_type": "long_dwell", "ts": 1795501209.9342542}
+{"user": "kira", "external_id": "arxiv:2611.29978", "event_type": "click", "ts": 1795508255.245602}
+{"user": "dana", "external_id": "arxiv:2601.19160", "event_type": "click", "ts": 1795512966.8305411}
+{"user": "dana", "external_id": "arxiv:2603.24919", "event_type": "view", "ts": 1795513473.6149163}
+{"user": "dana", "external_id": "arxiv:2606.00918", "event_type": "view", "ts": 1795519277.5555887}
+{"user": "bruno", "external_id": "wiki:Image segmentation", "event_type": "long_dwell", "ts": 1795519912.6925595}
+{"user": "ines", "external_id": "arxiv:2603.26007", "event_type": "view", "ts": 1795525040.2233863}
+{"user": "bruno", "external_id": "arxiv:2607.29285", "event_type": "click", "ts": 1795537858.0943418}
+{"user": "bruno", "external_id": null, "event_type": "search_query", "query": "A Hybrid Mamba-SAM Architecture", "ts": 1795540020.4095025}
+{"user": "dana", "external_id": "arxiv:2607.27776", "event_type": "view", "ts": 1795547421.1150477}
+{"user": "farah", "external_id": "arxiv:2605.31387", "event_type": "view", "ts": 1795564333.0139675}
+{"user": "farah", "external_id": "arxiv:2603.29370", "event_type": "like", "ts": 1795565049.5060341}
+{"user": "farah", "external_id": "arxiv:2601.21981", "event_type": "click", "ts": 1795571080.8607624}
+{"user": "ines", "external_id": "arxiv:2605.22824", "event_type": "like", "ts": 1795578497.2493355}
+{"user": "ines", "external_id": "arxiv:2603.28600", "event_type": "quick_bounce", "ts": 1795578877.2153003}
+{"user": "alice", "external_id": "arxiv:2601.23286", "event_type": "long_dwell", "ts": 1795581862.158327}
+{"user": "emre", "external_id": "arxiv:2606.01057", "event_type": "quick_bounce", "ts": 1795583856.0529363}
+{"user": "bruno", "external_id": "arxiv:2603.28965", "event_type": "long_dwell", "ts": 1795585304.8890867}
+{"user": "kira", "external_id": "arxiv:2610.00477", "event_type": "click", "ts": 1795622055.7825937}
+{"user": "jonas", "external_id": "arxiv:2603.26469", "event_type": "view", "ts": 1795631814.8377142}
+{"user": "kira", "external_id": "arxiv:2602.00542", "event_type": "like", "ts": 1795634083.706459}
+{"user": "hiro", "external_id": null, "event_type": "search_query", "query": "TREA-Net: A Transferable Residual Epidemiological", "ts": 1795676023.2146783}
+{"user": "farah", "external_id": null, "event_type": "search_query", "query": "Local-oscillator-agnostic squeezing detection", "ts": 1795676230.2735753}
+{"user": "bruno", "external_id": "arxiv:2609.39375", "event_type": "click", "ts": 1795679351.7248573}
+{"user": "emre", "external_id": "arxiv:2611.37489", "event_type": "view", "ts": 1795694082.330968}
+{"user": "emre", "external_id": null, "event_type": "search_query", "query": "A2RAG: Adaptive Agentic Graph Retrieval", "ts": 1795698733.5729804}
+{"user": "farah", "external_id": "arxiv:2609.39918", "event_type": "like", "ts": 1795699425.0538964}
+{"user": "alice", "external_id": "arxiv:2607.29602", "event_type": "click", "ts": 1795700715.3295429}
+{"user": "bruno", "external_id": null, "event_type": "search_query", "query": "HumanCLAW: Can Vision-Language Models", "ts": 1795708134.3603446}
+{"user": "ines", "external_id": "arxiv:2610.00719", "event_type": "view", "ts": 1795716436.3086011}
+{"user": "hiro", "external_id": "arxiv:2611.33200", "event_type": "view", "ts": 1795721839.1333246}
+{"user": "kira", "external_id": "arxiv:2612.00291", "event_type": "view", "ts": 1795724899.8436224}
+{"user": "emre", "external_id": "arxiv:2607.28311", "event_type": "view", "ts": 1795751190.7551453}
+{"user": "chen", "external_id": "arxiv:2609.39797", "event_type": "view", "ts": 1795751270.7799187}
+{"user": "emre", "external_id": "arxiv:2601.19563", "event_type": "quick_bounce", "ts": 1795753244.4333484}
+{"user": "chen", "external_id": "arxiv:2612.00484", "event_type": "quick_bounce", "ts": 1795758564.5899804}
+{"user": "kira", "external_id": "arxiv:2612.00550", "event_type": "quick_bounce", "ts": 1795770810.3333125}
+{"user": "emre", "external_id": "arxiv:2611.37166", "event_type": "view", "ts": 1795771595.2130857}
+{"user": "farah", "external_id": "arxiv:2607.29390", "event_type": "click", "ts": 1795772114.1177673}
+{"user": "dana", "external_id": "arxiv:2606.00801", "event_type": "like", "ts": 1795772908.6946003}
+{"user": "dana", "external_id": "arxiv:2607.26889", "event_type": "hide", "ts": 1795774278.8347943}
+{"user": "ines", "external_id": "arxiv:2603.27926", "event_type": "save", "ts": 1795776391.3752816}
+{"user": "jonas", "external_id": "arxiv:2605.22824", "event_type": "save", "ts": 1795786167.0121388}
+{"user": "dana", "external_id": "arxiv:2611.17532", "event_type": "quick_bounce", "ts": 1795792573.975009}
+{"user": "gita", "external_id": "arxiv:2612.00144", "event_type": "view", "ts": 1795811522.7712157}
+{"user": "hiro", "external_id": "arxiv:2610.00719", "event_type": "like", "ts": 1795812121.7006838}
+{"user": "kira", "external_id": "arxiv:2611.41649", "event_type": "view", "ts": 1795829193.5714188}
+{"user": "jonas", "external_id": "arxiv:2605.29315", "event_type": "like", "ts": 1795838093.2954106}
+{"user": "hiro", "external_id": "arxiv:2605.12485", "event_type": "click", "ts": 1795845386.845828}
+{"user": "ines", "external_id": "wiki:Neuroplasticity", "event_type": "click", "ts": 1795845807.7012877}
+{"user": "emre", "external_id": null, "event_type": "search_query", "query": "TEmBed-T: A Multi-Dimensional Benchmark", "ts": 1795856037.573534}
+{"user": "dana", "external_id": "arxiv:2609.17906", "event_type": "quick_bounce", "ts": 1795862906.4975834}
+{"user": "gita", "external_id": "arxiv:2604.00106", "event_type": "save", "ts": 1795895025.348147}
+{"user": "dana", "external_id": "arxiv:2611.40712", "event_type": "click", "ts": 1795899501.9443831}
+{"user": "farah", "external_id": "arxiv:2601.23090", "event_type": "view", "ts": 1795900706.36607}
+{"user": "dana", "external_id": null, "event_type": "search_query", "query": "From Backlog Items", "ts": 1795907767.9845185}
+{"user": "alice", "external_id": "arxiv:2603.30002", "event_type": "click", "ts": 1795910621.3895864}
+{"user": "jonas", "external_id": "arxiv:2611.41431", "event_type": "quick_bounce", "ts": 1795916671.8968928}
+{"user": "alice", "external_id": "wiki:Question answering", "event_type": "like", "ts": 1795935249.4248967}
+{"user": "dana", "external_id": "arxiv:2605.06669", "event_type": "long_dwell", "ts": 1795940968.571475}
+{"user": "ines", "external_id": "arxiv:2605.22523", "event_type": "view", "ts": 1795951365.5558307}
+{"user": "gita", "external_id": "arxiv:2609.38531", "event_type": "quick_bounce", "ts": 1795953089.9827237}
+{"user": "farah", "external_id": "arxiv:2606.00237", "event_type": "long_dwell", "ts": 1795961056.834916}
+{"user": "gita", "external_id": "arxiv:2607.29216", "event_type": "view", "ts": 1795964819.6346235}
+{"user": "alice", "external_id": "arxiv:2601.13770", "event_type": "save", "ts": 1795982940.767004}
+{"user": "alice", "external_id": "arxiv:2601.23285", "event_type": "quick_bounce", "ts": 1795985609.720433}
+{"user": "emre", "external_id": "arxiv:2603.20680", "event_type": "view", "ts": 1795987830.7563908}
+{"user": "kira", "external_id": "arxiv:2602.00791", "event_type": "quick_bounce", "ts": 1795988419.83589}
+{"user": "alice", "external_id": "arxiv:2606.01005", "event_type": "view", "ts": 1795990185.3443782}
+{"user": "hiro", "external_id": "arxiv:2601.14183", "event_type": "long_dwell", "ts": 1795991420.2404385}
+{"user": "ines", "external_id": "arxiv:2611.34381", "event_type": "view", "ts": 1796002654.047794}
+{"user": "jonas", "external_id": "arxiv:2601.20724", "event_type": "save", "ts": 1796002906.5092385}
+{"user": "gita", "external_id": "arxiv:2607.29427", "event_type": "quick_bounce", "ts": 1796005145.6572862}
+{"user": "bruno", "external_id": "arxiv:2610.00832", "event_type": "view", "ts": 1796009345.3316374}
+{"user": "dana", "external_id": "arxiv:2611.37489", "event_type": "long_dwell", "ts": 1796010015.072795}
+{"user": "kira", "external_id": "arxiv:2611.38924", "event_type": "click", "ts": 1796019518.123937}
+{"user": "farah", "external_id": "arxiv:2610.03788", "event_type": "view", "ts": 1796023484.0062058}
+{"user": "gita", "external_id": "arxiv:2602.00593", "event_type": "click", "ts": 1796023920.8620276}
+{"user": "jonas", "external_id": null, "event_type": "search_query", "query": "Connecting Distributed Ledgers: Surveying Novel", "ts": 1796041523.2997987}
+{"user": "kira", "external_id": "wiki:Deep learning", "event_type": "view", "ts": 1796056302.3162467}
+{"user": "alice", "external_id": "arxiv:2601.14852", "event_type": "not_interested", "ts": 1796080988.4075246}
+{"user": "chen", "external_id": "arxiv:2603.29793", "event_type": "view", "ts": 1796081736.7482193}
+{"user": "farah", "external_id": "arxiv:2601.22640", "event_type": "long_dwell", "ts": 1796085611.9329062}
+{"user": "hiro", "external_id": "arxiv:2605.24520", "event_type": "long_dwell", "ts": 1796097921.2046707}
+{"user": "ines", "external_id": "wiki:Neurotransmitter", "event_type": "save", "ts": 1796104584.6162302}
+{"user": "bruno", "external_id": "arxiv:2607.29559", "event_type": "save", "ts": 1796105774.8384273}
+{"user": "gita", "external_id": "wiki:Dark energy", "event_type": "quick_bounce", "ts": 1796108878.720721}
+{"user": "ines", "external_id": "arxiv:2605.28210", "event_type": "like", "ts": 1796109608.7038896}
+{"user": "gita", "external_id": null, "event_type": "search_query", "query": "Generalized Predictions for the Electromagnetic", "ts": 1796112426.545654}
+{"user": "emre", "external_id": null, "event_type": "search_query", "query": "The Complexity of", "ts": 1796115637.1699965}
+{"user": "bruno", "external_id": "arxiv:2601.11614", "event_type": "save", "ts": 1796131287.3321967}
+{"user": "alice", "external_id": "arxiv:2610.00833", "event_type": "long_dwell", "ts": 1796146669.8530905}
+{"user": "emre", "external_id": "arxiv:2601.21162", "event_type": "long_dwell", "ts": 1796149761.3899043}
+{"user": "chen", "external_id": "arxiv:2603.28334", "event_type": "quick_bounce", "ts": 1796150869.0075207}
+{"user": "hiro", "external_id": "arxiv:2607.14078", "event_type": "view", "ts": 1796151750.5626867}
+{"user": "dana", "external_id": "arxiv:2609.40321", "event_type": "view", "ts": 1796168368.6867263}
+{"user": "hiro", "external_id": "arxiv:2611.32382", "event_type": "view", "ts": 1796169634.633067}
+{"user": "dana", "external_id": "arxiv:2604.00203", "event_type": "hide", "ts": 1796193693.370628}
+{"user": "gita", "external_id": "arxiv:2611.41800", "event_type": "quick_bounce", "ts": 1796199307.216222}
+{"user": "jonas", "external_id": "arxiv:2609.28841", "event_type": "view", "ts": 1796209759.8740761}
+{"user": "chen", "external_id": "arxiv:2606.00811", "event_type": "save", "ts": 1796215176.2981791}
+{"user": "gita", "external_id": "arxiv:2603.29790", "event_type": "like", "ts": 1796224650.7016375}
+{"user": "dana", "external_id": "arxiv:2607.28897", "event_type": "like", "ts": 1796229858.5689213}
+{"user": "farah", "external_id": "arxiv:2607.28561", "event_type": "like", "ts": 1796230243.7363074}
+{"user": "kira", "external_id": "arxiv:2607.29079", "event_type": "save", "ts": 1796233902.0968013}
+{"user": "bruno", "external_id": "arxiv:2606.00657", "event_type": "view", "ts": 1796236020.079021}
+{"user": "bruno", "external_id": "arxiv:2611.23755", "event_type": "view", "ts": 1796270528.9715853}
+{"user": "ines", "external_id": "arxiv:2606.01065", "event_type": "long_dwell", "ts": 1796272687.1164172}
+{"user": "hiro", "external_id": "arxiv:2607.20307", "event_type": "view", "ts": 1796275624.6283667}
+{"user": "chen", "external_id": "arxiv:2603.29915", "event_type": "long_dwell", "ts": 1796277180.9274745}
+{"user": "ines", "external_id": "arxiv:2606.04011", "event_type": "like", "ts": 1796277496.4376814}
+{"user": "hiro", "external_id": null, "event_type": "search_query", "query": "Low Dimensional Exact Edge-Based Compartmental", "ts": 1796293380.34767}
+{"user": "dana", "external_id": "arxiv:2606.00279", "event_type": "like", "ts": 1796296644.6251316}
+{"user": "gita", "external_id": "wiki:Malware", "event_type": "view", "ts": 1796319577.3720021}
+{"user": "kira", "external_id": "arxiv:2608.00355", "event_type": "view", "ts": 1796328718.9049296}
+{"user": "farah", "external_id": "arxiv:2605.31601", "event_type": "like", "ts": 1796336857.0963674}
+{"user": "emre", "external_id": "wiki:Cache (computing)", "event_type": "quick_bounce", "ts": 1796348557.0894353}
+{"user": "gita", "external_id": "wiki:Overfitting", "event_type": "view", "ts": 1796365986.5958087}
+{"user": "jonas", "external_id": "arxiv:2601.13926", "event_type": "click", "ts": 1796370965.3458881}
+{"user": "gita", "external_id": "arxiv:2608.00174", "event_type": "save", "ts": 1796371602.8007371}
+{"user": "chen", "external_id": "arxiv:2609.37991", "event_type": "save", "ts": 1796377750.8510396}
+{"user": "dana", "external_id": "arxiv:2607.29444", "event_type": "long_dwell", "ts": 1796380389.0947514}
+{"user": "kira", "external_id": "arxiv:2607.28920", "event_type": "view", "ts": 1796389413.8652463}
+{"user": "farah", "external_id": "arxiv:2610.00489", "event_type": "click", "ts": 1796390305.8729627}
+{"user": "alice", "external_id": "arxiv:2605.30454", "event_type": "view", "ts": 1796390880.2100725}
+{"user": "alice", "external_id": "arxiv:2607.28957", "event_type": "view", "ts": 1796392065.9986217}
+{"user": "hiro", "external_id": "arxiv:2603.24919", "event_type": "quick_bounce", "ts": 1796393182.0604}
+{"user": "jonas", "external_id": "arxiv:2611.40358", "event_type": "quick_bounce", "ts": 1796406870.7152328}
+{"user": "jonas", "external_id": "arxiv:2601.18946", "event_type": "not_interested", "ts": 1796428145.0198631}
+{"user": "jonas", "external_id": "wiki:Economics", "event_type": "view", "ts": 1796456371.5653634}
+{"user": "jonas", "external_id": "wiki:Economics", "event_type": "quick_bounce", "ts": 1796473096.6392136}
+{"user": "gita", "external_id": "arxiv:2603.29669", "event_type": "view", "ts": 1796482176.184101}
+{"user": "ines", "external_id": "arxiv:2607.14078", "event_type": "long_dwell", "ts": 1796493967.7377908}
+{"user": "alice", "external_id": "arxiv:2607.29185", "event_type": "view", "ts": 1796502598.6646464}
+{"user": "bruno", "external_id": "arxiv:2605.27265", "event_type": "view", "ts": 1796510378.1575425}
+{"user": "ines", "external_id": "arxiv:2605.18251", "event_type": "like", "ts": 1796514110.4245133}
+{"user": "gita", "external_id": "arxiv:2602.00633", "event_type": "hide", "ts": 1796519761.1138113}
+{"user": "kira", "external_id": "arxiv:2611.41803", "event_type": "view", "ts": 1796521553.0304801}
+{"user": "hiro", "external_id": "arxiv:2607.28514", "event_type": "click", "ts": 1796532503.0192928}
+{"user": "kira", "external_id": null, "event_type": "search_query", "query": "CF-JEPA: Improving Robustness", "ts": 1796532678.4444046}
+{"user": "gita", "external_id": "arxiv:2603.29212", "event_type": "view", "ts": 1796533242.8610785}
+{"user": "kira", "external_id": null, "event_type": "search_query", "query": "Adaptive attention routing multimodal expert", "ts": 1796536311.966696}
+{"user": "bruno", "external_id": "arxiv:2604.00263", "event_type": "click", "ts": 1796537923.5710642}
+{"user": "ines", "external_id": "arxiv:2610.00728", "event_type": "view", "ts": 1796543726.6965015}
+{"user": "dana", "external_id": "arxiv:2605.30604", "event_type": "view", "ts": 1796548519.333969}
+{"user": "chen", "external_id": "wiki:Humanoid robot", "event_type": "view", "ts": 1796553209.1904457}

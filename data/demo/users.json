@@ -1,0 +1,127 @@
+[
+  {
+    "username": "admin",
+    "display_name": "Admin",
+    "role": "admin",
+    "persona": "Tenant administrator",
+    "areas": []
+  },
+  {
+    "username": "alice",
+    "display_name": "Alice Rao",
+    "role": "member",
+    "persona": "NLP researcher",
+    "areas": [
+      "nlp",
+      "ml"
+    ]
+  },
+  {
+    "username": "bruno",
+    "display_name": "Bruno Costa",
+    "role": "member",
+    "persona": "Computer-vision engineer",
+    "areas": [
+      "cv",
+      "robotics"
+    ]
+  },
+  {
+    "username": "chen",
+    "display_name": "Chen Wei",
+    "role": "member",
+    "persona": "Roboticist",
+    "areas": [
+      "robotics",
+      "ml"
+    ]
+  },
+  {
+    "username": "dana",
+    "display_name": "Dana Okafor",
+    "role": "member",
+    "persona": "Security engineer",
+    "areas": [
+      "security",
+      "systems"
+    ]
+  },
+  {
+    "username": "emre",
+    "display_name": "Emre Kaya",
+    "role": "member",
+    "persona": "Infrastructure / distributed systems",
+    "areas": [
+      "systems",
+      "security"
+    ]
+  },
+  {
+    "username": "farah",
+    "display_name": "Farah Haddad",
+    "role": "member",
+    "persona": "Quantum physicist",
+    "areas": [
+      "quantum",
+      "condmat"
+    ]
+  },
+  {
+    "username": "gita",
+    "display_name": "Gita Menon",
+    "role": "member",
+    "persona": "Astrophysicist",
+    "areas": [
+      "astro",
+      "condmat"
+    ]
+  },
+  {
+    "username": "hiro",
+    "display_name": "Hiro Tanaka",
+    "role": "member",
+    "persona": "Bioinformatician",
+    "areas": [
+      "genomics",
+      "neuro"
+    ]
+  },
+  {
+    "username": "ines",
+    "display_name": "Ines Duarte",
+    "role": "member",
+    "persona": "Computational neuroscientist",
+    "areas": [
+      "neuro",
+      "ml"
+    ]
+  },
+  {
+    "username": "jonas",
+    "display_name": "Jonas Weber",
+    "role": "member",
+    "persona": "Quant economist",
+    "areas": [
+      "econ",
+      "ml"
+    ]
+  },
+  {
+    "username": "kira",
+    "display_name": "Kira Petrova",
+    "role": "member",
+    "persona": "ML generalist",
+    "areas": [
+      "ml",
+      "nlp",
+      "cv"
+    ]
+  },
+  {
+    "username": "leo",
+    "display_name": "Leo Martin",
+    "role": "member",
+    "persona": "New visitor (cold start: no history yet)",
+    "areas": []
+  }
+]

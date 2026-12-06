@@ -1,0 +1,986 @@
+{
+  "generated_at": "2026-12-06 22:06:02",
+  "tenant_stats": {
+    "documents": 1164,
+    "duplicates_linked": 0,
+    "chunks": 4497,
+    "sentences": 18978,
+    "tokens": 526345,
+    "topics": 25,
+    "themes": 6,
+    "topic_version": 2,
+    "outlier_documents": 18,
+    "users_with_profiles": 11,
+    "events": 524,
+    "dense_backend": "hnsw",
+    "embedding_model": "sentence-transformers/all-MiniLM-L6-v2",
+    "reranker": "Xenova/ms-marco-MiniLM-L-6-v2",
+    "search": {
+      "n": 1.0,
+      "avg_ms": 3845.69580078125,
+      "p50": 3845.69580078125,
+      "p95": 3845.69580078125
+    },
+    "storage": {
+      "documents": {
+        "rows": 1164,
+        "bytes_total_table": 8478720
+      },
+      "chunks": {
+        "rows": 4497,
+        "bytes_total_table": 28729344
+      },
+      "sentences": {
+        "rows": 18978,
+        "bytes_total_table": 81051648
+      },
+      "topic_assignments": {
+        "rows": 46519,
+        "bytes_total_table": 14565376
+      },
+      "events": {
+        "rows": 571,
+        "bytes_total_table": 245760
+      },
+      "database_bytes": 142384151
+    }
+  },
+  "E8_latency": {
+    "embed_query": {
+      "p50": 9.3,
+      "p95": 18.8,
+      "mean": 9.3
+    },
+    "retrieve": {
+      "p50": 1.6,
+      "p95": 7.0,
+      "mean": 2.7
+    },
+    "rerank": {
+      "p50": 274.5,
+      "p95": 324.8,
+      "mean": 274.3
+    },
+    "total": {
+      "p50": 298.0,
+      "p95": 353.0,
+      "mean": 298.7
+    },
+    "n_queries": 36
+  },
+  "E3_topics": {
+    "documents": 1164,
+    "n_leaf_topics": 25,
+    "n_themes": 6,
+    "leaf": {
+      "NMI": 0.5231,
+      "ARI": 0.372,
+      "purity": 0.6117
+    },
+    "theme": {
+      "NMI": 0.3731,
+      "ARI": 0.1284,
+      "purity": 0.2792
+    },
+    "outlier_docs": 18,
+    "outlier_rate": 0.0155,
+    "mean_effective_topics": {
+      "all": 5.55,
+      "cross_listed_docs": 6.17,
+      "single_area_docs": 5.29
+    },
+    "n_cross_listed": 350,
+    "n_single": 814,
+    "topic_sizes": {
+      "min": 76,
+      "median": 271,
+      "max": 2524
+    },
+    "sample_labels": [
+      {
+        "topic": "quantum \u00b7 state \u00b7 states",
+        "size": 2524
+      },
+      {
+        "topic": "stars \u00b7 universe \u00b7 star",
+        "size": 1345
+      },
+      {
+        "topic": "brain \u00b7 neurons \u00b7 eeg",
+        "size": 1010
+      },
+      {
+        "topic": "dna \u00b7 sequencing \u00b7 genome",
+        "size": 920
+      },
+      {
+        "topic": "price \u00b7 inflation \u00b7 economic",
+        "size": 875
+      },
+      {
+        "topic": "security \u00b7 attacks \u00b7 key",
+        "size": 789
+      },
+      {
+        "topic": "distributed \u00b7 cloud \u00b7 operating",
+        "size": 703
+      },
+      {
+        "topic": "language \u00b7 llms \u00b7 speech",
+        "size": 647
+      },
+      {
+        "topic": "bayesian \u00b7 test \u00b7 function",
+        "size": 574
+      },
+      {
+        "topic": "image \u00b7 computer vision \u00b7 images",
+        "size": 460
+      },
+      {
+        "topic": "neural \u00b7 network \u00b7 layer",
+        "size": 287
+      },
+      {
+        "topic": "robots \u00b7 robot \u00b7 humanoid",
+        "size": 275
+      }
+    ],
+    "theme_labels": [
+      {
+        "theme": "energy",
+        "size": 3946,
+        "dominant_area": "astro"
+      },
+      {
+        "theme": "information \u00b7 memory \u00b7 text",
+        "size": 5322,
+        "dominant_area": "systems"
+      },
+      {
+        "theme": "misc",
+        "size": 985,
+        "dominant_area": "econ"
+      },
+      {
+        "theme": "misc",
+        "size": 1134,
+        "dominant_area": "genomics"
+      },
+      {
+        "theme": "robot \u00b7 robots",
+        "size": 513,
+        "dominant_area": "robotics"
+      },
+      {
+        "theme": "misc",
+        "size": 117,
+        "dominant_area": "econ"
+      }
+    ]
+  },
+  "E1_E4_retrieval": {
+    "known_item": {
+      "dense": {
+        "title": {
+          "n": 200,
+          "recall@1": 0.99,
+          "recall@5": 1.0,
+          "recall@10": 1.0,
+          "mrr@10": 0.995
+        },
+        "abstract_sentence": {
+          "n": 199,
+          "recall@1": 0.9045,
+          "recall@5": 0.9648,
+          "recall@10": 0.9648,
+          "mrr@10": 0.929
+        },
+        "wiki_passage": {
+          "n": 140,
+          "recall@1": 0.9286,
+          "recall@5": 0.9929,
+          "recall@10": 1.0,
+          "mrr@10": 0.9565
+        }
+      },
+      "lexical": {
+        "title": {
+          "n": 200,
+          "recall@1": 1.0,
+          "recall@5": 1.0,
+          "recall@10": 1.0,
+          "mrr@10": 1.0
+        },
+        "abstract_sentence": {
+          "n": 199,
+          "recall@1": 1.0,
+          "recall@5": 1.0,
+          "recall@10": 1.0,
+          "mrr@10": 1.0
+        },
+        "wiki_passage": {
+          "n": 140,
+          "recall@1": 1.0,
+          "recall@5": 1.0,
+          "recall@10": 1.0,
+          "mrr@10": 1.0
+        }
+      },
+      "hybrid": {
+        "title": {
+          "n": 200,
+          "recall@1": 1.0,
+          "recall@5": 1.0,
+          "recall@10": 1.0,
+          "mrr@10": 1.0
+        },
+        "abstract_sentence": {
+          "n": 199,
+          "recall@1": 0.995,
+          "recall@5": 1.0,
+          "recall@10": 1.0,
+          "mrr@10": 0.996
+        },
+        "wiki_passage": {
+          "n": 140,
+          "recall@1": 1.0,
+          "recall@5": 1.0,
+          "recall@10": 1.0,
+          "mrr@10": 1.0
+        }
+      },
+      "hybrid+rerank": {
+        "title": {
+          "n": 200,
+          "recall@1": 0.995,
+          "recall@5": 1.0,
+          "recall@10": 1.0,
+          "mrr@10": 0.9975
+        },
+        "abstract_sentence": {
+          "n": 199,
+          "recall@1": 0.995,
+          "recall@5": 1.0,
+          "recall@10": 1.0,
+          "mrr@10": 0.9966
+        },
+        "wiki_passage": {
+          "n": 140,
+          "recall@1": 0.9857,
+          "recall@5": 1.0,
+          "recall@10": 1.0,
+          "mrr@10": 0.9929
+        }
+      }
+    },
+    "ablations": {
+      "default (abs normalisation, tuned blend, MMR 0.3, rerank top-30)": {
+        "title": {
+          "n": 80,
+          "recall@1": 0.9875,
+          "recall@5": 1.0,
+          "recall@10": 1.0,
+          "mrr@10": 0.9938
+        },
+        "abstract_sentence": {
+          "n": 80,
+          "recall@1": 1.0,
+          "recall@5": 1.0,
+          "recall@10": 1.0,
+          "mrr@10": 1.0
+        },
+        "wiki_passage": {
+          "n": 80,
+          "recall@1": 0.9875,
+          "recall@5": 1.0,
+          "recall@10": 1.0,
+          "mrr@10": 0.9938
+        }
+      },
+      "normalisation = min-max (first version)": {
+        "title": {
+          "n": 80,
+          "recall@1": 0.9875,
+          "recall@5": 1.0,
+          "recall@10": 1.0,
+          "mrr@10": 0.9938
+        },
+        "abstract_sentence": {
+          "n": 80,
+          "recall@1": 1.0,
+          "recall@5": 1.0,
+          "recall@10": 1.0,
+          "mrr@10": 1.0
+        },
+        "wiki_passage": {
+          "n": 80,
+          "recall@1": 0.9875,
+          "recall@5": 1.0,
+          "recall@10": 1.0,
+          "mrr@10": 0.9938
+        }
+      },
+      "normalisation = spec (literal architecture formula)": {
+        "title": {
+          "n": 80,
+          "recall@1": 0.975,
+          "recall@5": 1.0,
+          "recall@10": 1.0,
+          "mrr@10": 0.9875
+        },
+        "abstract_sentence": {
+          "n": 80,
+          "recall@1": 1.0,
+          "recall@5": 1.0,
+          "recall@10": 1.0,
+          "mrr@10": 1.0
+        },
+        "wiki_passage": {
+          "n": 80,
+          "recall@1": 1.0,
+          "recall@5": 1.0,
+          "recall@10": 1.0,
+          "mrr@10": 1.0
+        }
+      },
+      "blend = first-version weights (pre-tuning)": {
+        "title": {
+          "n": 80,
+          "recall@1": 1.0,
+          "recall@5": 1.0,
+          "recall@10": 1.0,
+          "mrr@10": 1.0
+        },
+        "abstract_sentence": {
+          "n": 80,
+          "recall@1": 1.0,
+          "recall@5": 1.0,
+          "recall@10": 1.0,
+          "mrr@10": 1.0
+        },
+        "wiki_passage": {
+          "n": 80,
+          "recall@1": 1.0,
+          "recall@5": 1.0,
+          "recall@10": 1.0,
+          "mrr@10": 1.0
+        }
+      },
+      "no MMR (diversity weight 0)": {
+        "title": {
+          "n": 80,
+          "recall@1": 0.9875,
+          "recall@5": 1.0,
+          "recall@10": 1.0,
+          "mrr@10": 0.9938
+        },
+        "abstract_sentence": {
+          "n": 80,
+          "recall@1": 1.0,
+          "recall@5": 1.0,
+          "recall@10": 1.0,
+          "mrr@10": 1.0
+        },
+        "wiki_passage": {
+          "n": 80,
+          "recall@1": 0.9875,
+          "recall@5": 1.0,
+          "recall@10": 1.0,
+          "mrr@10": 0.9938
+        }
+      },
+      "strong MMR (diversity weight 0.6)": {
+        "title": {
+          "n": 80,
+          "recall@1": 0.9875,
+          "recall@5": 1.0,
+          "recall@10": 1.0,
+          "mrr@10": 0.9938
+        },
+        "abstract_sentence": {
+          "n": 80,
+          "recall@1": 1.0,
+          "recall@5": 1.0,
+          "recall@10": 1.0,
+          "mrr@10": 1.0
+        },
+        "wiki_passage": {
+          "n": 80,
+          "recall@1": 0.9875,
+          "recall@5": 1.0,
+          "recall@10": 1.0,
+          "mrr@10": 0.9938
+        }
+      },
+      "rerank top-15": {
+        "title": {
+          "n": 80,
+          "recall@1": 0.9875,
+          "recall@5": 1.0,
+          "recall@10": 1.0,
+          "mrr@10": 0.9938
+        },
+        "abstract_sentence": {
+          "n": 80,
+          "recall@1": 1.0,
+          "recall@5": 1.0,
+          "recall@10": 1.0,
+          "mrr@10": 1.0
+        },
+        "wiki_passage": {
+          "n": 80,
+          "recall@1": 0.9875,
+          "recall@5": 1.0,
+          "recall@10": 1.0,
+          "mrr@10": 0.9938
+        }
+      },
+      "rerank top-60": {
+        "title": {
+          "n": 80,
+          "recall@1": 0.9875,
+          "recall@5": 1.0,
+          "recall@10": 1.0,
+          "mrr@10": 0.9938
+        },
+        "abstract_sentence": {
+          "n": 80,
+          "recall@1": 1.0,
+          "recall@5": 1.0,
+          "recall@10": 1.0,
+          "mrr@10": 1.0
+        },
+        "wiki_passage": {
+          "n": 80,
+          "recall@1": 0.9875,
+          "recall@5": 1.0,
+          "recall@10": 1.0,
+          "mrr@10": 0.9938
+        }
+      }
+    },
+    "query_counts": {
+      "title": 200,
+      "abstract_sentence": 199,
+      "wiki_passage": 140
+    }
+  },
+  "E2_topical": {
+    "per_mode": {
+      "dense": 0.8611,
+      "lexical": 0.8111,
+      "hybrid": 0.8667,
+      "hybrid+rerank": 0.8745
+    },
+    "per_area": {
+      "nlp": 0.705,
+      "cv": 0.833,
+      "ml": 0.667,
+      "robotics": 0.896,
+      "security": 0.926,
+      "systems": 0.867,
+      "quantum": 1.0,
+      "condmat": 0.933,
+      "astro": 1.0,
+      "genomics": 1.0,
+      "neuro": 0.9,
+      "econ": 0.767
+    },
+    "cross": {
+      "queries": [
+        {
+          "query": "protein language models for genomics",
+          "expected_areas": [
+            "genomics",
+            "ml",
+            "nlp"
+          ],
+          "precision@10": 1.0,
+          "areas_covered": [
+            "genomics",
+            "ml",
+            "nlp"
+          ],
+          "coverage": 1.0
+        },
+        {
+          "query": "machine learning for quantum many-body physics",
+          "expected_areas": [
+            "condmat",
+            "ml",
+            "quantum"
+          ],
+          "precision@10": 1.0,
+          "areas_covered": [
+            "condmat",
+            "ml",
+            "quantum"
+          ],
+          "coverage": 1.0
+        },
+        {
+          "query": "reinforcement learning for robot control",
+          "expected_areas": [
+            "ml",
+            "robotics"
+          ],
+          "precision@10": 1.0,
+          "areas_covered": [
+            "ml",
+            "robotics"
+          ],
+          "coverage": 1.0
+        },
+        {
+          "query": "vision-language models for robots",
+          "expected_areas": [
+            "cv",
+            "nlp",
+            "robotics"
+          ],
+          "precision@10": 1.0,
+          "areas_covered": [
+            "cv",
+            "nlp",
+            "robotics"
+          ],
+          "coverage": 1.0
+        },
+        {
+          "query": "deep learning for neural decoding of brain signals",
+          "expected_areas": [
+            "ml",
+            "neuro"
+          ],
+          "precision@10": 0.8,
+          "areas_covered": [
+            "ml",
+            "neuro"
+          ],
+          "coverage": 1.0
+        },
+        {
+          "query": "adversarial robustness of image classifiers",
+          "expected_areas": [
+            "cv",
+            "ml",
+            "security"
+          ],
+          "precision@10": 0.9,
+          "areas_covered": [
+            "cv",
+            "ml",
+            "security"
+          ],
+          "coverage": 1.0
+        },
+        {
+          "query": "neural networks for galaxy images and astronomical surveys",
+          "expected_areas": [
+            "astro",
+            "cv",
+            "ml"
+          ],
+          "precision@10": 1.0,
+          "areas_covered": [
+            "astro"
+          ],
+          "coverage": 0.33
+        },
+        {
+          "query": "language models for economics and financial text",
+          "expected_areas": [
+            "econ",
+            "nlp"
+          ],
+          "precision@10": 1.0,
+          "areas_covered": [
+            "econ",
+            "nlp"
+          ],
+          "coverage": 1.0
+        }
+      ],
+      "mean_precision@10": 0.963,
+      "mean_area_coverage": 0.916
+    }
+  },
+  "E2b_heldout_papers": {
+    "dense": {
+      "precision@10_same_arxiv_category": 0.484,
+      "precision@10_same_area": 0.6065
+    },
+    "lexical": {
+      "precision@10_same_arxiv_category": 0.351,
+      "precision@10_same_area": 0.4155
+    },
+    "hybrid": {
+      "precision@10_same_arxiv_category": 0.4645,
+      "precision@10_same_area": 0.563
+    },
+    "hybrid+rerank": {
+      "precision@10_same_arxiv_category": 0.4858,
+      "precision@10_same_area": 0.6088
+    },
+    "n_queries": 200
+  },
+  "E6_personalization": {
+    "feed": {
+      "per_user": [
+        {
+          "user": "alice",
+          "persona_areas": [
+            "nlp",
+            "ml"
+          ],
+          "feed_precision@10": 0.5,
+          "random_baseline": 0.37,
+          "popularity_baseline": 0.5,
+          "feed_contains_hidden": false,
+          "feed_contains_saved": false,
+          "max_topic_share": 0.6,
+          "n_distinct_areas": 5
+        },
+        {
+          "user": "bruno",
+          "persona_areas": [
+            "cv",
+            "robotics"
+          ],
+          "feed_precision@10": 0.7,
+          "random_baseline": 0.243,
+          "popularity_baseline": 0.2,
+          "feed_contains_hidden": false,
+          "feed_contains_saved": false,
+          "max_topic_share": 0.4,
+          "n_distinct_areas": 6
+        },
+        {
+          "user": "chen",
+          "persona_areas": [
+            "robotics",
+            "ml"
+          ],
+          "feed_precision@10": 0.6,
+          "random_baseline": 0.357,
+          "popularity_baseline": 0.5,
+          "feed_contains_hidden": false,
+          "feed_contains_saved": false,
+          "max_topic_share": 0.5,
+          "n_distinct_areas": 6
+        },
+        {
+          "user": "dana",
+          "persona_areas": [
+            "security",
+            "systems"
+          ],
+          "feed_precision@10": 0.7,
+          "random_baseline": 0.163,
+          "popularity_baseline": 0.3,
+          "feed_contains_hidden": false,
+          "feed_contains_saved": false,
+          "max_topic_share": 0.5,
+          "n_distinct_areas": 6
+        },
+        {
+          "user": "emre",
+          "persona_areas": [
+            "systems",
+            "security"
+          ],
+          "feed_precision@10": 0.7,
+          "random_baseline": 0.207,
+          "popularity_baseline": 0.3,
+          "feed_contains_hidden": false,
+          "feed_contains_saved": false,
+          "max_topic_share": 0.9,
+          "n_distinct_areas": 6
+        },
+        {
+          "user": "farah",
+          "persona_areas": [
+            "quantum",
+            "condmat"
+          ],
+          "feed_precision@10": 0.9,
+          "random_baseline": 0.187,
+          "popularity_baseline": 0.2,
+          "feed_contains_hidden": false,
+          "feed_contains_saved": false,
+          "max_topic_share": 0.9,
+          "n_distinct_areas": 4
+        },
+        {
+          "user": "gita",
+          "persona_areas": [
+            "astro",
+            "condmat"
+          ],
+          "feed_precision@10": 0.9,
+          "random_baseline": 0.197,
+          "popularity_baseline": 0.2,
+          "feed_contains_hidden": false,
+          "feed_contains_saved": false,
+          "max_topic_share": 0.9,
+          "n_distinct_areas": 2
+        },
+        {
+          "user": "hiro",
+          "persona_areas": [
+            "genomics",
+            "neuro"
+          ],
+          "feed_precision@10": 0.8,
+          "random_baseline": 0.187,
+          "popularity_baseline": 0.3,
+          "feed_contains_hidden": false,
+          "feed_contains_saved": false,
+          "max_topic_share": 0.3,
+          "n_distinct_areas": 5
+        },
+        {
+          "user": "ines",
+          "persona_areas": [
+            "neuro",
+            "ml"
+          ],
+          "feed_precision@10": 0.8,
+          "random_baseline": 0.357,
+          "popularity_baseline": 0.4,
+          "feed_contains_hidden": false,
+          "feed_contains_saved": false,
+          "max_topic_share": 0.6,
+          "n_distinct_areas": 3
+        },
+        {
+          "user": "jonas",
+          "persona_areas": [
+            "econ",
+            "ml"
+          ],
+          "feed_precision@10": 0.9,
+          "random_baseline": 0.283,
+          "popularity_baseline": 0.5,
+          "feed_contains_hidden": false,
+          "feed_contains_saved": false,
+          "max_topic_share": 0.7,
+          "n_distinct_areas": 5
+        },
+        {
+          "user": "kira",
+          "persona_areas": [
+            "ml",
+            "nlp",
+            "cv"
+          ],
+          "feed_precision@10": 0.4,
+          "random_baseline": 0.45,
+          "popularity_baseline": 0.6,
+          "feed_contains_hidden": false,
+          "feed_contains_saved": false,
+          "max_topic_share": 0.3,
+          "n_distinct_areas": 5
+        }
+      ],
+      "mean_precision": 0.718,
+      "mean_random": 0.273,
+      "mean_popularity": 0.364,
+      "violations_hidden_or_saved": 0
+    },
+    "search_shift": {
+      "mean_persona_share_base": 0.357,
+      "mean_persona_share_personalized": 0.434,
+      "mean_result_overlap@10": 0.809,
+      "n": 88
+    },
+    "cold_start": {
+      "cold_start_flag": true,
+      "n_results": 10,
+      "areas": {
+        "cv": 2,
+        "nlp": 1,
+        "condmat": 3,
+        "robotics": 1,
+        "quantum": 1,
+        "astro": 1,
+        "ml": 1
+      }
+    },
+    "rules": {}
+  },
+  "E7_robustness": [
+    {
+      "case": "typo",
+      "query": "quantun error corection with superconducing qubits",
+      "ok": true,
+      "n_results": 4,
+      "top": "Superconducting quantum computing",
+      "query_confidence": 0.411,
+      "ms": 241
+    },
+    {
+      "case": "question",
+      "query": "how can neural networks be trained when there are very few l",
+      "ok": true,
+      "n_results": 5,
+      "top": "Deep learning",
+      "query_confidence": 0.601,
+      "ms": 276
+    },
+    {
+      "case": "one word",
+      "query": "transformers",
+      "ok": true,
+      "n_results": 5,
+      "top": "Transformer (deep learning)",
+      "query_confidence": 0.355,
+      "ms": 304
+    },
+    {
+      "case": "acronym",
+      "query": "RLHF",
+      "ok": true,
+      "n_results": 5,
+      "top": "Large language model",
+      "query_confidence": 0.228,
+      "ms": 335
+    },
+    {
+      "case": "stopwords",
+      "query": "the of and to in",
+      "ok": true,
+      "n_results": 5,
+      "top": "SCB: SpeechConversationBench for Evaluating Multi-Turn Reaso",
+      "query_confidence": 0.202,
+      "ms": 291
+    },
+    {
+      "case": "other language",
+      "query": "aprendizaje autom\u00e1tico para im\u00e1genes m\u00e9dicas",
+      "ok": true,
+      "n_results": 5,
+      "top": "Computer vision",
+      "query_confidence": 0.427,
+      "ms": 291
+    },
+    {
+      "case": "very long",
+      "query": "We study the problem of learning representations of text and",
+      "ok": true,
+      "n_results": 5,
+      "top": "Reformulation-Contrastive Learning for Mixed Integer Program",
+      "query_confidence": 0.41,
+      "ms": 233
+    },
+    {
+      "case": "numbers",
+      "query": "2024 2025 0.95 100",
+      "ok": true,
+      "n_results": 5,
+      "top": "Forecasting Economically Significant Bitcoin Moves: A Multi-",
+      "query_confidence": 0.157,
+      "ms": 235
+    },
+    {
+      "case": "symbols",
+      "query": "!!! ??? ###",
+      "ok": true,
+      "n_results": 5,
+      "top": "Dream4ACT: A Shared Visual Action Interface for Multi-Embodi",
+      "query_confidence": 0.124,
+      "ms": 255
+    },
+    {
+      "case": "whitespace",
+      "query": "     ",
+      "ok": false,
+      "error": "ValueError: Query is empty."
+    },
+    {
+      "case": "sql-ish",
+      "query": "'; DROP TABLE documents; --",
+      "ok": true,
+      "n_results": 5,
+      "top": "Database",
+      "query_confidence": 0.311,
+      "ms": 271
+    },
+    {
+      "case": "off-domain",
+      "query": "best sourdough bread recipe",
+      "ok": true,
+      "n_results": 5,
+      "top": "Stabilized Best-of-$K$ Training for Neural Combinatorial Opt",
+      "query_confidence": 0.117,
+      "ms": 296
+    }
+  ],
+  "E5_reingest_ablations": {
+    "docs": 430,
+    "queries": 250,
+    "runs": [
+      {
+        "n": 250,
+        "recall@1": 0.996,
+        "recall@5": 1.0,
+        "recall@10": 1.0,
+        "mrr@10": 0.998,
+        "label": "default (header on, b_max=180, MiniLM)",
+        "chunks": 1310,
+        "median_chunk_tokens": 134,
+        "p95_chunk_tokens": 205,
+        "build_seconds": 73.3
+      },
+      {
+        "n": 250,
+        "recall@1": 0.996,
+        "recall@5": 1.0,
+        "recall@10": 1.0,
+        "mrr@10": 0.998,
+        "label": "contextual header OFF",
+        "chunks": 1310,
+        "median_chunk_tokens": 134,
+        "p95_chunk_tokens": 205,
+        "build_seconds": 67.2
+      },
+      {
+        "n": 250,
+        "recall@1": 0.996,
+        "recall@5": 1.0,
+        "recall@10": 1.0,
+        "mrr@10": 0.998,
+        "label": "b_max=96",
+        "chunks": 2012,
+        "median_chunk_tokens": 96,
+        "p95_chunk_tokens": 146,
+        "build_seconds": 69.8
+      },
+      {
+        "n": 250,
+        "recall@1": 0.996,
+        "recall@5": 1.0,
+        "recall@10": 1.0,
+        "mrr@10": 0.998,
+        "label": "b_max=256",
+        "chunks": 1145,
+        "median_chunk_tokens": 139,
+        "p95_chunk_tokens": 256,
+        "build_seconds": 62.3
+      },
+      {
+        "n": 250,
+        "recall@1": 0.992,
+        "recall@5": 1.0,
+        "recall@10": 1.0,
+        "mrr@10": 0.996,
+        "label": "encoder: bge-small-en-v1.5",
+        "chunks": 1307,
+        "median_chunk_tokens": 136,
+        "p95_chunk_tokens": 202,
+        "build_seconds": 148.9
+      }
+    ]
+  }
+}

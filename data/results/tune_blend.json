@@ -1,0 +1,230 @@
+{
+  "queries": {
+    "title": 150,
+    "abstract": 150,
+    "wiki": 150,
+    "topical": 36,
+    "cross": 8,
+    "heldout": 150
+  },
+  "current_default": {
+    "weights": {
+      "semantic": 0.2,
+      "rerank": 0.4,
+      "lexical": 0.2,
+      "topic_match": 0.1,
+      "freshness": 0.05
+    },
+    "norm": "minmax",
+    "train_J": 0.8802222222222221,
+    "test_J": 0.8743971193415637,
+    "test_by_kind": {
+      "title": 1.0,
+      "abstract": 0.9933333333333333,
+      "wiki": 1.0,
+      "topical": 0.832716049382716,
+      "cross": 0.975,
+      "heldout": 0.4453333333333333
+    }
+  },
+  "best": {
+    "minmax": {
+      "weights": {
+        "semantic": 0.3,
+        "rerank": 0.0,
+        "lexical": 0.25,
+        "topic_match": 0.35,
+        "freshness": 0.05
+      },
+      "train_J": 0.8873915343915343,
+      "test_J": 0.8869156378600823,
+      "test_by_kind": {
+        "title": 1.0,
+        "abstract": 1.0,
+        "wiki": 0.9866666666666667,
+        "topical": 0.8771604938271604,
+        "cross": 0.975,
+        "heldout": 0.48266666666666663
+      },
+      "top5_train": [
+        {
+          "weights": {
+            "semantic": 0.3,
+            "rerank": 0.0,
+            "lexical": 0.25,
+            "topic_match": 0.35
+          },
+          "train_J": 0.8874
+        },
+        {
+          "weights": {
+            "semantic": 0.3,
+            "rerank": 0.1,
+            "lexical": 0.25,
+            "topic_match": 0.25
+          },
+          "train_J": 0.8871
+        },
+        {
+          "weights": {
+            "semantic": 0.3,
+            "rerank": 0.15,
+            "lexical": 0.3,
+            "topic_match": 0.15
+          },
+          "train_J": 0.8869
+        },
+        {
+          "weights": {
+            "semantic": 0.2,
+            "rerank": 0.1,
+            "lexical": 0.25,
+            "topic_match": 0.35
+          },
+          "train_J": 0.8868
+        },
+        {
+          "weights": {
+            "semantic": 0.4,
+            "rerank": 0.1,
+            "lexical": 0.1,
+            "topic_match": 0.3
+          },
+          "train_J": 0.8867
+        }
+      ]
+    },
+    "mixed": {
+      "weights": {
+        "semantic": 0.15,
+        "rerank": 0.35,
+        "lexical": 0.0,
+        "topic_match": 0.4,
+        "freshness": 0.05
+      },
+      "train_J": 0.8879999999999999,
+      "test_J": 0.8856934156378601,
+      "test_by_kind": {
+        "title": 1.0,
+        "abstract": 0.9866666666666667,
+        "wiki": 0.9933333333333333,
+        "topical": 0.8604938271604937,
+        "cross": 0.975,
+        "heldout": 0.49866666666666676
+      },
+      "top5_train": [
+        {
+          "weights": {
+            "semantic": 0.15,
+            "rerank": 0.35,
+            "lexical": 0.0,
+            "topic_match": 0.4
+          },
+          "train_J": 0.888
+        },
+        {
+          "weights": {
+            "semantic": 0.3,
+            "rerank": 0.1,
+            "lexical": 0.25,
+            "topic_match": 0.25
+          },
+          "train_J": 0.8879
+        },
+        {
+          "weights": {
+            "semantic": 0.2,
+            "rerank": 0.1,
+            "lexical": 0.25,
+            "topic_match": 0.35
+          },
+          "train_J": 0.8875
+        },
+        {
+          "weights": {
+            "semantic": 0.3,
+            "rerank": 0.0,
+            "lexical": 0.25,
+            "topic_match": 0.35
+          },
+          "train_J": 0.8874
+        },
+        {
+          "weights": {
+            "semantic": 0.3,
+            "rerank": 0.15,
+            "lexical": 0.25,
+            "topic_match": 0.2
+          },
+          "train_J": 0.8874
+        }
+      ]
+    },
+    "abs": {
+      "weights": {
+        "semantic": 0.35,
+        "rerank": 0.25,
+        "lexical": 0.0,
+        "topic_match": 0.3,
+        "freshness": 0.05
+      },
+      "train_J": 0.8882222222222222,
+      "test_J": 0.8868045267489711,
+      "test_by_kind": {
+        "title": 1.0,
+        "abstract": 0.9933333333333333,
+        "wiki": 0.9933333333333333,
+        "topical": 0.8604938271604937,
+        "cross": 0.975,
+        "heldout": 0.49866666666666665
+      },
+      "top5_train": [
+        {
+          "weights": {
+            "semantic": 0.35,
+            "rerank": 0.25,
+            "lexical": 0.0,
+            "topic_match": 0.3
+          },
+          "train_J": 0.8882
+        },
+        {
+          "weights": {
+            "semantic": 0.3,
+            "rerank": 0.3,
+            "lexical": 0.0,
+            "topic_match": 0.3
+          },
+          "train_J": 0.8866
+        },
+        {
+          "weights": {
+            "semantic": 0.3,
+            "rerank": 0.25,
+            "lexical": 0.0,
+            "topic_match": 0.35
+          },
+          "train_J": 0.8866
+        },
+        {
+          "weights": {
+            "semantic": 0.35,
+            "rerank": 0.3,
+            "lexical": 0.0,
+            "topic_match": 0.25
+          },
+          "train_J": 0.8862
+        },
+        {
+          "weights": {
+            "semantic": 0.5,
+            "rerank": 0.05,
+            "lexical": 0.05,
+            "topic_match": 0.3
+          },
+          "train_J": 0.8859
+        }
+      ]
+    }
+  }
+}

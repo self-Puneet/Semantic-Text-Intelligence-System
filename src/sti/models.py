@@ -34,6 +34,9 @@ class Chunk:
     order: int
     sentence_ids: list[str] = field(default_factory=list)
     token_count: int = 0
+    section: str = ""  # heading path this chunk lives under ("" = document preamble)
+    embed_text: str = ""  # what the encoder actually saw (contextual header + text)
+    text_hash: str = ""
     embedding: Optional[np.ndarray] = None
     sparse_terms: dict[str, float] = field(default_factory=dict)  # BM25-ready term freqs
     topic_weights: dict[str, float] = field(default_factory=dict)
@@ -46,7 +49,19 @@ class Document:
     tenant_id: str
     text: str
     raw_text: str
+    title: str = ""
     content_hash: str = ""
+    minhash: Optional[np.ndarray] = None  # 128 x uint32 MinHash signature (near-duplicate detection)
+    duplicate_score: float = 0.0
+    language: str = "en"
+    created_at: float = 0.0  # epoch seconds: publication/content time (drives freshness)
+    author_user_id: str | None = None
+    external_id: str | None = None
+    topic_confidence: float = 0.0
+    is_outlier: bool = False
+    n_sentences: int = 0
+    n_tokens: int = 0
+    status: str = "active"
     duplicate_of: Optional[str] = None  # set if near-duplicate of another doc
     chunk_ids: list[str] = field(default_factory=list)
     embedding: Optional[np.ndarray] = None
@@ -60,3 +75,14 @@ class ChunkingResult:
     document: Document
     sentences: list[Sentence]
     chunks: list[Chunk]
+    warnings: list[str] = field(default_factory=list)
+
+
+class IngestError(ValueError):
+    """Input rejected before any compute is spent. `code` is machine-readable
+    (empty | too_short | unsupported_language | invalid), the API maps it to HTTP 422."""
+
+    def __init__(self, code: str, message: str):
+        super().__init__(message)
+        self.code = code
+        self.message = message

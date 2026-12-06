@@ -87,9 +87,16 @@ def cfg():
 
 
 def test_tiny_text_becomes_single_chunk(cfg):
-    result = process_document("d1", "tenant-a", TINY_TEXT, fake_embed_fn, cfg)
+    result = process_document("d1", "tenant-a", "A short but valid sentence about topics.", fake_embed_fn, cfg)
     assert len(result.chunks) == 1
     assert result.chunks[0].text.strip() != ""
+
+
+def test_text_below_min_tokens_is_rejected(cfg):
+    from sti.models import IngestError
+    with pytest.raises(IngestError) as e:
+        process_document("d1", "tenant-a", TINY_TEXT, fake_embed_fn, cfg)
+    assert e.value.code == "too_short"
 
 
 def test_short_review_is_one_chunk(cfg):
@@ -109,9 +116,9 @@ def test_medium_text_respects_paragraph_boundaries():
     # Use a config whose short-text threshold sits below this fixture's
     # length, so this test actually exercises paragraph-boundary chunking
     # rather than the short-text single-chunk rule (tab 1, step 4).
-    cfg = ChunkingConfig(short_text_max_tokens=32)
+    cfg = ChunkingConfig(short_text_max_tokens=32, b_max=70, b_min=20)
     result = process_document("d4", "tenant-a", MEDIUM_TEXT, fake_embed_fn, cfg)
-    assert len(result.chunks) >= 1
+    assert len(result.chunks) >= 2
     for chunk in result.chunks:
         # no chunk should contain sentences from both paragraphs
         has_ai = "artificial" in chunk.text.lower() or "deployment" in chunk.text.lower()
@@ -192,7 +199,7 @@ def test_tenant_isolation_in_ids():
 
 @pytest.mark.parametrize(
     "text",
-    [TINY_TEXT, SHORT_UGC_TEXT, SHORT_REVIEW, MEDIUM_TEXT, LONG_TEXT, VERY_LONG_TEXT],
+    [SHORT_UGC_TEXT, SHORT_REVIEW, MEDIUM_TEXT, LONG_TEXT, VERY_LONG_TEXT],
 )
 def test_no_empty_chunks_across_all_lengths(text):
     cfg = ChunkingConfig()

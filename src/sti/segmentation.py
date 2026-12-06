@@ -16,7 +16,8 @@ _ABBREVIATIONS = {
     "ltd", "co", "corp", "jan", "feb", "mar", "apr", "jun", "jul", "aug",
     "sep", "sept", "oct", "nov", "dec", "mon", "tue", "wed", "thu", "fri",
     "sat", "sun", "e.g", "i.e", "u.s", "u.k", "a.m", "p.m", "no", "vol",
-    "fig", "approx",
+    "fig", "approx", "al", "eq", "eqs", "sec", "ref", "refs", "cf", "ca", "resp", "ed", "eds", "ch",
+    "pp", "dept", "est", "gen", "gov", "lt", "col", "sgt", "rev", "hon", "rd", "ave", "ph.d",
 }
 
 _SENTENCE_END_RE = re.compile(r'([.!?]+["\')\]]*|[…])(\s+|$)')
@@ -71,7 +72,18 @@ def _cut_long_unpunctuated_run(sentence: str) -> list[str]:
             count = 0
     if buf:
         out.append(" ".join(buf).strip())
-    return [s for s in out if s] or [sentence]
+    out = [s for s in out if s] or [sentence]
+    # hard fallback: a run with no comma/conjunction near the cut point (e.g. a pasted
+    # token stream or a table) would otherwise stay one giant "sentence" that no chunk
+    # budget can split and that the encoder silently truncates.
+    final: list[str] = []
+    for piece in out:
+        words2 = piece.split(" ")
+        if len(words2) > 2 * _LONG_RUN_CUT_TOKENS:
+            final.extend(" ".join(words2[i : i + _LONG_RUN_CUT_TOKENS]) for i in range(0, len(words2), _LONG_RUN_CUT_TOKENS))
+        else:
+            final.append(piece)
+    return final
 
 
 def segment_sentences(text: str, is_ugc: bool = False) -> list[str]:

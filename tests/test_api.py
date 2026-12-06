@@ -1,192 +1,117 @@
-"""API tests, run with demo-data loading skipped (STI_SKIP_DEMO_DATA=1) so
-they're fast and don't need the real embedding model -- they exercise the
-HTTP layer and multi-tenant isolation at that layer, not model quality
-(which the sti/* unit tests already cover with the fake embedder, and
-test_pipeline_real.py covers with the real model)."""
-from __future__ import annotations
-
+"""API tests against a real Postgres (skipped when none is reachable). Uses its own tenant, so the demo tenant is untouched."""
 import os
 import sys
 from pathlib import Path
 
-os.environ["STI_SKIP_DEMO_DATA"] = "1"
-
-sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
-sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "src"))
-
 import pytest
-from fastapi.testclient import TestClient
 
-from api.main import app, get_system
+ROOT = Path(__file__).resolve().parents[1]
+sys.path.insert(0, str(ROOT / "src"))
+sys.path.insert(0, str(ROOT))
+
+DSN = os.environ.get("STI_DATABASE_URL", "postgresql://sti:sti_dev_pw@localhost/sti")
+try:
+    import psycopg
+
+    psycopg.connect(DSN, connect_timeout=2).close()
+except Exception:  # noqa: BLE001
+    pytest.skip("PostgreSQL not reachable", allow_module_level=True)
+
+os.environ["STI_DEFAULT_TENANT"] = "apitest"
+os.environ["STI_DATABASE_URL"] = DSN
+
+from fastapi.testclient import TestClient  # noqa: E402
+
+from sti import auth  # noqa: E402
+from sti.store import PgStore  # noqa: E402
+
+DOC_A = ("Quantum error correction protects fragile qubits from decoherence. Surface codes arrange physical qubits on a "
+         "lattice and measure stabilizer operators repeatedly to detect errors without disturbing the encoded information.")
+DOC_B = ("Reinforcement learning policies for legged robots are trained in simulation with domain randomisation and then "
+         "transferred to real hardware so that quadrupeds can walk over slippery, uneven terrain.")
 
 
 @pytest.fixture(scope="module")
 def client():
-    with TestClient(app) as c:
+    store = PgStore(DSN)
+    store.init_schema()
+    store.ensure_tenant("apitest", "API test")
+    store.reset_tenant_data("apitest")
+    store.ensure_tenant("othertenant", "Other")
+    pw = auth.hash_password("pw12345")
+    store.create_user("u-admin-t", "apitest", "boss", "Boss", pw, role="admin")
+    store.create_user("u-member-t", "apitest", "mem", "Member", pw, role="member")
+    store.create_user("u-other-t", "othertenant", "outsider", "Outsider", pw, role="admin")
+    store.pool.close()
+    import api.main as m
+
+    with TestClient(m.app) as c:
         yield c
 
 
-def test_health_ok(client):
-    r = client.get("/health")
-    assert r.status_code == 200
-    assert r.json()["status"] == "ok"
+def H(c, user, tenant=None):
+    body = {"username": user, "password": "pw12345"}
+    if tenant:
+        body["tenant"] = tenant
+    r = c.post("/api/auth/login", json=body)
+    assert r.status_code == 200, r.text
+    return {"Authorization": "Bearer " + r.json()["access_token"]}
 
 
-def test_ingest_short_and_long_text(client):
-    short_resp = client.post("/ingest", json={"tenant_id": "api-t1", "text": "Great product, fast shipping!"})
-    assert short_resp.status_code == 200
-    assert short_resp.json()["chunk_count"] == 1
-
-    long_text = " ".join(["This is a long document about renewable energy policy."] * 60)
-    long_resp = client.post("/ingest", json={"tenant_id": "api-t1", "text": long_text})
-    assert long_resp.status_code == 200
-    assert long_resp.json()["chunk_count"] >= 1
+def test_protected_routes_need_a_token(client):
+    for path in ("/api/search?q=x", "/api/feed", "/api/documents", "/api/topics", "/api/auth/me"):
+        assert client.get(path).status_code == 401
+    assert client.get("/api/search?q=x", headers={"Authorization": "Bearer nonsense"}).status_code == 401
 
 
-def test_duplicate_ingest_flagged(client):
-    text = "A unique document used only for duplicate detection in this test."
-    r1 = client.post("/ingest", json={"tenant_id": "api-t1", "text": text, "doc_id": "dup-1"})
-    r2 = client.post("/ingest", json={"tenant_id": "api-t1", "text": text, "doc_id": "dup-2"})
-    assert r1.json()["is_duplicate"] is False
-    assert r2.json()["is_duplicate"] is True
-    assert r2.json()["duplicate_of"] == "dup-1"
+def test_login_errors_are_uniform(client):
+    r1 = client.post("/api/auth/login", json={"username": "mem", "password": "bad"})
+    r2 = client.post("/api/auth/login", json={"username": "ghost", "password": "bad"})
+    assert r1.status_code == r2.status_code == 401 and r1.json() == r2.json()
 
 
-def test_tenant_isolation_via_api(client):
-    client.post("/ingest", json={"tenant_id": "api-tenant-x", "text": "Tenant X exclusive content about widgets."})
-    client.post("/ingest", json={"tenant_id": "api-tenant-y", "text": "Tenant Y exclusive content about gadgets."})
-
-    docs_x = client.get("/tenants/api-tenant-x/documents").json()
-    docs_y = client.get("/tenants/api-tenant-y/documents").json()
-    assert all("widgets" in d["preview"] or "Tenant X" in d["preview"] for d in docs_x)
-    assert all("gadgets" in d["preview"] or "Tenant Y" in d["preview"] for d in docs_y)
-
-    search_x = client.post("/search", json={"tenant_id": "api-tenant-x", "query": "widgets"}).json()
-    for r in search_x["results"]:
-        assert r["document_id"] in [d["document_id"] for d in docs_x]
+def test_tenant_comes_from_the_token_not_the_request(client):
+    h = H(client, "outsider", tenant="othertenant")
+    assert client.get("/api/auth/me", headers=h).json()["tenant_id"] == "othertenant"
+    # that user sees none of apitest's documents even though it shares the server
+    hm = H(client, "mem")
+    client.post("/api/documents", json={"title": "Surface codes", "text": DOC_A}, headers=hm)
+    assert client.get("/api/documents", headers=H(client, "outsider", tenant="othertenant")).json()["total"] == 0
+    assert client.get("/api/documents", headers=hm).json()["total"] >= 1
 
 
-def test_list_tenants_reflects_ingested_docs(client):
-    client.post("/ingest", json={"tenant_id": "api-tenant-z", "text": "Something about tenant z."})
-    tenants = {t["tenant_id"]: t for t in client.get("/tenants").json()}
-    assert "api-tenant-z" in tenants
-    assert tenants["api-tenant-z"]["document_count"] >= 1
+def test_ingest_search_event_flow(client):
+    h = H(client, "mem")
+    r = client.post("/api/documents", json={"title": "Legged robots", "text": DOC_B}, headers=h)
+    assert r.status_code == 200 and r.json()["status"] == "accepted"
+    s = client.get("/api/search", params={"q": "qubits surface code stabilizers"}, headers=h).json()
+    assert s["results"] and s["results"][0]["title"] == "Surface codes"
+    doc_id = s["results"][0]["document_id"]
+    assert client.post("/api/events", json={"document_id": doc_id, "event_type": "save"}, headers=h).status_code == 200
+    assert client.post("/api/events", json={"document_id": doc_id, "event_type": "bogus"}, headers=h).status_code == 422
+    assert client.get("/api/feed", headers=h).status_code == 200
 
 
-def test_search_unknown_tenant_returns_empty(client):
-    r = client.post("/search", json={"tenant_id": "never-seen-tenant", "query": "anything"})
-    assert r.status_code == 200
-    assert r.json()["results"] == []
+def test_duplicate_and_bad_input(client):
+    h = H(client, "mem")
+    d = client.post("/api/documents", json={"title": "copy", "text": DOC_A}, headers=h).json()
+    assert d["status"] == "duplicate"
+    r = client.post("/api/documents", json={"title": "x", "text": "   "}, headers=h)
+    assert r.status_code == 422 and r.json()["code"] == "empty"
 
 
-def test_event_and_profile_roundtrip(client):
-    ingest_resp = client.post("/ingest", json={"tenant_id": "api-events", "text": "An article about hiking trails."})
-    doc_id = ingest_resp.json()["document_id"]
-    event_resp = client.post(
-        "/events", json={"tenant_id": "api-events", "user_id": "user-1", "event_type": "save", "document_id": doc_id}
-    )
-    assert event_resp.status_code == 200
-
-    profile = client.get("/tenants/api-events/users/user-1/profile").json()
-    assert len(profile["interests"]) == 1
+def test_admin_only_routes(client):
+    hm, ha = H(client, "mem"), H(client, "boss")
+    doc_id = client.get("/api/documents", headers=hm).json()["items"][0]["document_id"]
+    assert client.delete(f"/api/documents/{doc_id}", headers=hm).status_code == 403
+    assert client.post("/api/admin/refit", headers=hm).status_code == 403
+    assert client.delete(f"/api/documents/{doc_id}", headers=ha).json()["deleted"] is True
 
 
-def test_delete_user_via_api(client):
-    client.post("/ingest", json={"tenant_id": "api-del", "text": "doc for delete test"})
-    client.post("/events", json={"tenant_id": "api-del", "user_id": "u1", "event_type": "click", "document_id": "none"})
-    r = client.delete("/tenants/api-del/users/u1")
-    assert r.status_code == 200
-
-
-def test_refit_and_topic_groups_endpoints(client):
-    for i in range(4):
-        client.post("/ingest", json={"tenant_id": "api-refit", "text": f"Document number {i} about machine learning models."})
-    refit_resp = client.post("/tenants/api-refit/refit")
-    assert refit_resp.status_code == 200
-    groups_resp = client.get("/tenants/api-refit/topic-groups")
-    assert groups_resp.status_code == 200
-    assert "groups" in groups_resp.json()
-
-
-def test_varying_length_ingest_via_api(client):
-    texts = {
-        "tiny": "Hi.",
-        "short": "This works great, highly recommend it to everyone.",
-        "long": " ".join(["Detailed analysis of quarterly engineering metrics follows below."] * 80),
-    }
-    for label, text in texts.items():
-        r = client.post("/ingest", json={"tenant_id": "api-lengths", "text": text, "doc_id": f"len-{label}"})
-        assert r.status_code == 200
-        assert r.json()["chunk_count"] >= 1
-
-
-def test_tenant_users_endpoint_lists_authors_and_event_users(client):
-    client.post(
-        "/ingest",
-        json={
-            "tenant_id": "api-users",
-            "text": "A document authored by a demo user.",
-            "doc_id": "u-doc-1",
-            "metadata": {"author_user_id": "writer-1", "author_display_name": "Writer One"},
-        },
-    )
-    ingest_resp = client.post(
-        "/ingest", json={"tenant_id": "api-users", "text": "Another unrelated document.", "doc_id": "u-doc-2"}
-    )
-    client.post(
-        "/events",
-        json={"tenant_id": "api-users", "user_id": "reader-1", "event_type": "save", "document_id": "u-doc-1"},
-    )
-
-    users = {u["user_id"]: u for u in client.get("/tenants/api-users/users").json()}
-    assert users["writer-1"]["authored_document_count"] == 1
-    assert users["writer-1"]["display_name"] == "Writer One"
-    assert users["reader-1"]["interest_count"] == 1
-
-
-def test_feed_endpoint_cold_start_then_personalized(client):
-    client.post("/ingest", json={"tenant_id": "api-feed", "text": "Content about gardening tips.", "doc_id": "f-doc-1"})
-    client.post("/ingest", json={"tenant_id": "api-feed", "text": "Content about car repair basics.", "doc_id": "f-doc-2"})
-
-    cold = client.get("/tenants/api-feed/feed", params={"user_id": "fresh-user"}).json()
-    assert cold["cold_start"] is True
-    assert len(cold["results"]) >= 1
-
-    client.post(
-        "/events",
-        json={"tenant_id": "api-feed", "user_id": "fresh-user", "event_type": "save", "document_id": "f-doc-1"},
-    )
-    warm = client.get("/tenants/api-feed/feed", params={"user_id": "fresh-user"}).json()
-    assert warm["cold_start"] is False
-
-
-def test_documents_endpoint_filters_by_author(client):
-    client.post(
-        "/ingest",
-        json={
-            "tenant_id": "api-author-filter",
-            "text": "Doc by alice.",
-            "doc_id": "af-1",
-            "metadata": {"author_user_id": "alice"},
-        },
-    )
-    client.post(
-        "/ingest",
-        json={
-            "tenant_id": "api-author-filter",
-            "text": "Doc by bob.",
-            "doc_id": "af-2",
-            "metadata": {"author_user_id": "bob"},
-        },
-    )
-    docs = client.get("/tenants/api-author-filter/documents", params={"author_user_id": "alice"}).json()
-    assert len(docs) == 1
-    assert docs[0]["document_id"] == "af-1"
-
-
-def test_feed_is_tenant_isolated_via_api(client):
-    client.post("/ingest", json={"tenant_id": "api-feed-x", "text": "Tenant X content only.", "doc_id": "fx-1"})
-    client.post("/ingest", json={"tenant_id": "api-feed-y", "text": "Tenant Y content only.", "doc_id": "fy-1"})
-    feed_x = client.get("/tenants/api-feed-x/feed", params={"user_id": "someone"}).json()
-    result_ids = [r["document_id"] for r in feed_x["results"]]
-    assert "fy-1" not in result_ids
+def test_refresh_rotation_and_logout(client):
+    r = client.post("/api/auth/login", json={"username": "mem", "password": "pw12345"}).json()
+    r2 = client.post("/api/auth/refresh", json={"refresh_token": r["refresh_token"]})
+    assert r2.status_code == 200
+    assert client.post("/api/auth/refresh", json={"refresh_token": r["refresh_token"]}).status_code == 401
+    assert client.post("/api/auth/logout", json={"refresh_token": r2.json()["refresh_token"]}).status_code == 200
+    assert client.post("/api/auth/refresh", json={"refresh_token": r2.json()["refresh_token"]}).status_code == 401

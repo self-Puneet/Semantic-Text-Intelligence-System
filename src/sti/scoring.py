@@ -57,15 +57,43 @@ def build_score_vectors(
     candidates: list[dict],
     query_weights: dict[str, float],
     cfg: ScoringConfig,
+    normalization: str = "abs",
 ) -> list[ScoreVector]:
     """`candidates` entries carry raw per-dimension numbers (already computed
     by the index/personalization/topic layers); this normalises them within
-    the candidate set (min-max, tab 7) and assembles the named vector."""
+    the candidate set and assembles the named vector.
+
+    normalization="abs"   (default): *absolute* where the signal already has a meaningful scale --
+                            semantic = clip(cos, 0, 1), rerank = cross-encoder probability as-is, lexical = BM25 / max(BM25);
+                            freshness / user / quality stay relative (min-max). A weak candidate set is therefore NOT
+                            stretched to look strong (docs/05, issue #R1).
+    normalization="minmax": every dimension min-max scaled within the candidate set (relative; the first version).
+    normalization="spec"  : tab 7 literal -- semantic (cos+1)/2, lexical / max(BM25), rerank as-is.
+    The three are compared in the evaluation (docs/05_core_ai_findings.md)."""
     raw_by_dim: dict[str, dict[str, float]] = {}
-    for dim in ("semantic", "lexical", "user", "freshness", "quality"):
+    for dim in ("semantic", "lexical", "rerank", "user", "freshness", "quality"):
         raw_by_dim[dim] = {c["chunk_id"]: c.get(dim, 0.0) for c in candidates if dim in c}
 
-    normalized_by_dim = {dim: min_max_normalize(vals) for dim, vals in raw_by_dim.items()}
+    normalized_by_dim: dict[str, dict[str, float]] = {}
+    for dim, vals in raw_by_dim.items():
+        if not vals:
+            continue
+        if normalization == "abs" and dim == "semantic":
+            normalized_by_dim[dim] = {k: min(1.0, max(0.0, v)) for k, v in vals.items()}
+        elif normalization == "abs" and dim == "rerank":
+            normalized_by_dim[dim] = dict(vals)
+        elif normalization == "abs" and dim == "lexical":
+            mx = max(vals.values()) or 1.0
+            normalized_by_dim[dim] = {k: v / mx for k, v in vals.items()}
+        elif normalization == "spec" and dim == "semantic":
+            normalized_by_dim[dim] = {k: (v + 1.0) / 2.0 for k, v in vals.items()}
+        elif normalization == "spec" and dim == "lexical":
+            mx = max(vals.values()) or 1.0
+            normalized_by_dim[dim] = {k: v / mx for k, v in vals.items()}
+        elif dim in ("rerank", "freshness", "quality") and normalization == "spec":
+            normalized_by_dim[dim] = dict(vals)
+        else:
+            normalized_by_dim[dim] = min_max_normalize(vals)
 
     vectors = []
     for c in candidates:
@@ -144,3 +172,34 @@ def apply_topic_quota(
     if len(result) < top_n:
         result.extend(deferred[: top_n - len(result)])
     return result
+
+
+def apply_doc_topic_quota(
+    ranked_docs: list[tuple[str, float]],
+    doc_topic: dict[str, str | None],
+    max_share: float,
+    top_k: int,
+) -> list[tuple[str, float]]:
+    """Document-level quota (tab 7): no dominant topic takes more than ceil(max_share * top_k) of the
+    top_k documents. The first version applied the cap to chunks with a cap of 0.4 * 3k, which never
+    bound (measured max topic share 0.9 for three personas). Overflow documents are only used if there
+    are not enough alternatives."""
+    import math
+
+    cap = max(1, math.ceil(max_share * top_k))
+    counts: dict[str, int] = {}
+    kept: list[tuple[str, float]] = []
+    deferred: list[tuple[str, float]] = []
+    for d, s in ranked_docs:
+        t = doc_topic.get(d)
+        if t is None or counts.get(t, 0) < cap:
+            kept.append((d, s))
+            if t is not None:
+                counts[t] = counts.get(t, 0) + 1
+        else:
+            deferred.append((d, s))
+        if len(kept) >= top_k:
+            break
+    if len(kept) < top_k:
+        kept.extend(deferred[: top_k - len(kept)])
+    return kept

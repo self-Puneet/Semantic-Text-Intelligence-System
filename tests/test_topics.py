@@ -146,3 +146,17 @@ def test_fit_handles_tiny_inputs_gracefully(embedder, n_sentences):
     embeddings = embedder.embed_passages(sentences)
     model = TopicModel(tenant_id="t4", cfg=TopicConfig(min_cluster_size=2))
     model.fit(sentences, embeddings)  # should not raise
+
+
+def test_formula_like_sentences_are_flagged():
+    from sti.topics import is_formula_like
+
+    assert is_formula_like("∇xC=(W1)T⋅(f1)′∘…∘(WL−1)T⋅(fL−1)′∘(WL)T⋅(fL)′∘∇aLC.")
+    assert not is_formula_like("The model achieves 92% accuracy on the benchmark.")
+
+
+def test_label_has_no_repeated_words():
+    from sti.topics import _label_from_keywords
+
+    assert _label_from_keywords(["stars star", "star mass", "galaxy", "dark matter"]) == "stars star · galaxy · dark matter"
+    assert _label_from_keywords([]) == "misc"

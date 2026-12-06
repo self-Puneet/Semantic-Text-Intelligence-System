@@ -76,11 +76,30 @@ def test_build_score_vectors_normalizes_within_candidate_set():
         {"chunk_id": "c1", "document_id": "d1", "semantic": 0.9, "lexical": 5.0, "topic_weights": {"ai": 1.0}},
         {"chunk_id": "c2", "document_id": "d2", "semantic": 0.1, "lexical": 0.0, "topic_weights": {}},
     ]
-    vectors = build_score_vectors(candidates, query_weights={"ai": 1.0}, cfg=ScoringConfig())
+    vectors = build_score_vectors(candidates, query_weights={"ai": 1.0}, cfg=ScoringConfig(), normalization="minmax")
     by_id = {v.chunk_id: v for v in vectors}
     assert by_id["c1"].scores["semantic"] == pytest.approx(1.0)
     assert by_id["c2"].scores["semantic"] == pytest.approx(0.0)
     assert by_id["c1"].scores["topic_match"] == pytest.approx(1.0)
+
+
+def test_abs_normalization_keeps_weak_candidate_sets_weak():
+    """Min-max stretches a uniformly weak candidate set to [0,1]; 'abs' must not."""
+    cands = [{"chunk_id": f"c{i}", "document_id": f"d{i}", "semantic": s, "lexical": 0.0, "topic_weights": {}}
+             for i, s in enumerate([0.21, 0.18, 0.15])]
+    by_id = {v.chunk_id: v for v in build_score_vectors(cands, {}, ScoringConfig(), normalization="abs")}
+    assert by_id["c0"].scores["semantic"] == pytest.approx(0.21)
+    assert by_id["c2"].scores["semantic"] == pytest.approx(0.15)
+
+
+def test_doc_topic_quota_caps_dominant_topic():
+    from sti.scoring import apply_doc_topic_quota
+
+    ranked = [(f"d{i}", 1.0 - i * 0.01) for i in range(12)]
+    topic = {f"d{i}": ("A" if i < 8 else "B") for i in range(12)}
+    out = apply_doc_topic_quota(ranked, topic, 0.4, 10)
+    assert len(out) == 10
+    assert sum(1 for d, _ in out[:6] if topic[d] == "A") <= 4
 
 
 def test_blend_and_rank_respects_profile_weights():

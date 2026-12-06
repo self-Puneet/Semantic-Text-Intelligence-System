@@ -1,0 +1,67 @@
+{
+  "seed": 20260601,
+  "tenant": "nexio-hub",
+  "ref_now": "2026-12-06T12:00:00+00:00",
+  "corpus_docs": 1164,
+  "arxiv_docs": 1008,
+  "wiki_docs": 156,
+  "holdout_docs": 88,
+  "holdout_by_kind": {
+    "fresh_in_domain": 60,
+    "cross_field": 8,
+    "long_article": 12,
+    "exact_duplicate": 1,
+    "near_duplicate": 1,
+    "short_note": 1,
+    "outlier": 1,
+    "messy_html": 1,
+    "non_english": 1,
+    "too_short": 1,
+    "empty": 1
+  },
+  "events": 570,
+  "events_by_type": {
+    "quick_bounce": 74,
+    "view": 171,
+    "hide": 9,
+    "long_dwell": 65,
+    "click": 97,
+    "save": 42,
+    "like": 49,
+    "not_interested": 9,
+    "search_query": 46,
+    "share": 8
+  },
+  "users": 13,
+  "pool_total_arxiv": 6765,
+  "pool_unused_arxiv": 5689,
+  "per_area_primary": {
+    "astro": 97,
+    "security": 97,
+    "cv": 97,
+    "robotics": 97,
+    "econ": 97,
+    "genomics": 97,
+    "condmat": 97,
+    "systems": 97,
+    "quantum": 97,
+    "nlp": 97,
+    "neuro": 97,
+    "ml": 97
+  },
+  "text_chars": {
+    "min": 510,
+    "median": 1487,
+    "p90": 9174,
+    "max": 14852
+  },
+  "months": {
+    "2026-01": 168,
+    "2026-02": 156,
+    "2026-03": 168,
+    "2026-05": 168,
+    "2026-07": 168,
+    "2026-09": 168,
+    "2026-11": 168
+  }
+}
