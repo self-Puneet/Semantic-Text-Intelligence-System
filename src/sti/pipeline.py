@@ -727,8 +727,10 @@ class System:
         half = sc.freshness_half_life_days_feed * 86400
 
         def eligible(doc: Document | None) -> bool:
-            return bool(doc and doc.duplicate_of is None and doc.id not in seen["hidden"] and doc.id not in seen["saved"]
-                        and doc.author_user_id != user_id)
+            # outliers ("about nothing this library covers") are searchable but never recommended: the demo's sourdough
+            # note was shown to four users in their feed (cold-start pool and the exploration slot) before this rule
+            return bool(doc and doc.duplicate_of is None and not doc.is_outlier and doc.id not in seen["hidden"]
+                        and doc.id not in seen["saved"] and doc.author_user_id != user_id)
 
         if not profile.interests:
             docs = [d for d in tenant.documents.values() if eligible(d) and d.chunk_ids]
@@ -801,7 +803,13 @@ class System:
             pool = [d for d in tenant.documents.values() if eligible(d) and d.chunk_ids and d.id not in have
                     and not (top_topics & set(sorted(d.topic_weights, key=d.topic_weights.get, reverse=True)[:2]))]
             pool.sort(key=lambda d: -(self.quality(tenant, d.id) * 0.5 + freshness_score(max(0.0, now - d.created_at), half) * 0.5))
-            for d in pool[:n_explore]:
+            # always taking pool[0] showed the single newest document to every user; choose among the best 15 with a
+            # per-user, per-day seed (stable within a day, different across users)
+            import random
+            rnd = random.Random(f"{user_id}:{int(now // 86400)}")
+            top_pool = pool[:15]
+            rnd.shuffle(top_pool)
+            for d in top_pool[:n_explore]:
                 ch = tenant.chunks.get(d.chunk_ids[0])
                 results[-1] = {  # replace the lowest-ranked slot
                     "document_id": d.id, "chunk_id": ch.id if ch else "", "score": 0.0, "title": d.title,

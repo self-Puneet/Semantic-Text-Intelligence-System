@@ -52,8 +52,9 @@ reading the code, fixed, covered by a test but not separately benchmarked.
 | F2 | Feed | `exploration_epsilon` existed but nothing used it. | One slot in ten from outside the user's top-3 topics. | review |
 | F3 | Feed | **Topic quota never bound.** It was applied to chunks with cap = 0.4 × (3·top_k) = 12; measured max topic share 0.9 for three personas. | `apply_doc_topic_quota`: document level, cap = ⌈0.4·top_k⌉ per dominant topic, overflow used only if there are not enough alternatives. | measured §2.4: max share ≤ 0.5 for all 11 users |
 | F4 | Feed | Cold start returned one subject. | Spread over themes by quality × freshness. | measured: cold start returns 10 results over 8 areas |
+| F5 | Feed | **Outliers were recommended.** Found while rehearsing the demo: the off-topic sourdough note appeared in the feeds of four users (cold-start pool and the exploration slot, where a brand-new document always has the best freshness). The exploration slot also showed the *same* newest document to every user. | Outliers are excluded from every feed pool; the exploration pick is drawn from the best 15 with a per-user, per-day seed. | test (`test_outlier_documents_are_never_recommended`); re-checked via API: 0 outliers in any feed |
 
-31 distinct defects in the table above were found and fixed; a further set of smaller items (typed ingest rejections, search log,
+32 distinct defects in the table above were found and fixed; a further set of smaller items (typed ingest rejections, search log,
 profile rebuild from the event log, LRU query cache, batched encoding) are listed in `01_overview_and_changes.md` §3.
 
 ## 2. Evidence for the larger changes
@@ -174,4 +175,7 @@ in this CPU-only setup, so MiniLM-L6 stays.
 5. **English only**, by design (encoder + detector); other languages are rejected at ingest and flagged at query time.
 6. Held-out relevance uses arXiv categories, which are coarse and sometimes arbitrary; absolute held-out numbers should be read as a
    relative yardstick, not as user-perceived quality. No human relevance judgements were collected.
-7. The 18 outlier documents are 1.55 % by construction (the floor is a percentile), so that figure is a setting, not a measurement.
+7. **A generic "bayesian · conditional · test" statistics topic acts as a catch-all** for some ML, genomics and economics papers (demo samples `h048`, `h065`, `h066`); it is the largest leaf cluster after refit and is why topic-level routing of fresh papers is 42/60 rather than higher.
+8. **Short generic notes are flagged as outliers** (`h082`: 42 tokens, topic confidence 0.26 vs floor 0.29). The doc-level floor is a percentile of the corpus' own confidences, so short texts with low mean κ fall below it.
+9. **After a few signals the feed is dominated by one area** (a cold-start user with 3 clicks + 1 save + 1 like gets astro 9 / quantum 1). The topic quota is per *leaf* topic, so three sibling astro topics all pass it; there is no area-level cap.
+10. The 18 outlier documents are 1.55 % by construction (the floor is a percentile), so that figure is a setting, not a measurement.

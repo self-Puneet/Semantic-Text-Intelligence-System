@@ -36,14 +36,18 @@ The SPA keeps `{access, refresh}` in `localStorage`, retries once through `/auth
                  "scores": {"semantic","lexical","rerank","freshness","topic_match","user"},
                  "topics": [{"topic_id","label","weight"}], "metadata": {"source", …}, "created_at", "is_outlier" } ],
   "timings": {"embed_query","retrieve","rerank","total"},      // ms
-  "query_topics": [{"topic_id","label","weight"}], "query_confidence", "reranked": true,
+  "query_topics": [{"topic_id","label","weight"}], "query_confidence",
+  "confidence": {"level": "ok|low", "reason": "", "top_cosine": 0.71, "top_rerank": 0.93, "topic_kappa": 0.54},
+  "reranked": true,
   "profile": "personal_search_rerank", "personalized": true }
 ```
+`confidence.level = "low"` means the library holds nothing closely about the query (best cosine < 0.39) or the query does not look English;
+results are still returned, the UI shows a "Weak match" banner. A blank / whitespace-only `q` returns `422 {"detail": "Query is empty"}`.
 `personalize` is silently ignored for users with no interest vectors (cold start). Every search is written to `search_log` and, for the
 signed-in user, recorded as a `search_query` event.
 
 ### `GET /api/feed?top_k=10` → `{results:[…, "reason"], cold_start, profile}`
-No query: interest vectors → dense search → fusion → blend → seen-penalty → MMR → topic quota → one exploration slot. Hidden, saved and self-authored items are excluded.
+No query: interest vectors → dense search → fusion → blend → seen-penalty → MMR → document-level topic quota → one exploration slot. Hidden, saved, self-authored and outlier items are excluded.
 
 ### `POST /api/events`  `{"document_id", "event_type": view|click|long_dwell|like|save|share|hide|not_interested|quick_bounce}`
 Appended to the `events` table, applied to the in-RAM profile and persisted to `user_profiles` / `user_interests`. `404` unknown document, `422` bad type.

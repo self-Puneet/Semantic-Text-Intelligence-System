@@ -65,7 +65,7 @@ export default function Search({ user, initialQuery, onOpen }: { user: User; ini
         <>
           <div className="flex flex-wrap items-center gap-2 text-xs text-stone-500">
             <span>{data.results.length} results for “{asked}”</span>
-            {data.query_topics.slice(0, 3).map((t) => <Chip key={t.topic_id} tone="brand">understood as: {t.label} ({Math.round(t.weight * 100)}%)</Chip>)}
+            {data.confidence?.level !== "low" && data.query_topics.slice(0, 3).map((t) => <Chip key={t.topic_id} tone="brand">understood as: {t.label} ({Math.round(t.weight * 100)}%)</Chip>)}
             {data.personalized && <Chip tone="clay">personalized</Chip>}
             <span className="ml-auto tabular-nums">
               {Math.round(data.timings.total)} ms (embed {Math.round(data.timings.embed_query)} · retrieve {Math.round(data.timings.retrieve)}

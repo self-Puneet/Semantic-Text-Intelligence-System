@@ -7,6 +7,4 @@ frontend/node_modules/
 .DS_Store
 *.pem
 .env
-data/corpus/arxiv_pool.jsonl
-data/corpus/wiki.jsonl
 data/results/*.pkl

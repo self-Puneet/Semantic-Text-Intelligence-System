@@ -16,7 +16,7 @@ service on **PostgreSQL + pgvector**, with **JWT-authenticated** tenant users an
 ```bash
 pip install -r requirements.txt
 # PostgreSQL 16 + pgvector with role/db "sti" (see docs/07_deployment.md), then:
-python scripts/seed_db.py --reset        # 1,164 docs + 12 users + 570 events  (~6 min)
+python scripts/seed_db.py --reset        # 1,164 docs + 13 users + 570 events  (~6 min)
 ./run.sh                                  # http://localhost:8000  (demo accounts on the sign-in page, password demo1234)
 pytest                                    # 100+ tests
 ```

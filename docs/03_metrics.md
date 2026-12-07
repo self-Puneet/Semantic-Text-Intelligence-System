@@ -35,6 +35,23 @@ the arXiv-category-derived area labels of the document (a document may have seve
 * **Cross-field queries** (8, e.g. *"vision-language models for robots"* → {cv, nlp, robotics}): **precision@10** counts a hit
   if the result carries *any* expected area; **area coverage** = |expected areas that appear in top-10| / |expected areas|.
 
+### A2b. Held-out paper retrieval (E2b, E5) — the discriminating metric
+
+Known-item tests (A1) are saturated: every configuration scores ≈ 1.0, so they cannot rank configurations. This metric uses papers that
+were **never ingested**: 200 (E2b) / 150 (E5) random titles from the unused arXiv pool are queries. A returned document counts as relevant
+if its arXiv category list contains the query paper's **primary arXiv category** (e.g. `cs.CL`); **P@10 (category)** = mean over queries of
+(# relevant in top-10)/10. **P@10 (area)** relaxes this to "shares one of the 12 areas". It is noisy and low in absolute terms (≈ 0.48
+for the best system) because arXiv categories are coarse and a paper's nearest neighbours are often in a sibling category; **only
+differences ≥ ≈ 0.02 between systems should be read as real.** Ablations (E5) re-ingest 430 documents per setting and evaluate both
+known-item R@1 and this metric with the reranker off.
+
+### A2c. Blend tuning objective (`scripts/tune_blend.py`)
+
+**J** = mean of six sub-scores: MRR for title, abstract-sentence and Wikipedia-passage known-item queries (150, 150, 150), P@10 (area) for
+the 36 topical queries and for the 8 cross-field queries, and P@10 (category) for 150 held-out titles. Queries are split in two halves by
+parity *within each query kind*; weights are tuned on one half (grid step 0.05 over {semantic, rerank, lexical, topic_match}, freshness fixed
+at 0.05, 1,330 vectors × 3 normalisations) and reported on the other. Default J (test half) 0.874, best 0.887.
+
 ### A3. Topic model quality (E3)
 
 Gold label of a document = its primary area (12 classes). Predicted label = its highest-weight leaf topic (or parent theme).
@@ -42,11 +59,15 @@ Gold label of a document = its primary area (12 classes). Predicted label = its 
 * **NMI** = 2·I(Y;C) / (H(Y)+H(C)) (scikit-learn `normalized_mutual_info_score`, arithmetic mean).
 * **ARI** = adjusted Rand index (chance-corrected pair agreement; 0 = random, 1 = identical partition).
 * **Purity** = (1/N) · Σ_clusters max_class |cluster ∩ class|.
-  *NMI/ARI/purity under-state quality here by design:* the system discovers 25 fine topics for 12 gold areas, and
+  *NMI/ARI/purity under-state quality here by design:* the system discovers 48 fine topics (12 themes) for 12 gold areas, and
   adjacent areas (nlp/ml/cv) genuinely overlap, so a perfect score is neither expected nor desirable.
 * **Effective number of topics** of a document with topic weights *w* (Σw=1): **N_eff = exp(−Σ w_k ln w_k)**
   (perplexity of the topic distribution). A single-topic doc has N_eff = 1; a doc split 50/50 has N_eff = 2.
-  Soft-topic check: mean N_eff of cross-listed documents must exceed that of single-area documents.
+  Soft-topic check: mean N_eff of cross-listed documents should exceed that of single-area documents. **Measured: 5.4 vs 5.0 —
+  barely separated, so N_eff is a weak "is this multi-topic" signal.** Two more direct measures are reported:
+  **top-1 weight** (median 0.45; share of documents with a dominant topic ≥ 0.5 is 42 %) and
+  **second-area recovery@3** = share of cross-listed documents for which at least one of their non-primary gold areas is the majority
+  area of one of the document's three heaviest topics (measured 0.43).
 * **Outlier rate** = share of documents flagged `is_outlier` (best centroid similarity below the learned floor).
 
 ### A4. Personalisation (E6)
@@ -56,8 +77,9 @@ Gold label of a document = its primary area (12 classes). Predicted label = its 
   (10 documents with the most events).
 * **Search shift** for ambiguous queries (*"attention"*, *"network"*, *"optimization"* …): persona-area share of top-10 with vs.
   without personalisation, and **overlap@10** = |top10_plain ∩ top10_personal| / 10.
-* **Hard-rule violations** (must be 0): hidden or already-saved documents appearing in the feed; any one topic taking more than
-  the quota (40 %) of the slots.
+* **Hard-rule violations** (must be 0): hidden or already-saved documents appearing in the feed. **max_topic_share** = largest share of the
+  10 feed slots held by one dominant (leaf) topic; the document-level quota caps it at ⌈0.4·10⌉ = 4 slots (0.4); measured values are ≤ 0.5
+  (the exploration replacement and the "fill if not enough alternatives" rule can push one topic to 5).
 * **Cold start**: a user with no events must still receive a non-empty, topic-diverse feed (`cold_start=true`).
 
 ### A5. Robustness (E7)
@@ -120,11 +142,13 @@ For each measured series *y(x)* (x = documents or chunks):
 * Labels via **class-based TF-IDF** over unigrams+bigrams: `W_{t,c} = (f_{t,c}/Σ_t f_{t,c}) · ln(1 + A / F_t) · (1.25 if t is a bigram)`,
   A = mean number of terms per cluster, F_t = number of clusters containing *t*; the top-10 non-redundant terms are the keywords and the
   first three form the label (`"a · b · c"`).
-* Parent **themes** = average-linkage agglomerative clustering (cosine) of the topic centroids into
-  `k = clip(round(1.2·√#topics), 3, 24)` groups; theme keywords are c-TF-IDF over the members' keywords.
-* Assignment of a unit with embedding *e*: `s_k = e·C_k`; keep the top *m* = 5; **w_k = softmax(s_k/τ)**, τ = 0.1; drop `w_k < θ = 0.08`;
+* Parent **themes** = Ward-linkage agglomerative clustering of the (unit-length) topic centroids into
+  `k = clip(round(1.7·√#topics), 3, 24)` groups; theme keywords are c-TF-IDF over the members' keywords.
+* Assignment of a unit with embedding *e*: `s_k = e·C_k`; keep the top *m* = 5; **w_k = softmax(s_k/τ)**, τ = 0.05; drop `w_k < θ = 0.08`;
   renormalise. **κ = max_k s_k** is the *absolute confidence*.
-* **Outlier floor**: `κ_floor = percentile_3(κ over the fitted sentences)`; document-level floor = 3rd percentile of mean chunk κ.
+* **Outlier floor**: `κ_floor = percentile_3(κ over the fitted sentences)`; document-level floor = max(0.5, 3/2) = 1.5th percentile of the documents' token-weighted mean chunk κ.
+  Sentences for which `is_formula_like()` holds (≥ 3 math glyphs, ≥ 4 `$`, < 60 % alphabetic characters, or < 3 words of ≥ 3 letters) are
+  excluded from topic *fitting* (not from storage or search).
   Below the floor the unit is "about nothing we know".
 * **Roll-ups**: chunk weights = token-weighted average of its sentences' weights; document weights = token-weighted average of chunks;
   **coverage(d,k)** = fraction of the document's tokens in chunks with `w_k ≥ 0.25`.
@@ -164,8 +188,18 @@ For query *q* (normalised, whitespace-collapsed, ≤ 500 chars):
 * **User score of a candidate**: `user(c) = α·max_i[ cos(v_i, e(c)) · mass_i/max_mass ] + β·affinity_term(c) + γ·cos(session, e(c))`
   with α = 0.5, β = 0.35, γ = 0.15 (affinity term = Σ_k affinity_k·c_k / max affinity).
 * **Feed**: every interest vector is itself a query to the dense index; lists are fused by weighted RRF (weight = interest mass); then
-  `feed` blend → *seen penalty* ×0.5 for already-viewed → MMR(0.5) → **topic quota** (≤ 40 % of slots per dominant topic) → 1 of 10 slots is
-  an **exploration** item from outside the user's top-3 topics. Hidden / saved / self-authored documents are excluded.
+  `feed` blend → *seen penalty* ×0.5 for already-viewed → MMR(0.5) → chunks grouped to documents (S = s₁ + 0.1·s₂) → **document-level topic quota**
+  (≤ ⌈0.4·top_k⌉ documents per dominant leaf topic; overflow only if there are not enough alternatives) → 1 of 10 slots is
+  an **exploration** item from outside the user's top-3 topics, drawn from the best 15 by quality × freshness with a per-user, per-day seed.
+  Hidden / saved / self-authored / outlier / duplicate documents are excluded from every feed pool.
+
+### B4b. Query confidence (new)
+`top_cos` = best cosine between the query embedding and any retrieved candidate chunk; `top_rr` = best cross-encoder probability.
+**level = "ok" iff top_cos ≥ 0.39** (and, when reranked, `top_rr ≥ 0.0`, i.e. no constraint; `top_cos ≥ 0.50` always passes) **and the query does not look
+non-English** (`query_looks_foreign`: non-Latin script, or ≥ 2 foreign function words and no English function word, or 1 foreign + accented
+letters; needs ≥ 3 words). Otherwise "low" with a reason. Thresholds were grid-searched on 104 in-domain vs 22 off-domain probes to keep
+≥ 97 % of in-domain probes and flag as many off-domain ones as possible (result: 99.0 % kept, 100 % flagged; in-domain minimum 0.367 vs
+off-domain maximum 0.386, so the classes touch). Reported with the topic κ of the query; shown in the UI as the "Weak match" banner.
 
 ### B5. Quality prior
 `quality(d) = (positives + α₀) / (views + α₀ + β₀)` with `α₀ = p̄·20`, `β₀ = (1−p̄)·20` — Bayesian shrinkage of the engagement rate toward the tenant average *p̄*
@@ -182,8 +216,8 @@ JSD = Jensen–Shannon distance of the topic distributions (base-2, ∈ [0,1]).
 * **Known-item / topical precision** need no human judgements yet cover the two ways a customer actually uses search
   (finding a specific thing, exploring a subject). The arXiv labels are *independent of the system's own topics*, so the
   evaluation is not circular.
-* **NMI/ARI** are the standard external measures for topic/cluster discovery; **N_eff** tests the *soft* property that
-  hard-label metrics cannot see.
+* **NMI/ARI** are the standard external measures for topic/cluster discovery; **N_eff / top-1 weight / second-area recovery** test the *soft* property that
+  hard-label metrics cannot see (N_eff turned out to be the weakest of the three, see A3).
 * **Recall of the ANN index vs. exact** isolates the cost of approximation from model quality; **p95** (not just mean) is
   what users feel.
 * **Power-law fits** turn point measurements into an *exponent*, which is the one number that transfers to other data sizes and

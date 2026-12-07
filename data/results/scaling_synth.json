@@ -91,40 +91,58 @@
         "ef": 128,
         "recall@10": 0.9727
       }
+    },
+    {
+      "size": 500000,
+      "vector_mb": 732.4,
+      "exact": {
+        "p50": 31.072,
+        "p95": 45.086,
+        "mean": 32.723
+      },
+      "hnsw_build_seconds": 45.93,
+      "hnsw_graph_mb": 814.5,
+      "hnsw": {
+        "p50": 0.253,
+        "p95": 0.37,
+        "mean": 0.262,
+        "ef": 128,
+        "recall@10": 0.9107
+      }
     }
   ],
   "ef_sweep": {
-    "size": 200000,
+    "size": 500000,
     "points": [
       {
         "ef": 16,
-        "p50": 0.053,
-        "recall@10": 0.6487
+        "p50": 0.057,
+        "recall@10": 0.5373
       },
       {
         "ef": 32,
-        "p50": 0.081,
-        "recall@10": 0.8053
+        "p50": 0.086,
+        "recall@10": 0.6733
       },
       {
         "ef": 64,
-        "p50": 0.149,
-        "recall@10": 0.928
+        "p50": 0.141,
+        "recall@10": 0.8013
       },
       {
         "ef": 128,
-        "p50": 0.318,
-        "recall@10": 0.9727
+        "p50": 0.254,
+        "recall@10": 0.9107
       },
       {
         "ef": 256,
-        "p50": 0.619,
-        "recall@10": 0.9947
+        "p50": 0.469,
+        "recall@10": 0.9633
       },
       {
         "ef": 512,
-        "p50": 0.938,
-        "recall@10": 1.0
+        "p50": 0.897,
+        "recall@10": 0.9747
       }
     ]
   },
@@ -214,5 +232,131 @@
       }
     }
   ],
-  "pg_synth": []
+  "pg_synth": [
+    {
+      "size": 10000,
+      "load_seconds": 1.5,
+      "index_build_seconds": 2.9,
+      "index_mb": 19.5,
+      "table_mb": 16.3,
+      "default_plan_uses_index": true,
+      "ef128": {
+        "p50": 1.431,
+        "p95": 2.373,
+        "mean": 1.613,
+        "recall@10": 0.9983
+      },
+      "ef40": {
+        "p50": 0.783,
+        "p95": 1.107,
+        "mean": 0.876,
+        "recall@10": 0.985
+      },
+      "seqscan": {
+        "p50": 0.762,
+        "p95": 0.88,
+        "mean": 0.769
+      }
+    },
+    {
+      "size": 25000,
+      "load_seconds": 3.7,
+      "index_build_seconds": 7.3,
+      "index_mb": 48.8,
+      "table_mb": 40.1,
+      "default_plan_uses_index": true,
+      "ef128": {
+        "p50": 1.658,
+        "p95": 2.066,
+        "mean": 1.674,
+        "recall@10": 1.0
+      },
+      "ef40": {
+        "p50": 0.894,
+        "p95": 1.164,
+        "mean": 0.9,
+        "recall@10": 0.9667
+      },
+      "seqscan": {
+        "p50": 0.954,
+        "p95": 1.133,
+        "mean": 0.959
+      }
+    },
+    {
+      "size": 50000,
+      "load_seconds": 7.5,
+      "index_build_seconds": 14.2,
+      "index_mb": 97.7,
+      "table_mb": 79.6,
+      "default_plan_uses_index": false,
+      "ef128": {
+        "p50": 47.152,
+        "p95": 49.583,
+        "mean": 77.888,
+        "recall@10": 0.9967
+      },
+      "ef40": {
+        "p50": 46.648,
+        "p95": 54.988,
+        "mean": 48.102,
+        "recall@10": 0.9733
+      },
+      "seqscan": {
+        "p50": 45.206,
+        "p95": 46.162,
+        "mean": 45.383
+      }
+    },
+    {
+      "size": 100000,
+      "load_seconds": 15.2,
+      "index_build_seconds": 31.9,
+      "index_mb": 195.3,
+      "table_mb": 158.7,
+      "default_plan_uses_index": false,
+      "ef128": {
+        "p50": 48.443,
+        "p95": 61.616,
+        "mean": 49.908,
+        "recall@10": 0.99
+      },
+      "ef40": {
+        "p50": 48.501,
+        "p95": 58.994,
+        "mean": 50.47,
+        "recall@10": 0.9383
+      },
+      "seqscan": {
+        "p50": 45.383,
+        "p95": 48.603,
+        "mean": 45.888
+      }
+    },
+    {
+      "size": 200000,
+      "load_seconds": 30.3,
+      "index_build_seconds": 68.1,
+      "index_mb": 390.6,
+      "table_mb": 316.8,
+      "default_plan_uses_index": false,
+      "ef128": {
+        "p50": 49.225,
+        "p95": 54.447,
+        "mean": 50.012,
+        "recall@10": 0.9717
+      },
+      "ef40": {
+        "p50": 48.254,
+        "p95": 63.478,
+        "mean": 51.18,
+        "recall@10": 0.85
+      },
+      "seqscan": {
+        "p50": 48.925,
+        "p95": 63.623,
+        "mean": 51.264
+      }
+    }
+  ]
 }

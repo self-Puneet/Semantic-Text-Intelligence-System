@@ -96,3 +96,16 @@ def test_hidden_documents_never_return_to_the_feed(sys_mem):
 def test_cold_start_feed_still_returns_items(sys_mem):
     out = sys_mem.feed("t", "brand-new-user", top_k=3)
     assert out["results"]
+
+
+def test_outlier_documents_are_never_recommended(sys_mem):
+    t = sys_mem.get_tenant("t")
+    cook = t.documents[t.external_ids["e2"]]
+    cook.is_outlier = True
+    cold = {r["document_id"] for r in sys_mem.feed("t", "brand-new-user", top_k=5)["results"]}
+    assert cook.id not in cold
+    sys_mem.record_event("t", "u2", "save", t.external_ids["e0"])
+    warm = {r["document_id"] for r in sys_mem.feed("t", "u2", top_k=5)["results"]}
+    assert cook.id not in warm
+    # ...but it stays searchable on its own subject
+    assert sys_mem.search("t", "sourdough starter flour dough", top_k=1)[0]["document_id"] == cook.id

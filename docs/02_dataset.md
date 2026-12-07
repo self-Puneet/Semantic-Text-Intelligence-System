@@ -52,14 +52,14 @@ live. Each has an `expect` sentence describing what should happen, so the presen
 
 | Kind | Count | What it demonstrates |
 |---|---|---|
-| `fresh_in_domain` | 60 (5 per area) | A new paper is chunked, embedded, assigned soft topics and is searchable in <1 s; appears in matching users' feeds |
-| `cross_field` | 8 | Papers cross-listed in two areas → topic weight is *split* over two topics (soft topics), found by queries from either field |
+| `fresh_in_domain` | 60 (5 per area) | A new paper is chunked, embedded, assigned soft topics and is searchable in <1 s; its leading topic is the right area for ≈ 70 % of them (measured, docs/06); it surfaces in a matching persona's feed only sometimes (3 of 11 personas in testing) |
+| `cross_field` | 8 | Papers cross-listed in two areas → topic weight is spread over several topics (soft topics); the second area appears among the top-3 topics for only some (docs/06 lists the reliable ones) |
 | `long_article` | 12 (1 per area) | Sectioned Wikipedia article → many chunks, each with its `section` path; passage-level hits |
-| `short_note` | 1 | Very short text → a single chunk, still routed to the right topic |
+| `short_note` | 1 | Very short text → a single chunk; being generic meta-text, it is flagged as an outlier (a known hard case, docs/05 §5) |
 | `messy_html` | 1 | HTML, entities, links, emoji, `<script>` → cleaned; `<h2>` become section headings |
 | `exact_duplicate` | 1 | Byte-identical copy of an ingested doc → linked, **not** re-indexed |
 | `near_duplicate` | 1 | Upper-cased / lightly edited repost → MinHash catches it → linked |
-| `outlier` | 1 | A sourdough recipe → accepted but flagged "outside known topics"; never pollutes research results |
+| `outlier` | 1 | A sourdough recipe → accepted, flagged "outside known topics", searchable on its own subject, never recommended in a feed and never shown for research queries |
 | `non_english` | 1 | Spanish → rejected with a clear reason (encoder is English-only) |
 | `too_short`, `empty` | 2 | Rejected with a machine-readable code (HTTP 422) |
 
@@ -100,7 +100,7 @@ python scripts/build_corpus.py                    # deterministic (seed 20260601
 python scripts/seed_db.py --reset                 # → PostgreSQL (≈6 min)
 ```
 
-`data/demo/manifest.json` records every count above. The raw pool (`data/corpus/arxiv_pool.jsonl.gz`,
+`data/demo/manifest.json` records every count above. The raw pool (`data/corpus/arxiv_pool.jsonl`,
 `wiki.jsonl`) is committed so the corpus can be rebuilt offline.
 
 ## 6. Licensing note

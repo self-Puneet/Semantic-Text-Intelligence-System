@@ -29,6 +29,21 @@ or from a checkout: `bash deploy/deploy.sh`. It is idempotent (re-run to update)
 
 Then open `http://<vm-ip>/` and click a demo account (password `demo1234`).
 
+## What could and could not be done from the build sandbox (read this first)
+
+The VM at the address supplied with the task (user `ubuntu`) was **not reachable from the sandbox in which this work was built**: all three
+supplied private keys were tried and the connection was refused at TCP port 22 for each, so **nothing has been deployed from here and
+no key was verified to work** (the cause — security group, network egress policy or a different key — could not be determined from
+the sandbox). The deployment is therefore delivered as an idempotent installer plus a pre-built database dump, to be run once on the VM:
+
+1. open **TCP 80** (and 22 for yourself) in the VM's security group;
+2. on the VM run the one-liner above (it clones this branch, installs PostgreSQL 16 + pgvector, restores `deploy/sti_demo.dump`
+   — 1,164 documents, 18,978 sentences, 13 users, topics, 570 events — and starts the service);
+3. open `http://<vm-ip>/`. Nothing in this repository contains a private key (`*.pem` is git-ignored).
+
+The dump contains the bcrypt hashes of the demo password `demo1234`. **Change it (or disable `STI_DEMO_MODE`) before exposing the VM
+publicly**: with `STI_DEMO_MODE=1` the sign-in page lists all demo accounts, and `/etc/sti.env` holds a random JWT secret generated at install time.
+
 ## Operations
 | Task | Command |
 |---|---|

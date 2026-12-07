@@ -29,10 +29,10 @@ Architecture A (modular monolith) of the design spec: one process, one database.
 | 4 | Curve / trajectory analysis: how much data → index/search cost | `scripts/scaling_analysis.py`: ingest the real pool incrementally to 6.6k docs, measure ingest, RAM, Postgres size, HNSW build, exact/HNSW/pgvector/BM25 latency and recall; push vectors to 500k synthetically; power-law/linear fits; extrapolation; decision thresholds; plots. | `docs/04_scaling_analysis.md`, Insights tab |
 | 5 | All metrics and how calculated | Every metric and formula (evaluation + system maths). | `docs/03_metrics.md` |
 | 6 | Un-entered data for the demo | 88 held-out items (fresh papers, cross-field papers, long articles, messy HTML, duplicates, outlier, rejects) ingestible with one click, each with its expected outcome. | `docs/06_demo_script.md` |
-| 7 | Find missing points in the core and fix/introduce | 31 defects found by reading + testing, fixed (list and evidence in doc 05): encoder prefixes, O(N) hot paths, no reranker, no outlier floor, no delete/update, feed ignoring hidden items, unused exploration slot, language/garbage input, etc. | `docs/05_core_ai_findings.md` |
+| 7 | Find missing points in the core and fix/introduce | 32 defects found by reading + testing, fixed (list and evidence in doc 05): encoder prefixes, O(N) hot paths, no reranker, no outlier floor, no delete/update, feed ignoring hidden items, unused exploration slot, language/garbage input, etc. | `docs/05_core_ai_findings.md` |
 | 8 | Dataset size etc. chosen by me | See §3 of doc 02. | |
 | 9 | Simplify the frontend; JWT for tenant sessions | 5 tabs (Search, For you, Add content, Topics, Insights) + sign-in. Landing/Integration/Demo pages removed. JWT access+rotating refresh tokens, bcrypt, tenant from token, admin role. | `frontend/`, `src/sti/auth.py`, `api/main.py`, doc 08 |
-| 10 | One tenant is enough | Single tenant `nexio-hub` with 12 users (admin, 10 personas, 1 cold-start). | doc 02 §4 |
+| 10 | One tenant is enough | Single tenant `nexio-hub` with 13 users (admin, 11 personas, 1 cold-start visitor). | doc 02 §4 |
 | 11 | Update/reframe the AI core by testing | Evaluation harness + blend tuning on held-out queries; ablations of header, chunk size, encoder, normalisation, MMR, rerank. | `scripts/evaluate.py`, `scripts/tune_blend.py` |
 | – | Deploy on the VM with Postgres | `deploy/deploy.sh` (see doc 07 for what could and could not be done from the build sandbox). | doc 07 |
 

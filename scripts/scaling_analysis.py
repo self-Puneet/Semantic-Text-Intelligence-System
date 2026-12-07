@@ -214,7 +214,10 @@ def phase_synth(sizes: list[int], pg_max: int) -> None:
     out = {"base_chunks": len(base), "noise": 0.015, "sizes": [], "ef_sweep": None, "filter": None, "pg_synth": []}
     path = RES / "scaling_synth.json"
 
-    for S in sizes:
+    if os.environ.get("PG_ONLY") and path.exists():  # re-run only the pgvector part, keep the rest
+        out = json.loads(path.read_text())
+        out["pg_synth"] = []
+    for S in ([] if os.environ.get("PG_ONLY") else sizes):
         X = jitter_to(base, S, rng)
         rec = {"size": S, "vector_mb": round(X.nbytes / 2**20, 1)}
         truth, lat = [], []
@@ -330,6 +333,12 @@ def pg_synth(store, base, S, qvecs, rng) -> dict:
         truth = [exact_topk(X, q).tolist() for q in qvecs[:60]]
         out = {"size": S, "load_seconds": round(t_load, 1), "index_build_seconds": round(t_idx, 1),
                "index_mb": round(idx_bytes / 2**20, 1), "table_mb": round(tbl_bytes / 2**20, 1)}
+        # What does the planner pick by default? (first run showed >= 50k rows latencies equal to a sequential scan,
+        # recall 1.0 at ef=40: i.e. the index was NOT used in the timed queries.)
+        qv0 = "[" + ",".join(f"{x:.6f}" for x in qvecs[0]) + "]"
+        plan = c.execute("EXPLAIN SELECT id FROM synth_vec ORDER BY embedding <=> %s::vector LIMIT 10", (qv0,)).fetchall()
+        out["default_plan_uses_index"] = any("Index Scan" in list(r.values())[0] for r in plan)
+        c.execute("SET enable_seqscan = off")  # force the HNSW index so we measure the index, not the planner's choice
         for label, ef in (("ef128", 128), ("ef40", 40)):
             c.execute(f"SET hnsw.ef_search = {ef}")
             lat, rc = [], []
@@ -340,6 +349,7 @@ def pg_synth(store, base, S, qvecs, rng) -> dict:
                 lat.append((time.perf_counter() - t0) * 1000)
                 rc.append(recall_at([r["id"] for r in rows], tr))
             out[label] = pcts(lat) | {"recall@10": round(float(np.mean(rc)), 4)}
+        c.execute("SET enable_seqscan = on")
         c.execute("SET enable_indexscan = off")
         lat = []
         for q in qvecs[:10]:
@@ -369,14 +379,32 @@ def fit_linear(x, y):
     return {"model": "linear", "a": float(a), "b": float(b), "r2": float(r2)}
 
 
-def best_fit(x, y):
+def best_fit(x, y, min_r2: float = 0.6):
+    """Power law vs linear (the simpler one wins ties); if neither explains the data (R^2 < min_r2) the honest model is
+    'the cost does not depend on size over the measured range': a constant (median). A fitted slope through noise would
+    extrapolate nonsense (the first run plotted an end-to-end latency curve plunging to zero)."""
     p, l = fit_power(x, y), fit_linear(x, y)
     f = p if p["r2"] >= l["r2"] - 0.02 else l
-    return f | {"alt_r2": l["r2"] if f is p else p["r2"]}
+    alt = l["r2"] if f is p else p["r2"]
+    if f["r2"] < min_r2:
+        return {"model": "constant", "a": float(np.median(y)), "b": 0.0, "r2": f["r2"], "alt_r2": alt, "note": "no size trend detected (best R^2 < %.1f)" % min_r2}
+    return f | {"alt_r2": alt}
+
+
+def fit_per_item(x, y, min_x: float):
+    """Proportional model y = b*x fitted on the large sizes only (small sizes are dominated by fixed overheads / RSS noise)."""
+    ratios = [yy / xx for xx, yy in zip(x, y) if xx >= min_x]
+    b = float(np.median(ratios))
+    pred = np.array([b * xx for xx in x if xx >= min_x]); act = np.array([yy for xx, yy in zip(x, y) if xx >= min_x])
+    r2 = 1 - float(((act - pred) ** 2).sum() / max(((act - act.mean()) ** 2).sum(), 1e-12))
+    return {"model": "linear", "a": 0.0, "b": b, "r2": r2, "alt_r2": None, "note": f"proportional fit on sizes >= {int(min_x)}"}
 
 
 def predict(f, x):
-    return f["a"] * x ** f["b"] if f["model"] == "power" else f["a"] + f["b"] * x
+    if f["model"] == "constant":
+        return f["a"] + 0 * np.asarray(x, float)
+    y = f["a"] * np.asarray(x, float) ** f["b"] if f["model"] == "power" else f["a"] + f["b"] * np.asarray(x, float)
+    return np.maximum(y, 0.0)
 
 
 def phase_fit() -> None:
@@ -417,7 +445,8 @@ def phase_fit() -> None:
                          "hnsw_p50_ms": [r["hnsw"]["p50"] for r in synth["sizes"]],
                          "hnsw_build_s": [r["hnsw_build_seconds"] for r in synth["sizes"]],
                          "hnsw_graph_mb": [max(r["hnsw_graph_mb"], 1) for r in synth["sizes"]]}.items():
-            synth_fits[name] = best_fit(S, ys) | {"points": list(zip(S, ys))}
+            # graph memory is measured as an RSS delta, which is noisy at small sizes (25k -> 1 MB): fit per-vector on >= 50k
+            synth_fits[name] = (fit_per_item(S, ys, 50000) if name == "hnsw_graph_mb" else best_fit(S, ys)) | {"points": list(zip(S, ys))}
         if synth["pg_synth"]:
             Sp = [r["size"] for r in synth["pg_synth"]]
             synth_fits["pg_index_build_s"] = best_fit(Sp, [r["index_build_seconds"] for r in synth["pg_synth"]]) | {"points": list(zip(Sp, [r["index_build_seconds"] for r in synth["pg_synth"]]))}
@@ -438,7 +467,7 @@ def phase_fit() -> None:
             row["hnsw_build_min"] = round(predict(synth_fits["hnsw_build_s"], C) / 60, 2)
             row["hnsw_graph_gb"] = round(predict(synth_fits["hnsw_graph_mb"], C) / 1024, 2)
             row["vectors_gb"] = round(C * DIM * 4 / 2**30, 2)
-            row["ram_total_gb_est"] = round(row["vectors_gb"] + row["hnsw_graph_gb"] + C * 0.0003 / 1024 * 1024 / 1024, 2)
+            row["ram_total_gb_est"] = round(row["vectors_gb"] + row["hnsw_graph_gb"], 2)
             if "pg_index_build_s" in synth_fits:
                 row["pg_index_build_min"] = round(predict(synth_fits["pg_index_build_s"], C) / 60, 2)
         extrap.append(row)
@@ -470,7 +499,7 @@ def phase_fit() -> None:
         ax.plot(xs, ys, "o-", color=color, label=f"{label} (measured)")
         hi = extend_to or max(xs) * 20
         gx = np.geomspace(min(xs), hi, 60)
-        ax.plot(gx, predict(f, gx), "--", color=color, alpha=.6, label=f"{label} fit: {f['model']} b={f['b']:.2f} R²={f['r2']:.3f}")
+        ax.plot(gx, predict(f, gx), "--", color=color, alpha=.6, label=(f"{label} fit: constant ≈ {f['a']:.3g}" if f["model"] == "constant" else f"{label} fit: {f['model']} b={f['b']:.2f} R²={f['r2']:.3f}"))
         if logx: ax.set_xscale("log")
         if logy: ax.set_yscale("log")
 
