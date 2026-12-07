@@ -19,6 +19,8 @@ APP_USER="${APP_USER:-sti}"
 OLD_DIR="${OLD_DIR:-/home/ubuntu/sti}"
 ENV_FILE=/etc/sti.env
 export DEBIAN_FRONTEND=noninteractive
+# a fresh VM often runs unattended-upgrades for minutes: wait for the apt/dpkg lock instead of failing
+APT_OPTS="-o DPkg::Lock::Timeout=900"
 
 # `sudo -u <user> ...` is used throughout, also when we are root (a plain empty prefix would break those calls)
 if ! command -v sudo >/dev/null 2>&1; then
@@ -50,8 +52,8 @@ if [ "${REMOVE_OLD:-0}" = "1" ]; then
 fi
 
 log "1/6 system packages"
-$SUDO apt-get update -y
-$SUDO apt-get install -y --no-install-recommends ca-certificates curl gnupg lsb-release git rsync nginx \
+$SUDO apt-get $APT_OPTS update -y
+$SUDO apt-get $APT_OPTS install -y --no-install-recommends ca-certificates curl gnupg lsb-release git rsync nginx \
   python3 python3-venv python3-dev build-essential libgomp1
 
 pick_pg_version() {  # newest PostgreSQL major (18/17/16) for which both the server and pgvector packages exist
@@ -66,12 +68,12 @@ if [ -z "$PGV" ]; then
   $SUDO install -d /usr/share/postgresql-common/pgdg
   $SUDO curl -fsSL -o /usr/share/postgresql-common/pgdg/apt.postgresql.org.asc https://www.postgresql.org/media/keys/ACCC4CF8.asc
   echo "deb [signed-by=/usr/share/postgresql-common/pgdg/apt.postgresql.org.asc] https://apt.postgresql.org/pub/repos/apt $(lsb_release -cs)-pgdg main" | $SUDO tee /etc/apt/sources.list.d/pgdg.list >/dev/null
-  $SUDO apt-get update -y
+  $SUDO apt-get $APT_OPTS update -y
   PGV="$(pick_pg_version || true)"
 fi
 [ -n "$PGV" ] || { echo "could not find a PostgreSQL + pgvector package for this Ubuntu release"; exit 1; }
 echo "using PostgreSQL $PGV"
-$SUDO apt-get install -y "postgresql-$PGV" "postgresql-$PGV-pgvector"
+$SUDO apt-get $APT_OPTS install -y "postgresql-$PGV" "postgresql-$PGV-pgvector"
 $SUDO systemctl enable --now postgresql
 
 log "2/6 database"
